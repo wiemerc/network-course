@@ -1,0 +1,33 @@
+.PHONY: all build-container start-container stop-container install html pdf zip clean
+
+all: html pdf
+
+build-container:
+	docker build -t pdf-builder .
+
+start-container:
+	docker run -d --name pdf-builder --rm -v $$PWD:/root pdf-builder
+
+stop-container:
+	docker kill pdf-builder
+
+# We use the last version of @asciidoctor/reveal.js that still uses reveal.js 3 because they changed the directory
+# layout in version 4 and asciidoctor is still not compatible with the new structure.
+install:
+	npm install asciidoctor @asciidoctor/reveal.js@4.1.0
+
+html: netzwerk-grundlagen-troubleshooting.html
+
+pdf: netzwerk-grundlagen-troubleshooting.pdf
+
+zip: pdf
+	zip -r netzwerk-kurs-`date +%Y%m%d` netzwerk-grundlagen-troubleshooting.pdf
+
+clean:
+	rm -f *.html *.pdf
+
+%.html: %.adoc
+	npx asciidoctor-revealjs $^
+
+%.pdf: %.adoc
+	docker exec pdf-builder asciidoctor-pdf -a pdf-page-size=A4 -a pdf-page-layout=landscape -a pdf-theme=default-sans -a source-highlighter=rouge $^

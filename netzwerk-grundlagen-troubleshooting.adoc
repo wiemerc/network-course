@@ -1,0 +1,140 @@
+= Netzwerke: Grundlagen und Troubleshooting
+:imagesdir: images
+
+
+== Aufbau des Kurses / Vorkenntnisse
+[.step]
+* Grundlagen und Umgang mit Tools für das Troubleshooting
+* Fokus auf lokale Netze (LANs / WLANs) und das Internet
+* Theorie und praktische Übungen mit VMs
+* Voraussetzungen:
+[.step]
+** Sicherer Umgang mit einem Windows-PC
+** Erfahrung mit dem Arbeiten auf einer Kommandozeile wünschenswert
+
+
+== Inhalte
+[.step]
+* Begriffe, Schichtenmodell und Netzwerkarchitekturen
+* Routing und Switching
+* Funktionsweise der Protokolle Ethernet, IP, UDP, TCP, DNS und HTTP(S)
+* Firewalls
+* Troubleshooting mit Tools wie `ping`, `traceroute`, Wireshark, `curl` und `dig`
+
+
+== Was ist ein Netz?
+[.step]
+* verbindet _Hosts_ oder _Endsysteme_ (z. B. Desktop PC, Laptop, Server, Smartphone) über _Links_, _Switches_ und _Router_ miteinander
+* stellt Dienste für verteilte Anwendungen bereit
+* alle Komponenten verwenden _Protokolle_ (z. B. Ethernet, IP, TCP), um Daten auszutauschen
+* Daten nehmen bestimmen _Routen_ oder _Pfade_ durch das Netz
+* arbeitet entweder *paket*- oder leitungsvermittelt
+
+
+== Was ist das Internet?
+
+image::overview-internet.png[]
+
+[.step]
+* ist ein Netz von Netzen
+* Daten werden paketweise ausgetauscht
+* TODO
+
+
+== Was ist ein Protokoll?
+[.step]
+* definiert das Format und die Reihenfolge der Nachrichten zwischen Netzwerkkomponenten und die durch die Nachrichten ausgelösten Aktionen
+* Protokolle für das Internet werden durch die _Internet Engineering Task Force_ (IETF) in Form von _Requests for Comments_ (RFCs) spezifiziert
+* Nachrichtenaustausch wird oft in einem _Sequenzdiagramm_ dargestellt
+* Beispiel aus dem realen Leben: Kunde bestellt Kaffee beim Bäcker
+TODO: Besseres Beispiel?
+
+// @startuml
+// Kunde -> Verkäuferin : Hallo
+// Verkäuferin -> Kunde: Hallo, was darf es denn sein?
+// Kunde -> Verkäuferin: Ich hätte gerne einen Kaffee.
+// Verkäuferin -> Verkäuferin: giesst Kaffee in einen Becher
+// Verkäuferin -> Kunde: reicht Kunde den Becher
+// Verkäuferin -> Kunde: Bitteschön, das macht 2 Euro
+// Kunde -> Kunde: holt Geld aus der Brieftasche
+// Kunde -> Verkäuferin: reicht Verkäuferin das Geld
+// Kunde -> Verkäuferin: Danke, auf Wiedersehen.
+// Verkäuferin -> Kunde: Auf Wiedersehen.
+// @enduml
+image::coffee-order-protocol.svg[]
+
+
+== Schichtenmodell
+[.step]
+* Netze werden üblicherweise in Schichten beschrieben und entwickelt
+* Jede Schicht hat eine bestimmte Aufgabe, stellt der darüberliegenden Schicht Dienste zur Verfügung und nutzt Dienste der darunterliegenden Schicht
+* TODO: Warum Schichtenmodell?
+* Protokolle in verschiedenen Schichten bilden zusammen einen _Protokollstapel_ (_Protocol Stack_)
+* Zwei gängige Modelle: OSI und TCP/IP
+
+
+== TCP/IP-Schichtenmodell
+|===
+| Schicht | Beispiele für Übertragungstechniken / Protokolle |
+
+| Netzzugangsschicht | Ethernet, WLAN, Mobilfunk |
+| Internetschicht | IP, ICMP, IGMP |
+| Transportschicht | UDP, TCP |
+| Anwendungsschicht | HTTP(S), DNS |
+|===
+
+
+== Schichtenmodell: Netzzugangsschicht (Link Layer)
+[.step]
+* überträgt Daten zwischen _physisch_ verbundenen _Nodes_ (Netzelementen) (z. B. PC und Ethernet-Switch, Laptop und WLAN-Router oder Handy und Mobilfunk-Basisstation)
+* besteht aus _Bitübertragungsschicht_ (1) und _Sicherungsschicht_ (2) im OSI-Modell
+* grösstenteils in Hardware implementiert (Netzwerkkarte, Switch)
+* Aufgaben:
+[.step]
+** Übertragen von einzelnen Bits
+** Fehlererkennung und -korrektur (z. B. durch Prüfsummen oder CRC)
+** Aufteilen des Bitstroms in _Frames_ (Rahmen)
+** Steuerung des Zugriffs auf das Übertragungsmedium (bei Bustopologien und drahtlosen Netzen)
+** Flusssteuerung
+
+
+== Schichtenmodell: Internetschicht (Internet Layer)
+[.step]
+* überträgt Daten zwischen zwei _Hosts_ (Endsystemen), denen Adressen zugeordnet sind
+* entspricht der _Vermittlungsschicht_ (3) im OSI-Modell
+* Aufgaben:
+[.step]
+** Übertragen einzelner _Pakete_
+** Weiterleiten (_Forwarding_) der Pakete zwischen (Teil-)Netzen durch _Router_
+** _Routing_ (Wegsuche) = Bestimmen der Route anhand der Zieladresse
+
+
+== Schichtenmodell: Transportschicht (Transport Layer)
+[.step]
+* überträgt Daten zwischen zwei _Anwendungen_ (_logische_ Verbindung)
+
+image::logical-conn.png[]
+
+* Aufgaben:
+[.step]
+** Übertragen einzelner _Segmente_ (TCP) oder _Datagramme_ (UDP)
+** Auf- und Abbau einer Verbindung
+** Gesicherte Übertragung eines Datenstroms (durch Bestätigung empfangener Daten und ggf. erneutes Versenden)
+** Aufteilen des Datenstroms in Segmente
+** Flusssteuerung
+** Multi- und Demultiplexen der Daten von verschiedenen Anwendungen
+
+
+== Schichtenmodell: Anwendungsschicht (Application Layer)
+[.step]
+* überträgt _anwendungsspezifische_ Daten zwischen zwei Anwendungen (z. B. Webseiten zwischen einen Web Server und einem Browser)
+* besteht aus Sitzungs-, Darstellungs- und Anwendungsschicht im OSI-Modell (Schichten 5 bis 7)
+* Aufgaben:
+[.step]
+** Bereitstellen einer _Programmierschnittstelle_ (API) für Anwendungen (z. B. die Socket API)
+** Anwendungsspezifische Codierung und Decodierung der zu übertragenden Daten
+** Verschlüsselung
+** Authentifizierung
+
+
+== Übung: Arbeiten mit den VMs
