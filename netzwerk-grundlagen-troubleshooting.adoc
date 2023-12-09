@@ -171,3 +171,65 @@ image::logical-conn.png[]
 
 
 == Übung: Arbeiten mit den VMs
+
+
+== Netzzugangsschicht
+
+
+== Ethernet
+[.step]
+* überträgt Daten als Frames zwischen Netzelementen (Nodes) über Twisted-Pair-Kabel (verdrillte Doppeladern) oder Glasfaserkabel mit Hilfe von _Switches_
+* verwendet für die Adressierung _MAC-Adressen_
+* Standard IEEE 802.3 (TODO: Link)
+* wird sowohl in LANs (Firmennetze, Fertigung) als auch in WANs (DSL, Netzbetreiber - nur Sicherungsschicht) eingesetzt => heute *der* universelle Standard für die Netzzugangsschicht
+* ermöglicht Übertragungsraten zwischen 10 MBit/s bis 400 GBit/s und Leitungslängen bis zu mehreren Hundert Metern (Kupferkabel) bzw. vielen Kilometern (Glasfaserkabel)
+
+
+== Ethernet - Rahmenformat (1)
+.Quelle: Wikipedia, https://de.wikipedia.org/wiki/Ethernet
+image::ethernet-frame.svg[]
+
+
+== Ethernet - Rahmenformat (2)
+[.step]
+* Rahmen besteht aus
+[.step]
+** Quell- und Zieladresse
+** optional einem VLAN-Tag
+** einem Typ-Feld, das das nächsthöhere Protokoll (IP, ARP) angibt
+** den Nutzdaten (z. B. das IP-Paket, zwischen 46 und 1500 Bytes lang)
+** einer Prüfsumme (CRC)
+* Vor dem Rahmen wird eine feste Bytefolge gesendet, mit deren Hilfe der Empfänger den Beginn eines Rahmens erkennen und sich synchronisieren kann
+
+
+== Ethernet - MAC-Adressen
+[.step]
+* MAC = _Media Access Control_, ist ein Teil der Schicht 2 im OSI-Modell
+* sind 48 Bits lang => 2^48 = 281 Billionen mögliche Adressen
+* werden üblicherweise hexadezimal als sechs Zweiergruppen (Octets) dargestellt, getrennt durch Doppelpunkte, z. B. a8:60:b6:2b:68:fc
+* verschiedene Arten von Adressen:
+[.step]
+** global verwaltete Adressen (Universally Administered Addresses = UAA, Bit 0 nicht gesetzt): Werden vom Hersteller in die Hardware (z. B. Netzwerkkarte) "eingebrannt". Die ersten drei Octets identifizieren den Hersteller (Organizationally Unique Identifier = OUI), werden vom IEEE vergeben.
+** lokal verwaltete Adressen (Locally Administered Addresses = LAA, Bit 0 gesetzt): Können vom Betriebssystem oder einem Administrator vergeben werden
+** _Unicast_-Adressen (Bit 1 nicht gesetzt): Adressieren ein einzelnes Netzelement
+** _Multicast_-Adressen (Bit 1 gesetzt): Adressieren mehrere Netzelemente (z. B. alle Switches), werden für spezielle Protokolle wie STP benutzt
+** _Broadcast_-Adresse (alle Bits auf 1 gesetzt): Adressiert alle Netzelemente in einer _Broadcast-Domäne_ (siehe nächste Folie), wird für ARP benutzt
+
+
+== Ethernet - Switching (1)
+[.step]
+* Ethernet war ursprünglich eine Bustopologie (Netzelemente hingen "aufgereiht" an einem Kabel), heute existiert praktisch nur noch _Switched Ethernet_
+* Netzelemente sind Punkt zu Punkt mit einem Switch verbunden, ein _Switch Port_ pro Netzelement => Sterntopologie
+* Switches leiten Frames von dem Switch Port des Absenders an den Switch Port des Empfängers (Unicast-Adresse) bzw. an alle anderen Switch Ports (Broadcast-Adresse) weiter
+* Alle an einen Switch angeschlossenen Netzelemente bilden eine _Broadcast-Domäne_
+* Switches "lernen" die MAC-Adressen der angeschlossenen Netzelemente durch Beobachten des Verkehrs, keine manuelle Konfiguration notwendig
+
+
+== Ethernet - Switching (2)
+[.step]
+* Mehrere Switches können miteinander verbunden werden, entweder auf der gleichen Ebene (aus Redundanz-Gründen) oder in einer Baumstruktur (um ein grosses Netzwerk aufzuteilen), bilden eine Broadcast-Domäne
++
+.Quelle: _Computer Networking: A Top-Down Approach_
+image::hierarchical-network.pdf[]
+
+* Physische LANs (bestehend aus einem oder mehreren Switches und den angeschlossenen Geräten) können in _virtuelle LANs_ (VLANs) unterteilt werden, häufig um verschiedene Arten von Netzwerkverkehr zu trennen, z. B. produktiven Verkehr und Datensicherung
