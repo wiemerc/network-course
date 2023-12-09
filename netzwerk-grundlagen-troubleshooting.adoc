@@ -44,6 +44,7 @@
 
 == Was ist das Internet?
 
+.Quelle: _Computer Networking: A Top-Down Approach_
 image::overview-internet.png[]
 
 [.step]
@@ -58,8 +59,8 @@ image::overview-internet.png[]
 * Protokolle für das Internet werden durch die _Internet Engineering Task Force_ (IETF) in Form von _Requests for Comments_ (RFCs) spezifiziert
 * Nachrichtenaustausch wird oft in einem _Sequenzdiagramm_ dargestellt
 * Beispiel aus dem realen Leben: Kunde bestellt Kaffee beim Bäcker
-TODO: Besseres Beispiel?
-
++
+// TODO: Besseres Beispiel?
 // @startuml
 // Kunde -> Verkäuferin : Hallo
 // Verkäuferin -> Kunde: Hallo, was darf es denn sein?
@@ -86,12 +87,12 @@ image::coffee-order-protocol.svg[]
 
 == TCP/IP-Schichtenmodell
 |===
-| Schicht | Beispiele für Übertragungstechniken / Protokolle |
+| Schicht | Beispiele für Übertragungstechniken / Protokolle
 
-| Netzzugangsschicht | Ethernet, WLAN, Mobilfunk |
-| Internetschicht | IP, ICMP, IGMP |
-| Transportschicht | UDP, TCP |
-| Anwendungsschicht | HTTP(S), DNS |
+| Netzzugangsschicht | Ethernet, WLAN, Mobilfunk
+| Internetschicht | IP, ICMP, IGMP
+| Transportschicht | UDP, TCP
+| Anwendungsschicht | HTTP(S), DNS
 |===
 
 
@@ -123,7 +124,8 @@ image::coffee-order-protocol.svg[]
 == Schichtenmodell: Transportschicht (Transport Layer)
 [.step]
 * überträgt Daten zwischen zwei _Anwendungen_ (_logische_ Verbindung)
-
++
+.Quelle: _Computer Networking: A Top-Down Approach_
 image::logical-conn.png[]
 
 * Aufgaben:
