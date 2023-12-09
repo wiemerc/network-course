@@ -1,5 +1,16 @@
 = Netzwerke: Grundlagen und Troubleshooting
 :imagesdir: images
+// To turn off figure numbering
+:figure-caption!:
+:revealjsdir: https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.9.2
+:revealjs_theme: white
+:revealjs_width: 1800
+:revealjs_height: 1000
+:revealjs_margin: 0
+:revealjs_hash: true
+:revealjs_center: false
+:source-highlighter: highlight.js
+:highlightjs-theme: https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css
 
 
 == Aufbau des Kurses / Vorkenntnisse
