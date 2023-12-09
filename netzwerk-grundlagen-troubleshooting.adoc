@@ -50,7 +50,7 @@ image::overview-internet.png[]
 [.step]
 * ist ein Netz von Netzen
 * Daten werden paketweise ausgetauscht
-* TODO
+* TODO: ???
 
 
 == Was ist ein Protokoll?
@@ -233,3 +233,12 @@ image::ethernet-frame.svg[]
 image::hierarchical-network.pdf[]
 
 * Physische LANs (bestehend aus einem oder mehreren Switches und den angeschlossenen Geräten) können in _virtuelle LANs_ (VLANs) unterteilt werden, häufig um verschiedene Arten von Netzwerkverkehr zu trennen, z. B. produktiven Verkehr und Datensicherung
+
+
+== WLAN
+[.step]
+* überträgt Daten drahtlos als Frames zwischen Netzelementen (Nodes), üblicherweise zwischen einem _Access Point_ und einem Gerät wie Laptop oder Handy
+* verwendet für die Adressierung _MAC-Adressen_
+* Standard IEEE 802.11 (TODO: Link)
+* verwendet Frequenzen zwischen 2,4 und 60 GHz und ermöglicht Übertragungsraten bis zu 46 GBit/s
+* TODO: ???
