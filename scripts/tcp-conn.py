@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 
 
-import sys
 import struct
 from argparse import ArgumentParser, ArgumentDefaultsHelpFormatter
 from fcntl import ioctl
 from loguru import logger
+from random import randint
 from scapy.layers.inet import IP, TCP
 
 
@@ -34,10 +34,12 @@ def main():
     )
     parser.add_argument("dest_addr", help="Destination address")
     parser.add_argument("dest_port", type=int, help="Destination port")
-    parser.add_argument("--src-addr", default="192.168.56.3", help="Source address")
-    parser.add_argument("--src-port", type=int, default=4711, help="Source port")
+    parser.add_argument("--src-addr", default="10.0.0.2", help="Source address")
+    parser.add_argument("--src-port", type=int, default=0, help="Source port, 0 means a random port")
     parser.add_argument("--tun-device", default="tun0", help="TUN device to use")
     args = parser.parse_args()
+    if args.src_port == 0:
+        args.src_port = randint(1024, 65535)
 
     tun = open("/dev/net/tun", "r+b", buffering=0)
     ioctl(tun, TUNSETIFF, struct.pack("16sH22s", args.tun_device.encode(), IFF_TUN | IFF_NO_PI, b""))
@@ -46,8 +48,10 @@ def main():
     while True:
         logger.info(f"State = {state}")
 
+        # TODO: Wait for packets to send and incoming packets simultaneously like in the network stack
         if state == 'CLOSED':
             input("Press ENTER to send SYN packet...")
+            # TODO: Use pseudo-random sequence number
             local_seq_num = 0
             pkt = IP(src=args.src_addr, dst=args.dest_addr) \
                 / TCP(sport=args.src_port, dport=args.dest_port, flags='S', seq=local_seq_num)
@@ -58,7 +62,11 @@ def main():
         elif state == 'SYN_SENT':
             pkt = IP(tun.read(MAX_PACKET_SIZE))
             logger.debug(f"Packet received: {pkt}")
-            if pkt.dport == args.src_port and pkt.flags == F_SYN | F_ACK:
+            if (
+                pkt["IP"].dst == args.src_addr
+                and pkt["TCP"].dport == args.src_port
+                and pkt["TCP"].flags == F_SYN | F_ACK
+            ):
                 local_seq_num += 1
                 remote_seq_num = pkt.seq
                 state = 'SYN_RECV'
@@ -73,7 +81,13 @@ def main():
             logger.debug(f"ACK packet sent: {pkt}")
 
         elif state == 'ESTABLISHED':
-            input("Press ENTER to send data packet...")
+            data = input("Enter data and press ENTER to send data packet...")
+            pkt = IP(src=args.src_addr, dst=args.dest_addr) \
+                / TCP(sport=args.src_port, dport=args.dest_port, flags='A', seq=local_seq_num, ack=remote_seq_num + 1) \
+                / data
+            tun.write(bytes(pkt))
+            logger.debug(f"ACK packet sent: {pkt}")
+            local_seq_num += len(data)
 
 
 main()
