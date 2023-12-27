@@ -16,6 +16,10 @@ stop-container:
 install:
 	npm install asciidoctor @asciidoctor/reveal.js@4.1.0
 
+svg:
+	for f in images/*.pdf; do pdftocairo -svg $$f images/$$(basename $$f .pdf).svg; done
+
+# TODO: Add SVG images generated from PDF images to dependencies
 html: netzwerk-grundlagen-troubleshooting.html
 
 pdf: netzwerk-grundlagen-troubleshooting.pdf
@@ -25,6 +29,9 @@ zip: pdf
 
 clean:
 	rm -f *.html *.pdf
+
+%.svg: %.pdf
+	pdftocairo -svg $^ $@
 
 %.html: %.adoc
 	npx asciidoctor-revealjs $^

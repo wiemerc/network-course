@@ -13,6 +13,9 @@
 :highlightjs-theme: https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css
 
 
+== Allgemeines
+
+
 == Aufbau des Kurses / Vorkenntnisse
 [.step]
 * Grundlagen und Umgang mit Tools für das Troubleshooting
@@ -42,24 +45,33 @@
 * arbeitet entweder *paket*- oder leitungsvermittelt
 
 
+[.columns]
 == Was ist das Internet?
 
-.Quelle: _Computer Networking: A Top-Down Approach_
-image::overview-internet.png[]
+[.column]
+--
+image::overview-internet.svg[width=400, align="center"]
+Quelle: _Computer Networking: A Top-Down Approach_
+--
 
+[.column]
+--
 [.step]
 * ist ein Netz von Netzen
 * Daten werden paketweise ausgetauscht
+* verwendet die Protokolle IP (bzw. IPv6), UDP, TCP
 * TODO: ???
+--
 
 
 == Was ist ein Protokoll?
 [.step]
 * definiert das Format und die Reihenfolge der Nachrichten zwischen Netzwerkkomponenten und die durch die Nachrichten ausgelösten Aktionen
-* Protokolle für das Internet werden durch die _Internet Engineering Task Force_ (IETF) in Form von _Requests for Comments_ (RFCs) spezifiziert
+* Protokolle für das Internet werden durch die _Internet Engineering Task Force_ (IETF) in Form von _Requests for Comments_ (RFCs) oder durch IEEE-Standards spezifiziert
 * Nachrichtenaustausch wird oft in einem _Sequenzdiagramm_ dargestellt
-* Beispiel aus dem realen Leben: Kunde bestellt Kaffee beim Bäcker
-+
+
+
+== Beispiel für ein Protokoll aus dem realen Leben: Kunde bestellt Kaffee beim Bäcker
 // TODO: Besseres Beispiel?
 // @startuml
 // Kunde -> Verkäuferin : Hallo
@@ -121,13 +133,21 @@ image::coffee-order-protocol.svg[]
 ** _Routing_ (Wegsuche) = Bestimmen der Route anhand der Zieladresse
 
 
+[.columns]
 == Schichtenmodell: Transportschicht (Transport Layer)
+
+[.column]
+--
 [.step]
 * überträgt Daten zwischen zwei _Anwendungen_ (_logische_ Verbindung)
 +
-.Quelle: _Computer Networking: A Top-Down Approach_
-image::logical-conn.png[]
+image::logical-conn.svg[width=400, align="center"]
+Quelle: _Computer Networking: A Top-Down Approach_
+--
 
+[.column]
+--
+[.step]
 * Aufgaben:
 [.step]
 ** Übertragen einzelner _Segmente_ (TCP) oder _Datagramme_ (UDP)
@@ -136,6 +156,7 @@ image::logical-conn.png[]
 ** Aufteilen des Datenstroms in Segmente
 ** Flusssteuerung
 ** Multi- und Demultiplexen der Daten von verschiedenen Anwendungen
+--
 
 
 == Schichtenmodell: Anwendungsschicht (Application Layer)
@@ -185,12 +206,10 @@ image::logical-conn.png[]
 * ermöglicht Übertragungsraten zwischen 10 MBit/s bis 400 GBit/s und Leitungslängen bis zu mehreren Hundert Metern (Kupferkabel) bzw. vielen Kilometern (Glasfaserkabel)
 
 
-== Ethernet - Rahmenformat (1)
-.Quelle: Wikipedia, https://de.wikipedia.org/wiki/Ethernet
-image::ethernet-frame.svg[]
+== Ethernet - Rahmenformat
+image::ethernet-frame.svg[width=900, align="center"]
+Quelle: _Computer Networking: A Top-Down Approach_
 
-
-== Ethernet - Rahmenformat (2)
 [.step]
 * Rahmen besteht aus
 [.step]
@@ -225,14 +244,20 @@ image::ethernet-frame.svg[]
 * Switches "lernen" die MAC-Adressen der angeschlossenen Netzelemente durch Beobachten des Verkehrs, keine manuelle Konfiguration notwendig
 
 
+[.columns]
 == Ethernet - Switching (2)
+[.column]
+--
+image::hierarchical-network.svg[width=900, align="center"]
+Quelle: _Computer Networking: A Top-Down Approach_
+--
+
+[.column]
+--
 [.step]
 * Mehrere Switches können miteinander verbunden werden, entweder auf der gleichen Ebene (aus Redundanz-Gründen) oder in einer Baumstruktur (um ein grosses Netzwerk aufzuteilen), bilden eine Broadcast-Domäne
-+
-.Quelle: _Computer Networking: A Top-Down Approach_
-image::hierarchical-network.pdf[]
-
 * Physische LANs (bestehend aus einem oder mehreren Switches und den angeschlossenen Geräten) können in _virtuelle LANs_ (VLANs) unterteilt werden, häufig um verschiedene Arten von Netzwerkverkehr zu trennen, z. B. produktiven Verkehr und Datensicherung
+--
 
 
 == WLAN
@@ -240,5 +265,5 @@ image::hierarchical-network.pdf[]
 * überträgt Daten drahtlos als Frames zwischen Netzelementen (Nodes), üblicherweise zwischen einem _Access Point_ und einem Gerät wie Laptop oder Handy
 * verwendet für die Adressierung _MAC-Adressen_
 * Standard IEEE 802.11 (TODO: Link)
-* verwendet Frequenzen zwischen 2,4 und 60 GHz und ermöglicht Übertragungsraten bis zu 46 GBit/s
+* ermöglicht Übertragungsraten bis zu 46 GBit/s und Reichweiten bis zu TODO Metern
 * TODO: ???
