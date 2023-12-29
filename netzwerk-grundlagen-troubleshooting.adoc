@@ -183,12 +183,12 @@ Quelle: _Computer Networking: A Top-Down Approach_
 * Analogie:
 [.step]
 ** Auf einer Autobahn mit n Spuren können pro Zeiteinheit maximal x LKWs einen bestimmten Punkt (z. B. eine Brücke) passieren.
-** Alle LKWs haben immer die gleiche Geschwindigkeit (wenn sie fahren).
-** Bandbreite ist von der Anzahl der Spuren und der Länge der LKWs abhängig.
+** Alle LKWs haben immer die gleiche Geschwindigkeit (wenn sie fahren) = Ausbreitungsgeschwindigkeit der elektrischen oder optischen Signale
+** Bandbreite ist von der Anzahl der Spuren (= Kanäle) und der Länge der LKWs (= Dauer eines Bits) abhängig.
 * _Durchsatz_ = die zu einem bestimmten Zeitpunkt tatsächlich genutzte Bandbreite
 * Analogie: Tatsächliche Anzahl der LKWs, die die Brücke pro Zeiteinheit passieren
 * _Latenz_ = Zeit, die eine Dateneinheit (Bit, Frame, Paket) braucht, um zwischen zwei Netzelementen übertragen zu werden, gemessen z. B. in Milli- oder Microsekunden
-* Analogie: Zeit, die ein LKW für den Weg zwischen zwei Städten braucht, abhängig von der Entfernung, seiner Geschwindigkeit und der Dauer notwendiger Zwischenstopps, z. B. an Tankstellen oder Mautstationen
+* Analogie: Zeit, die ein LKW für den Weg zwischen zwei Städten braucht, abhängig von der Entfernung, seiner Geschwindigkeit und der Dauer notwendiger Zwischenstopps, z. B. an Tankstellen oder Mautstationen (= Netzelemente auf dem Weg, z. B. Switches oder Router)
 
 
 == Übung: Arbeiten mit den VMs
