@@ -267,3 +267,106 @@ Quelle: _Computer Networking: A Top-Down Approach_
 * Standard IEEE 802.11 (TODO: Link)
 * ermöglicht Übertragungsraten bis zu 46 GBit/s und Reichweiten bis zu TODO Metern
 * TODO: ???
+
+
+== TCP
+
+
+== TCP
+[.step]
+* stellt eine _logische_ Verbindung zwischen Anwendungen auf (normalerweise) verschiedenen Hosts her und bietet eine sichere Datenübertragung über ein (möglicherweise) unsicheres Netz
+* Standard: https://datatracker.ietf.org/doc/html/rfc9293[RFC 9293]
+* Daten werden aus Sicht der Anwendungen als _Bytestrom_, aus Sicht des Netzes als einzelne Segmente übertragen
+* nutzt _Sequenznummern_, Bestätigungen, Timeouts und wiederholte Übertragung (_Retransmits_), um die sichere Datenübertragung zu gewährleisten
+* Anwendungen werden durch _Portnummern_ eindeutig identifiziert => mehrere Verbindungen von / zu einem Host gleichzeitig möglich
+* TCP-Verbindungen werden im Netz durch das _Tupel_ Quell-IP-Adresse, Quellport, Ziel-IP-Adresse und Zielport eindeutig identifiziert
+* Bevor Anwendungen die logische Verbindung nutzen können muss sie aufgebaut und danach wieder abgebaut werden
+
+
+== TCP: Header
+image::tcp-header.svg[width=900, align="center"]
+Quelle: _Computer Networking: A Top-Down Approach_
+
+
+== TCP: Portnummern
+[.step]
+* sind 16-bittige Zahlen (zwischen 0 und 65535), die eine Anwendung auf einem Host eindeutig identifizieren
+* Sender nutzt im allgemeinen zufälligen (_ephemeral_) Port
+* Server besitzen im allgemeinen feste (_well-known_) Ports, z. B 443 für HTTPS
+
+
+== TCP: Sequenznummern
+[.step]
+* sind fortlaufende 32-bittige Zahlen, die pro Verbindung die gesendeten Bytes durchnummerieren
+* zwei Sequenznummern pro Verbindung, je eine für jede Richtung
+* Sequenznummer in einem Segment ist die Nummer des ersten Bytes in diesem Segment, bei Bestätigungen die Nummer des nächsten erwarteten Bytes
+* Startwerte werden vom Betriebssystem pseudo-zufällig ausgewählt
+
+
+== TCP: Verbindungsaufbau (Handshake)
+[.step]
+* dient zur Synchronisation der Sequenznummern (Austausch der Startwerte)
+* Betriebssystem allokiert Speicher für Verwaltungsinformationen (Sequenznummern und Zustand)
+* Zusätzlich werden Grösse des _Empfangsfensters_ und die _Maximum Segment Size_ (MSS) ausgetauscht
+* Ablauf:
++
+// @startuml
+// !theme bluegray
+// A -> B: SYN(123)
+// B -> A: SYN(456) / ACK(124 = Startwert + 1)
+// A -> B: ACK(457 = Startwert + 1)
+// @enduml
+image::tcp-setup.svg[width=500, align="center"]
+
+
+== TCP: Datenübertragung
+[.step]
+* Zu übertragende Daten werden vom Betriebssystem in maximal MSS Bytes grosse Segmente aufgeteilt und gesendet
+* Empfangene Segmente müssen vom Empfänger bestätigt werden (normalerweise mindestens jedes zweite Segment oder nach einer bestimmten Zeit) => Segmente mit gesetztem ACK-Bit (können ebenfalls Daten enthalten)
+* Bestätigungssequenznummer (_Acknowledgement Number_) gibt die Nummer des nächsten erwarteten Bytes an => alle vorherigen Bytes wurden empfangen
+* Es können mehrere empfangene Segmente auf einmal bestätigt werden, siehe Sender- und Empfängerfenster
+* Bei Ausbleiben der Bestätigung nach einer bestimmten Zeit (TODO: Standardwert) werden das Segment / die Segmente erneut gesendet (_Retransmits_), bis zu TODO Mal
+
+
+== TCP: Verbindungsabbau
+[.step]
+* Beide Richtungen der Verbindung müssen abgebaut werden
+* Betriebssystem gibt Speicher für Verwaltungsinformationen wieder frei
+* Ablauf:
++
+// @startuml
+// !theme bluegray
+// A -> B: FIN(1000) / ACK(2000)
+// B -> A: ACK(1001)
+// B -> A: FIN(2000) / ACK(1001)
+// A -> B: ACK(2001)
+// @enduml
+image::tcp-teardown.svg[width=500, align="center"]
+
+
+== TCP: Fluss- und Überlaststeuerung - Sender- und Empfängerfenster
+[.step]
+* regelt die Geschwindigkeit der Datenübertragung
+* ist notwendig weil Sender schneller als Empfänger oder die Übertragungsstrecke überlastet sein können
+* TCP verwendet das _Sliding-Window_-Verfahren
+[.step]
+** Sender und Empfänger besitzen jeweils ein Fenster = Anzahl der Bytes, die der Sender senden darf, bevor er auf die Bestätigung warten muss, der kleinere Wert ist die Grenze
+** Senderfenster (_Congestion Window_) wird vom Sender an die verfügbare Bandbreite und Latenz der Übertragungsstrecke angepasst, wird am Anfang einer Datenübertragung langsam erhöht (_Slow-Start_-Algorithmus)
+** Empfängerfenster (_Receive Window_) wird durch die Grösse des Puffers für die empfangenen Pakete bestimmt
+** Empfänger teilt dem Sender sein Fenster in den Bestätigungen mit (Feld im Header)
+* Gutes Video zu dem Thema: https://www.youtube.com/watch?v=NdvWI6RH1eo
+
+
+== TCP: RST-Flag
+[.step]
+* beendet eine bestehende Verbindung sofort
+* wird in Ausnahme- oder Fehlerfällen gesendet
+[.step]
+** Verbindungsversuch zu einem nicht geöffneten Port
+** Firewall erlaubt die Verbindung nicht (manchmal)
+** Antwort auf ein ungültiges Segment (z. B. falsche Sequenznummer)
+** Server (oder Firewall, Load Balancer...) hat keine Ressourcen, die Verbindung anzunehmen
+** Schlecht programmierte Server-Software
+
+
+== Übung: `netcat` und `ss`
