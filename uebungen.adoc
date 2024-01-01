@@ -1,0 +1,37 @@
+= Netzwerke: Übungen
+
+
+== `netcat` und `ss`
+|===
+| Aktion | Befehl | Ergebnisse
+
+| Verbindungsversuch zu einem geschlossenen Port
+| `nc -v 192.168.56.4 8080`
+| Fehlermeldung von `netcat`, SYN wird mit RST beantwortet
+
+| `netcat` als Server starten
+| `nc -l 192.168.56.4 8080`
+| -
+
+| mit Server verbinden
+| `nc -v 192.168.56.4 8080`
+| Bestätigung von `netcat`, Handshake
+
+| Status mit `ss` überprüfen
+| ss -tpn \| grep :8080
+| Verbindung ist im Zustand `ESTAB`
+
+| Daten übertragen
+| Text eingeben + RETURN
+| Text wird vom Server ausgegeben, Daten-Segment mit PSH, wird mit ACK beantwortet, Sequenznummer = Länge + 1
+
+| Verbindung schliessen
+| CTRL-C eingeben, auf Client- oder Server-Seite
+| `netcat` beendet sich, Verbindungsabbau mit FIN (zweites FIN möglicherweise mit ACK zusammengefasst)
+
+| Testen, ob eine Verbindung möglich ist, ohne Daten zu übertragen
+| `nc -vz 192.168.56.4 8080`
+| Bestätigung oder Fehlermeldung von `netcat`, Verbindungsauf- und -abbau bzw. RST
+
+// TODO: Timeout + Retransmit, dazu müsste tcp-conn.py als Server erweitert werden
+|===
