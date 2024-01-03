@@ -1,6 +1,24 @@
 = Netzwerke: Übungen
 
 
+== Arbeiten mit Wireshark, `arping`
+|===
+| Aktion | Befehl | Ergebnisse
+
+| ARP-Cache leeren und anzeigen
+| `ip neigh flush all` und `ip neigh`
+| kein Eintrag für 2. VM vorhanden
+
+| ARP Requests an 2. VM senden
+| `arping -c3 192.168.56.4`
+| ARP Requests und Replies, noch kein Eintrag im Cache
+
+| 2. VM anpingen
+| `ping -c3 192.168.56.4`
+| 1x ARP Request / Reply, 3x ICMP Echo Request / Reply (noch nicht erklären), Eintrag im Cache
+|===
+
+
 == `netcat` und `ss`
 |===
 | Aktion | Befehl | Ergebnisse
@@ -12,6 +30,10 @@
 | `netcat` als Server starten
 | `nc -l 192.168.56.4 8080`
 | -
+
+| Status mit `ss` überprüfen
+| ss -tlpn \| grep :8080
+| Verbindung ist im Zustand `LISTEN`
 
 | mit Server verbinden
 | `nc -v 192.168.56.4 8080`
@@ -35,3 +57,7 @@
 
 // TODO: Timeout + Retransmit, dazu müsste tcp-conn.py als Server erweitert werden
 |===
+
+
+== TLS-Verkehr mit `curl` und Wireshark entschlüsseln
+// TODO: Stichwort SSLKEYLOGFILE
