@@ -192,6 +192,7 @@ Quelle: _Computer Networking: A Top-Down Approach_
 
 
 == Übung: Arbeiten mit den VMs
+// TODO: Übersichtsbild mit dem Testnetz
 
 
 == Netzzugangsschicht
@@ -269,7 +270,27 @@ Quelle: _Computer Networking: A Top-Down Approach_
 * TODO: ???
 
 
-== TCP
+== ARP
+[.step]
+* ermittelt Schicht-2-Adressen (üblicherweise MAC-Adressen) zu Schicht-3-Adressen (üblicherweise IP-Adressen) innerhalb eines Subnetzes (einer Broadcast-Domäne)
+* wird benötigt, um IP-Pakete in Ethernet-Frames verpackt an einen Empfänger senden zu können
+* sendet Anfragen per Ethernet-Broadcast an alle Netzelemente innerhalb eines Subnetzes, Netzelement mit der gesuchten IP-Adresse antwortet mit seiner MAC-Adresse (per Unicast)
+* Zuordnung wird in einem Cache gespeichert (standardmässig für TODO Sekunden)
+* Standard: https://datatracker.ietf.org/doc/html/rfc826[RFC 826]
+* bei IPv6 übernimmt das _Neighbor Discovery Protcol_ (NDP) die Aufgabe von ARP
+
+
+== Tool: Wireshark
+[.step]
+* ist *das* Tool zum Analysieren von Netzwerk-Protokollen und -Problemen
+* kann Netzwerkverkehr an lokalen Netzwerkschnittstellen mitlesen oder Dateien mit mitgeschnittenem Netzwerkverkehr (im PCAP-Format) einlesen
+* Pakete / Frames werden als Liste und in einer Detailansicht in der GUI angezeigt und können nach vielen Kriterien gefiltert werden
+* Zusätzlich können Datenströme (z. B. TCP, HTTP) extrahiert und Diagramme (z. B. zeitlicher Verlauf der TCP-Sequenznummern) erstellt werden
+* kann alle bekannten und sehr viele weniger bekannte Protokolle decodieren und analysieren
+* Gute Tutorials von Chris Greer: https://www.youtube.com/playlist?list=PLW8bTPfXNGdC5Co0VnBK1yVzAwSSphzpJ
+
+
+== Übung: Arbeiten mit Wireshark, `arping`
 
 
 == TCP
@@ -310,6 +331,7 @@ Quelle: _Computer Networking: A Top-Down Approach_
 * Zusätzlich werden Grösse des _Empfangsfensters_ und die _Maximum Segment Size_ (MSS) ausgetauscht
 * Ablauf:
 +
+// TODO: Zustände hinzufügen
 // @startuml
 // !theme bluegray
 // A -> B: SYN(123)
