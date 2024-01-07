@@ -13,6 +13,8 @@
 :highlightjs-theme: https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css
 
 
+// TODO: Host, Node, Netzelement oder ???
+// TODO: Kleinere Schriftart für Quellenangaben
 == Allgemeines
 
 
@@ -124,7 +126,7 @@ image::coffee-order-protocol.svg[]
 
 == Schichtenmodell: Internetschicht (Internet Layer)
 [.step]
-* überträgt Daten zwischen zwei _Hosts_ (Endsystemen), denen Adressen zugeordnet sind
+* überträgt Daten zwischen zwei _Hosts_,  denen Adressen zugeordnet sind
 * entspricht der _Vermittlungsschicht_ (3) im OSI-Modell
 * Aufgaben:
 [.step]
@@ -151,7 +153,7 @@ Quelle: _Computer Networking: A Top-Down Approach_
 * Aufgaben:
 [.step]
 ** Übertragen einzelner _Segmente_ (TCP) oder _Datagramme_ (UDP)
-** Auf- und Abbau einer Verbindung
+** Auf- und Abbau einer _logischen_ Verbindung
 ** Gesicherte Übertragung eines Datenstroms (durch Bestätigung empfangener Daten und ggf. erneutes Versenden)
 ** Aufteilen des Datenstroms in Segmente
 ** Flusssteuerung
@@ -203,7 +205,7 @@ Quelle: _Computer Networking: A Top-Down Approach_
 * überträgt Daten als Frames zwischen Netzelementen (Nodes) über Twisted-Pair-Kabel (verdrillte Doppeladern) oder Glasfaserkabel mit Hilfe von _Switches_
 * verwendet für die Adressierung _MAC-Adressen_
 * Standard IEEE 802.3 (TODO: Link)
-* wird sowohl in LANs (Firmennetze, Fertigung) als auch in WANs (DSL, Netzbetreiber - nur Sicherungsschicht) eingesetzt => heute *der* universelle Standard für die Netzzugangsschicht
+* wird sowohl in LANs als auch in WANs (DSL, Netzbetreiber - nur Sicherungsschicht) eingesetzt => heute *der* universelle Standard für die Netzzugangsschicht
 * ermöglicht Übertragungsraten zwischen 10 MBit/s bis 400 GBit/s und Leitungslängen bis zu mehreren Hundert Metern (Kupferkabel) bzw. vielen Kilometern (Glasfaserkabel)
 
 
@@ -293,9 +295,141 @@ Quelle: _Computer Networking: A Top-Down Approach_
 == Übung: Arbeiten mit Wireshark, `arping`
 
 
+== Internetschicht
+
+
+== IP
+[.step]
+* überträgt Daten als Pakete zwischen den Endpunkten (Systemen) einer Kommunikation (z. B. Laptop und Server)
+* Pakete werden dabei zwischen (Teil-)Netzen durch _Router_ weitergeleitet (_Forwarding_)
+* verwendet für die Adressierung _IP-Adressen_
+* Standard: https://datatracker.ietf.org/doc/html/rfc791[RFC 791]
+* wird sowohl in LANs als auch in WANs (DSL, Netzbetreiber) und für alle Arten von Daten (auch Audio und Video) eingesetzt => heute *das* universelle Schicht-3-Protokoll
+
+
+== IP: Adressen
+[.step]
+* _öffentliche_ (werden im Internet geroutet) und _private_ (werden nur in einem privaten Netz geroutet) Adressen
+* Jeder Host besitzt mindestens eine IP-Adresse, nämlich eine pro Netzwerkschnittstelle, und ist mit einer öffentlichen Adresse weltweit eindeutig identifizierbar
+* IPv4-Adressen:
+[.step]
+** sind 32-Bit-Zahlen (4 Bytes) => 2^32 = 4 Milliarden mögliche Adressen
+** werden üblicherweise in Punktschreibweise dargestellt => jedes Byte als Dezimalzahl, durch Punkte getrennt, z. B. 10.1.2.3
+* IPv6-Adressen:
+[.step]
+** sind 128-Bit-Zahlen (16 Bytes) => 2^128 mögliche Adressen
+** werden üblicherweise hexadezimal in 8 Gruppen von jeweils 2 Bytes = 4 Hexadezimalstellen dargestellt, wobei Gruppen, die aus 2 Nullbytes bestehen, weggelassen werden, z. B. 2001:0db8:0000:0000:0000:8a2e:0370:7334 wird zu 2001:db8::8a2e:370:7334
+
+
+== IP: Netze, Subnetze, Netzmasken, CIDR-Schreibweise
+[.step]
+* vorhandene Adressen werden (von der ICANN) in Blöcke aufgeteilt und an Firmen / Organisationen für deren Netze vergeben
+* Firmen / Organisationen teilen die Netze meist weiter in _Subnetze_ auf, wobei ein Subnetz normalerweise einer Ethernet-Broadcast-Domäne entspricht
+* Netze / Subnetze werden heute meistens in _CIDR_-Schreibweise (_Classless Inter-Domain Routing_) angegeben mit einem Netzwerkpräfix und der Präfixlänge, z. B. 192.168.1.0/24 oder 2001:db8::/48
+* Präfix identifiziert ein Netz / Subnetz eindeutig, die Länge gibt die Anzahl der Bits an, die zum Präfix gehören, die restlichen Bits werden für die Hosts in dem Netz / Subnetz verwendet
+* Adresse mit allen Host-Bits auf 1 gesetzt ist Broadcast-Adresse => adressiert alle Hosts in dem Netz / Subnetz
+* Statt der Präfixlänge kann auch eine _Netzmaske_ verwendet werden => die zum Präfix gehörenden Bits werden auf 1 gesetzt und in Punktschreibweise dargestellt, z. B. 255.255.255.0 statt /24
+* Präfixlänge bzw. Netzmaske wird auch bei IP-Adressen von Hosts angegeben bzw. konfiguriert, wichtig für die Unterscheidung zwischen Adressen im eigenen Subnetz (die direkt erreichbar sind) und Adressen ausserhalb (die über einen Router / ein Gateway erreichbar sind)
+
+
+[.columns]
+== IP: Beispiel für Netz mit Subnetzen (1)
+[.column]
+--
+image::ip-subnets-1.svg[width=400, align="center"]
+Quelle: _Computer Networking: A Top-Down Approach_
+--
+
+[.column]
+--
+image::ip-subnets-2.svg[width=400, align="center"]
+Quelle: _Computer Networking: A Top-Down Approach_
+--
+
+
+== IP: Beispiel für Netz mit Subnetzen (2)
+[.step]
+* Subnetz 10.1.2.0/25
++
+|===
+| Präfix | Länge | Netzmaske | Anzahl Hosts | Host-Adressen | Broadcast-Adresse
+
+| 10.1.2.0 | 25 | 255.255.255.128 | 126 | 10.1.2.1 - 10.1.2.126 | 10.1.2.127
+|===
+
+* Subnetz 10.1.2.128/25
++
+|===
+| Präfix | Länge | Netzmaske | Anzahl Hosts | Host-Adressen | Broadcast-Adresse
+
+| 10.1.2.128 | 25 | 255.255.255.128 | 126 | 10.1.2.129 - 10.1.2.254 | 10.1.2.255
+|===
+
+* Nützliches Tool: https://www.heise.de/netze/tools/netzwerkrechner/[Netzwerkrechner von Heise]
+
+
+== IPv4: Header
+image::ipv4-header.svg[width=900, align="center"]
+Quelle: _Computer Networking: A Top-Down Approach_
+
+
+== IPv4: TOS und TTL
+[.step]
+* _Type of service_ (TOS): besteht aus zwei Teilen
+[.step]
+** _Differentiated Services Code Point_ (DSCP): ermöglicht verschiedene Klassen von Verkehr, die im Netz unterschiedlich behandelt werden können, z. B. Downloads, Audio- und Video-Streaming oder interaktive Anwendungen wie Spiele
+** https://en.wikipedia.org/wiki/Explicit_Congestion_Notification[_Explicit Congestion Notification_ (ECN)]: eine Methode der Überlaststeuerung, siehe TCP
+* _Time-to-live_ (TTL): "Lebensdauer" des Pakets = maximale Anzahl der Hops
+[.step]
+** wird von jedem Router auf dem Weg zum Ziel um 1 erniedrigt
+** ist der Wert 0 wird das Paket verworfen
+** sorgt dafür, dass Pakete bei fehlerhaftem Routing (Kreisrouting) nicht endlos im Netz zirkulieren
+
+
+== IPv6: Header
+image::ipv6-header.svg[width=900, align="center"]
+Quelle: _Computer Networking: A Top-Down Approach_
+
+
+== IPv6: Was hat sich gegenüber IPv4 geändert?
+[.step]
+* Längere Adressen, 128 statt 32 Bits
+* Prüfsumme (weil es auch eine in den darüber liegenden Protokollen gibt), Optionen und Fragmentierung sind weggefallen => einfachere Struktur des Headers mit fester Länge
+* Type of service => Traffic class, Time-to-live => Hop limit, Upper-layer protocol => Next hdr
+
+
+== Reservierte IP-Adressen
+|===
+| Zweck | IPv4 | IPv6
+
+| Loopback (localhost) | 127.0.0.1 (eigentlich 127.0.0.0/8) | ::1
+| Link-lokale Adressen (nur im Subnetz gültig, z. B. für https://en.wikipedia.org/wiki/Zero-configuration_networking[automatische Konfiguration]) | 169.254.0.0/16 | fe80::/64
+| Private Netze | 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 | fc00::/7
+| Multicast | 224.0.0.0/4 | ff00::/8
+|===
+
+Weitere Adressbereiche siehe https://en.wikipedia.org/wiki/Reserved_IP_addresses
+
+
+== Routing (Wegsuche)
+[.step]
+* Bestimmen des Weges oder Pfades für ein IP-Paket anhand der Zieladresse
+* erfolgt auf dem sendenden Host und den Routern entlang des Weges zum Ziel
+* Hosts und Router besitzen dafür _Routing-Tabellen_ mit der Zuordnung von Zieladressen (einzelne Hosts oder Netze in CIDR-Schreibweise) zu Netzwerk-Interfaces, über die die Pakete versendet werden
+* Routing-Tabellen können von Hand (Hosts) oder durch _Routing-Protokolle_ (Router, z. B. OSPF oder BGP) konfiguriert werden
+* Hosts müssen unterscheiden zwischen direkt erreichbaren Adressen im eigenen Subnetz und Adressen, die nur über einen Router im Subnetz erreichbar sind
+* Normalerweise enthält Routing-Tabelle auf einem Host einen Default-Eintrag, der greift wenn vorher keine andere Route gefunden wird, die _Default-Route_ oder das _Default-Gateway_
+
+
+== Übung: `ip`
+
+
+== TCP
+
+
 == TCP
 [.step]
-* stellt eine _logische_ Verbindung zwischen Anwendungen auf (normalerweise) verschiedenen Hosts her und bietet eine sichere Datenübertragung über ein (möglicherweise) unsicheres Netz
+* stellt eine _logische_ Verbindung zwischen Anwendungen auf (normalerweise) verschiedenen Hosts her und ermöglicht eine sichere Datenübertragung über ein (möglicherweise) unsicheres Netz
 * Standard: https://datatracker.ietf.org/doc/html/rfc9293[RFC 9293]
 * Daten werden aus Sicht der Anwendungen als _Bytestrom_, aus Sicht des Netzes als einzelne Segmente übertragen
 * nutzt _Sequenznummern_, Bestätigungen, Timeouts und wiederholte Übertragung (_Retransmits_), um die sichere Datenübertragung zu gewährleisten
@@ -377,6 +511,7 @@ image::tcp-teardown.svg[width=500, align="center"]
 ** Empfängerfenster (_Receive Window_) wird durch die Grösse des Puffers für die empfangenen Pakete bestimmt
 ** Empfänger teilt dem Sender sein Fenster in den Bestätigungen mit (Feld im Header)
 * Gutes Video zu dem Thema: https://www.youtube.com/watch?v=NdvWI6RH1eo
+* zusätzlich kann https://en.wikipedia.org/wiki/Explicit_Congestion_Notification[_Explicit Congestion Notification_ (ECN)] verwendet werden
 
 
 == TCP: RST-Flag
