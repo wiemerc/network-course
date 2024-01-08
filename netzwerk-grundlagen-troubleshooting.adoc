@@ -526,4 +526,12 @@ image::tcp-teardown.svg[width=500, align="center"]
 ** Schlecht programmierte Server-Software
 
 
+== Tool: `netcat`
+[.step]
+* Kommandozeilentool zum Testen von und Fehlersuche in Netzwerken
+* kann sich mit beliebigen UDP- und TCP-Ports verbinden und kann als Server gestartet werden
+* liest Daten von der Standardeingabe und sendet sie über UDP oder TCP und schreibt empfangene Daten auf die Standardausgabe
+* nützlich unter anderem zum Testen, ob eine Verbindung zu einem bestimmten Port möglich ist (oder z. B. von einer Firewall blockiert wird)
+
+
 == Übung: `netcat` und `ss`
