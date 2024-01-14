@@ -10,12 +10,14 @@
 | kein Eintrag für 2. VM vorhanden
 
 | ARP Requests an 2. VM senden
-| `arping -c3 192.168.56.4`
+| `arping -c3 192.168.56.3`
 | ARP Requests und Replies, noch kein Eintrag im Cache
 
 | 2. VM anpingen
-| `ping -c3 192.168.56.4`
+| `ping -c3 192.168.56.3`
 | 1x ARP Request / Reply, 3x ICMP Echo Request / Reply (noch nicht erklären), Eintrag im Cache
+
+// TODO: 2. VM mit IPv6 anpingen
 |===
 
 
@@ -46,6 +48,33 @@
 | Route wieder anlegen
 | `ip route add 192.168.56.0/24 dev enp0s3`, `ip route get 192.168.56.3`
 | Route ist wieder vorhanden, Route für IP-Adresse zeigt wieder auf das richtige Interface, IP-Adresse ist wieder pingbar
+|===
+
+
+== ICMP / Routing
+|===
+| Aktion | Befehl | Ergebnisse
+
+| _Host unreachable_ nachstellen
+a|
+- auf 1. VM: Default-Route und Route für das Netz 192.168.178.0/24 löschen mit `sudo ip route del default` und `sudo ip route del 192.168.178.0/24`
+- auf 1. VM: Route für das Netz 192.168.178.0/24 über die 2. VM hinzufügen mit `sudo ip route add 192.168.178.0/24 via 192.168.56.3`
+- auf 1. VM: *Nichtexistierende* Adresse in diesem Netz anpingen mit `ping -c3 192.168.178.100`
+| Adresse ist nicht pingbar, ICMP _Echo Requests_ werden mit ICMP _Destination unreachable (Host unreachable)_ beantwortet
+
+| _Fragmentation needed_ nachstellen
+a|
+- Routen wie oben
+- auf 2. VM MTU für das Interface für 192.168.178.0/24 auf 1000 setzen mit `sudo ip l s enp0s9 mtu 1000`
+- auf 1. VM *existierende* Adresse in diesem Netz mit Paketen > 1000 Bytes und gesetztem DF-Flag anpingen mit `ping -c3 -s1200 -M do 192.168.178.22`
+| Adresse ist nicht pingbar, der 1. ICMP _Echo Request_ wird mit ICMP _Destination unreachable (Fragmentation needed)_ beantwortet, danach erlaubt der lokale Netzwerk-Stack das Senden der zu grossen Pakete nicht mehr weil er durch die ICMP-Nachricht die MTU des nächsten Hops (192.168.56.3) gelernt hat
+
+| _Network unreachable_ nachstellen
+a|
+- auf 2. VM: Default-Route löschen mit `sudo ip route del default`
+- auf 1. VM: Route für das Netz 10.0.0.0/8 über die 2. VM hinzufügen mit `sudo ip route add 10.0.0.0/8 via 192.168.56.3`
+- auf 1. VM: Adresse in diesem Netz anpingen mit `ping -c3 10.0.0.1`
+| Adresse ist nicht pingbar, ICMP _Echo Requests_ werden mit ICMP _Destination unreachable (Network unreachable)_ beantwortet
 |===
 
 
