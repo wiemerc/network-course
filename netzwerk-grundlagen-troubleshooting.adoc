@@ -15,6 +15,7 @@
 
 // TODO: Host, Node, Netzelement oder ???
 // TODO: Kleinere Schriftart für Quellenangaben
+// TODO: Hop definieren
 == Allgemeines
 
 
@@ -108,6 +109,10 @@ image::coffee-order-protocol.svg[]
 | Transportschicht | UDP, TCP
 | Anwendungsschicht | HTTP(S), DNS
 |===
+
+
+== TCP/IP-Protokollstapel
+// TODO: Bild
 
 
 == Schichtenmodell: Netzzugangsschicht (Link Layer)
@@ -219,7 +224,7 @@ Quelle: _Computer Networking: A Top-Down Approach_
 ** Quell- und Zieladresse
 ** optional einem VLAN-Tag
 ** einem Typ-Feld, das das nächsthöhere Protokoll (IP, ARP) angibt
-** den Nutzdaten (z. B. das IP-Paket, zwischen 46 und 1500 Bytes lang)
+** den Nutzdaten (z. B. das IP-Paket, zwischen 46 und 1500 Bytes lang, bei _Jumbo Frames_ bis zu 9000 Bytes)
 ** einer Prüfsumme (CRC)
 * Vor dem Rahmen wird eine feste Bytefolge gesendet, mit deren Hilfe der Empfänger den Beginn eines Rahmens erkennen und sich synchronisieren kann
 
@@ -272,14 +277,14 @@ Quelle: _Computer Networking: A Top-Down Approach_
 * TODO: ???
 
 
-== ARP
+== Address Resolution Protocol (ARP)
 [.step]
 * ermittelt Schicht-2-Adressen (üblicherweise MAC-Adressen) zu Schicht-3-Adressen (üblicherweise IP-Adressen) innerhalb eines Subnetzes (einer Broadcast-Domäne)
 * wird benötigt, um IP-Pakete in Ethernet-Frames verpackt an einen Empfänger senden zu können
 * sendet Anfragen per Ethernet-Broadcast an alle Netzelemente innerhalb eines Subnetzes, Netzelement mit der gesuchten IP-Adresse antwortet mit seiner MAC-Adresse (per Unicast)
 * Zuordnung wird in einem Cache gespeichert (standardmässig für TODO Sekunden)
 * Standard: https://datatracker.ietf.org/doc/html/rfc826[RFC 826]
-* bei IPv6 übernimmt das _Neighbor Discovery Protcol_ (NDP) die Aufgabe von ARP
+* bei IPv6 übernimmt das _Neighbor Discovery Protcol_ (NDP, Teil von ICMPv6) die Aufgabe von ARP
 
 
 == Tool: Wireshark
@@ -298,7 +303,7 @@ Quelle: _Computer Networking: A Top-Down Approach_
 == Internetschicht
 
 
-== IP
+== Internet Protocol (IP)
 [.step]
 * überträgt Daten als Pakete zwischen den Endpunkten (Systemen) einer Kommunikation (z. B. Laptop und Server)
 * Pakete werden dabei zwischen (Teil-)Netzen durch _Router_ weitergeleitet (_Forwarding_)
@@ -368,6 +373,19 @@ Quelle: _Computer Networking: A Top-Down Approach_
 * Nützliches Tool: https://www.heise.de/netze/tools/netzwerkrechner/[Netzwerkrechner von Heise]
 
 
+== Reservierte IP-Adressen
+|===
+| Zweck | IPv4 | IPv6
+
+| Loopback (localhost) | 127.0.0.1 (eigentlich 127.0.0.0/8) | ::1
+| Link-lokale Adressen (nur im Subnetz gültig, z. B. für https://en.wikipedia.org/wiki/Zero-configuration_networking[automatische Konfiguration]) | 169.254.0.0/16 | fe80::/64
+| Private Netze | 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 | fc00::/7
+| Multicast | 224.0.0.0/4 | ff00::/8
+|===
+
+Weitere Adressbereiche siehe https://en.wikipedia.org/wiki/Reserved_IP_addresses
+
+
 == IPv4: Header
 image::ipv4-header.svg[width=900, align="center"]
 Quelle: _Computer Networking: A Top-Down Approach_
@@ -398,22 +416,17 @@ Quelle: _Computer Networking: A Top-Down Approach_
 * Type of service => Traffic class, Time-to-live => Hop limit, Upper-layer protocol => Next hdr
 
 
-== Reservierte IP-Adressen
-|===
-| Zweck | IPv4 | IPv6
-
-| Loopback (localhost) | 127.0.0.1 (eigentlich 127.0.0.0/8) | ::1
-| Link-lokale Adressen (nur im Subnetz gültig, z. B. für https://en.wikipedia.org/wiki/Zero-configuration_networking[automatische Konfiguration]) | 169.254.0.0/16 | fe80::/64
-| Private Netze | 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 | fc00::/7
-| Multicast | 224.0.0.0/4 | ff00::/8
-|===
-
-Weitere Adressbereiche siehe https://en.wikipedia.org/wiki/Reserved_IP_addresses
+== IP: Grösse eines Pakets, Maximum Transmission Unit (MTU)
+[.step]
+* Felder _Datagram length_ (IPv4) bzw. _Payload length_ (IPv6) geben die Grösse eines IP-Pakets mit bzw. ohne den Header an => Pakete können maximal 65535 Bytes = 64KB bzw. 64KB + 40 Bytes gross sein
+* MTU ist die maximale Grösse eines IP-Pakets (einschliesslich des Headers), das über eine Netzwerkschnittstelle in einem Frame übertragen werden kann (bei Ethernet üblicherweise 1500 Bytes)
+* Bei IPv4 können Pakete grösser als die MTU in mehrere kleinere Pakete aufgeteilt = _fragmentiert_ werden (wenn sie nicht in den Optionen das Flag _Don't Fragment_ gesetzt haben)
+* Betriebssystem kann mit Hilfe von ICMP-Nachrichten (siehe unten) die sogenannte _Path MTU_ = kleinste MTU aller Hops auf dem Weg zum Ziel bestimmen
 
 
 == Routing (Wegsuche)
 [.step]
-* Bestimmen des Weges oder Pfades für ein IP-Paket anhand der Zieladresse
+* Bestimmen des Weges oder Pfades für ein IP-Paket anhand der Zieladresse, möglicherweise über einen oder mehrere _Router_
 * erfolgt auf dem sendenden Host und den Routern entlang des Weges zum Ziel
 * Hosts und Router besitzen dafür _Routing-Tabellen_ mit der Zuordnung von Zieladressen (einzelne Hosts oder Netze in CIDR-Schreibweise) zu Netzwerk-Interfaces, über die die Pakete versendet werden
 * Routing-Tabellen können von Hand (Hosts) oder durch _Routing-Protokolle_ (Router, z. B. OSPF oder BGP) konfiguriert werden
@@ -424,7 +437,66 @@ Weitere Adressbereiche siehe https://en.wikipedia.org/wiki/Reserved_IP_addresses
 == Übung: `ip`
 
 
-== TCP
+== Internet Control Message Protocol (ICMP)
+[.step]
+* dient zur Übertragung von Verwaltungsinformationen und Fehlermeldungen
+* Nachrichten werden durch _Type_ und _Code_ am Anfang der Nachricht unterschieden, der Rest der Nachricht ist davon abhängig
+* Mit ICMPv6 sind einige neue Typen dazugekommen, unter anderem sind das Neighbor Discovery Protocol (NDP) und das Multicast Listener Discovery (MLD) Teil von ICMPv6
+* Fehlermeldungen werden an den Absender des zugehörigen IP-Pakets (das den Fehler verursacht hat) gesendet und enthalten dessen IP-Header und die ersten 8 Bytes des UDP- oder TCP-Headers
+
+
+== ICMP: Wichtige Nachrichtentypen (1)
+// TODO: Welche Namen? Wikipedia? RFCs? Wireshark?
+|===
+| Fehler- / Anwendungsfall | Typ IPv4 | Typ IPv6
+
+| Prüfen der Erreichbarkeit eines Hosts, wird von `ping` verwendet
+| Echo Request / Echo Reply
+| Echo Request / Echo Reply
+
+| Netzwerk ist nicht erreichbar (Netz des Hosts ist nicht am Router angeschlossen und es gibt keine Route dorthin)
+| Destination unreachable - Network unreachable
+| Destination unreachable - No route to destination
+|===
+
+
+== ICMP: Wichtige Nachrichtentypen (2)
+|===
+| Fehler- / Anwendungsfall | Typ IPv4 | Typ IPv6
+
+| Host ist nicht erreichbar (Netz des Hosts ist am Router angeschlossen aber Hostadresse kann nicht über ARP / NDP aufgelöst werden weil der Host nicht auf ARP / NDP Requests antwortet)
+| Destination unreachable - Host unreachable
+| Destination unreachable - Address unreachable
+
+| Port auf dem Host ist nicht erreichbar, nur bei UDP (bei TCP wird auf TCP-Ebene ein Reset-Segment gesendet)
+| Destination unreachable - Port unreachable
+| Destination unreachable - Port unreachable
+|===
+
+
+== ICMP: Wichtige Nachrichtentypen (3)
+|===
+| Fehler- / Anwendungsfall | Typ IPv4 | Typ IPv6
+
+| Paket ist grösser als die MTU des Interfaces, über das der Router das Paket versenden würde, und darf nicht fragmentiert werden (das Flag _Don't Fragment_ ist in den Optionen im IP-Header gesetzt, nur IPv4), wird für _Path MTU Discovery_ genutzt
+| Destination unreachable - Fragmentation required and DF flag set
+| Packet too big (immer wenn das Paket grösser als die MTU ist weil es bei IPv6 keine Fragmentierung und damit kein DF-Flag gibt)
+|===
+
+
+== Multicast / IGMP
+[.step]
+* sendet Pakete an eine Gruppe von Hosts = spezielle IP-Adressen im Netz 224.0.0.0/4 bzw. ff00::/8
+* Hosts können einer Multicast-Gruppe beitreten und damit Interesse an den Paketen / Daten, die an diese Gruppe gesendet werden, bekunden und die Gruppe auch wieder verlassen
+* Beitreten zu und Verlassen von Multicast-Gruppen wird über das _Internet Group Management Protocol_ (IGMP) verwaltet (_Multicast Listener Discovery_ (MLD) bei IPv6, Teil von ICMPv6)
+* auf Ethernet-Ebene wird Multicast-Verkehr entweder an alle Hosts im Subnetz gesendet oder der Switch "lernt" (durch sogenanntes _IGMP Snooping_) welche Hosts zu einer Multicast-Gruppe gehören und sendet den entsprechenden Verkehr nur an diese Geräte
+* wird unter anderem von Routing-Protokollen und Multicast DNS verwendet
+
+
+== Übung: `ip`, `ping`, Routing und ICMP
+
+
+== Transmission Control Protocol (TCP)
 
 
 == TCP
