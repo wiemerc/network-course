@@ -422,6 +422,7 @@ Quelle: _Computer Networking: A Top-Down Approach_
 * MTU ist die maximale Grösse eines IP-Pakets (einschliesslich des Headers), das über eine Netzwerkschnittstelle in einem Frame übertragen werden kann (bei Ethernet üblicherweise 1500 Bytes)
 * Bei IPv4 können Pakete grösser als die MTU in mehrere kleinere Pakete aufgeteilt = _fragmentiert_ werden (wenn sie nicht in den Optionen das Flag _Don't Fragment_ gesetzt haben)
 * Betriebssystem kann mit Hilfe von ICMP-Nachrichten (siehe unten) die sogenannte _Path MTU_ = kleinste MTU aller Hops auf dem Weg zum Ziel bestimmen
+* Guter Artikel zu dem Thema: https://www.cloudflare.com/learning/network-layer/what-is-mtu/
 
 
 == Routing (Wegsuche)
@@ -432,9 +433,6 @@ Quelle: _Computer Networking: A Top-Down Approach_
 * Routing-Tabellen können von Hand (Hosts) oder durch _Routing-Protokolle_ (Router, z. B. OSPF oder BGP) konfiguriert werden
 * Hosts müssen unterscheiden zwischen direkt erreichbaren Adressen im eigenen Subnetz und Adressen, die nur über einen Router im Subnetz erreichbar sind
 * Normalerweise enthält Routing-Tabelle auf einem Host einen Default-Eintrag, der greift wenn vorher keine andere Route gefunden wird, die _Default-Route_ oder das _Default-Gateway_
-
-
-== Übung: `ip`
 
 
 == Internet Control Message Protocol (ICMP)
@@ -490,10 +488,44 @@ Quelle: _Computer Networking: A Top-Down Approach_
 * Hosts können einer Multicast-Gruppe beitreten und damit Interesse an den Paketen / Daten, die an diese Gruppe gesendet werden, bekunden und die Gruppe auch wieder verlassen
 * Beitreten zu und Verlassen von Multicast-Gruppen wird über das _Internet Group Management Protocol_ (IGMP) verwaltet (_Multicast Listener Discovery_ (MLD) bei IPv6, Teil von ICMPv6)
 * auf Ethernet-Ebene wird Multicast-Verkehr entweder an alle Hosts im Subnetz gesendet oder der Switch "lernt" (durch sogenanntes _IGMP Snooping_) welche Hosts zu einer Multicast-Gruppe gehören und sendet den entsprechenden Verkehr nur an diese Geräte
+* kann nur mit UDP als Transportprotokoll benutzt werden (weil mit TCP eine 1:1-Verbindung aufgebaut werden muss)
 * wird unter anderem von Routing-Protokollen und Multicast DNS verwendet
 
 
 == Übung: `ip`, `ping`, Routing und ICMP
+
+
+== Transport- und Anwendungsschicht
+
+
+== User Datagram Protocol (UDP)
+
+
+== UDP
+[.step]
+* ermöglicht einen ungesicherten Austausch von Nachrichten oder _Datagrammen_ zwischen Anwendungen auf (normalerweise) verschiedenen Hosts
+* Standard: https://datatracker.ietf.org/doc/html/rfc768[RFC 768]
+* keine Bestätigung empfangener Nachrichten oder wiederholte Übertragung (_Fire and forget_), fehlerhaft übertragene Daten werden normalerweise durch eine Prüfsumme erkannt 
+* Anwendungen werden durch _Portnummern_ eindeutig identifiziert => mehrere Anwendungen auf einem Host können gleichzeitig UDP nutzen
+* sinnvoll wenn der Verlust einzelner Nachrichten / Datagramme nicht kritisch ist, die sichere Übertragung durch ein darüber liegendes Protokoll sichergestellt wird oder Multicast (weil keine Verbindung aufgebaut werden muss)
+
+
+== UDP: Header
+image::udp-header.svg[width=800, align="center"]
+Quelle: _Computer Networking: A Top-Down Approach_
+
+
+== Tool: `traceroute`
+[.step]
+* ist ein Tool zum Ermitteln der Route, die Pakte zu einer bestimmten IP-Adresse nehmen => Liste der _Hops_ (Router, Firewalls, ...) auf dem Weg
+* kann beim Analysieren von Routing-Problemen nützlich sein oder um zu sehen, welche Netzelemente (z. B. Firewalls) eine Verbindung blockieren
+* sendet UDP- oder TCP-Pakete an zufällige Ports, setzt Time to Live / Hop Limit im IP-Header auf 1, 2, 3...
+* Hops auf dem Weg antworten mit ICMP-Time-Exceeded-Nachrichten, das Ziel mit einer ICMP-Destination-Unreachable-Nachricht (bei UDP) => `traceroute` gibt die Absender der Nachrichten aus
+* funktioniert nur, wenn die ICMP-Nachrichten nicht blockiert werden, was heute oft der Fall ist
+* Alternativen: `tracepath`, `tracert` (Windows)
+
+
+== Übung: `traceroute`
 
 
 == Transmission Control Protocol (TCP)
@@ -504,7 +536,7 @@ Quelle: _Computer Networking: A Top-Down Approach_
 * stellt eine _logische_ Verbindung zwischen Anwendungen auf (normalerweise) verschiedenen Hosts her und ermöglicht eine sichere Datenübertragung über ein (möglicherweise) unsicheres Netz
 * Standard: https://datatracker.ietf.org/doc/html/rfc9293[RFC 9293]
 * Daten werden aus Sicht der Anwendungen als _Bytestrom_, aus Sicht des Netzes als einzelne Segmente übertragen
-* nutzt _Sequenznummern_, Bestätigungen, Timeouts und wiederholte Übertragung (_Retransmits_), um die sichere Datenübertragung zu gewährleisten
+* nutzt Prüfsummen, _Sequenznummern_, Bestätigungen, Timeouts und wiederholte Übertragung (_Retransmits_), um die sichere Datenübertragung zu gewährleisten
 * Anwendungen werden durch _Portnummern_ eindeutig identifiziert => mehrere Verbindungen von / zu einem Host gleichzeitig möglich
 * TCP-Verbindungen werden im Netz durch das _Tupel_ Quell-IP-Adresse, Quellport, Ziel-IP-Adresse und Zielport eindeutig identifiziert
 * Bevor Anwendungen die logische Verbindung nutzen können muss sie aufgebaut und danach wieder abgebaut werden
