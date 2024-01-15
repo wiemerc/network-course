@@ -78,6 +78,16 @@ a|
 |===
 
 
+== `traceroute`
+|===
+| Aktion | Befehl | Ergebnisse
+
+| Route zu wireshark.org und zu www.govt.nz
+| `traceroute -q1 wireshark.org` und `traceroute -q1 www.govt.nz` (VMs müssen Internet-Verbindung haben)
+| UDP-Pakte zu aufsteigenden Ports, aufsteigende TTL, werden mit ICMP Time Exceeded bzw. mit Destination Unreachable beantwortet
+|===
+
+
 == `netcat` und `ss`
 |===
 | Aktion | Befehl | Ergebnisse
