@@ -88,6 +88,30 @@ a|
 |===
 
 
+== `dig`
+|===
+| Aktion | Befehl | Ergebnisse
+
+| IP-Adressen, Mail-Server nachschlagen
+| `dig www.mvhs.de`, `dig -t AAAA www.heise.de`, `dig -t MX mvhs.de`
+| nur www.heise.de hat eine IPv6-Adresse, unterschiedliche TTLs
+
+| Reverse Lookup
+| `dig -t PTR 4.4.8.8.in-addr.arpa` bzw. `dig -x 8.8.4.4`
+| gibt den Namen dns.google zurück
+
+| Service Discovery
+| `dig -t SRV _http._tcp.dns-sd.org`
+| gibt Namen des Hosts zurück, der den Dienst _http_ in der Domäne .dns-sd.org anbietet (= Web Server)
+
+| Iterative Auflösung eines Namens
+a|
+- Anfrage an einen der Root-Server (hier A): `dig +norecurse +all +yaml www.stmd.bayern.de @198.41.0.4 \| yq '.[] \| .message.response_message_data \| pick(["ANSWER_SECTION", "AUTHORITY_SECTION", "ADDITIONAL_SECTION"])'` => keine Antwort, aber Liste mit Namen und IP-Adressen der Name Server für .de
+- Anfrage an einen der Server für .de (hier S): `dig +norecurse +all +yaml www.stmd.bayern.de @195.243.137.26 \| yq '.[] \| .message.response_message_data \| pick(["ANSWER_SECTION", "AUTHORITY_SECTION", "ADDITIONAL_SECTION"])'` => keine Antwort, aber Liste mit Namen und IP-Adressen der Name Server für .bayern.de
+- Anfrage an einen der Server für .bayern.de: `dig +norecurse +all +yaml www.stmd.bayern.de @195.200.70.121 \| yq '.[] \| .message.response_message_data \| pick(["ANSWER_SECTION", "AUTHORITY_SECTION", "ADDITIONAL_SECTION"])'` => Antwort mit CNAME- und A-Record (anscheinend sind die Server von .bayern.de auch für die Subdomänen zuständig (bilden einen _Zone_))
+| wie links beschrieben, zusätzlich sind die TTLs interessant
+|===
+
 == `netcat` und `ss`
 |===
 | Aktion | Befehl | Ergebnisse
