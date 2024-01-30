@@ -16,6 +16,7 @@
 // TODO: Host, Node, Netzelement oder ???
 // TODO: Kleinere Schriftart für Quellenangaben
 // TODO: Hop definieren
+// TODO: Sicherheits- / Datenschutzaspekte ansprechen wie ARP / IP Spoofing, DNS-Amplification-Angriffe, Cookies...
 == Allgemeines
 
 
@@ -528,18 +529,121 @@ Quelle: _Computer Networking: A Top-Down Approach_
 == Übung: `traceroute`
 
 
+== Domain Name System (DNS)
+
+
+== DNS (1)
+[.step]
+* ist eine über das Internet verteilte Datenbank mit der Zuordnung von _Hostnamen_ zu IP-Adressen und anderen Informationen
+* besteht aus einer Software-Bibliothek auf jedem Host und Servern
+* ist _hierarchisch_ aufgebaut mit
+[.step]
+** einer (namenlosen) _Root_-Domäne
+** _Top-Level_-Domänen (TLDs) wie .de oder .com
+** einer Domäne pro Firma / Organisation wie z. B. bayern.de
+** ggf. weiteren Subdomänen wie z. B. stmd.bayern.de
+
+
+== DNS (2)
+* Für jede Domäne sind ein oder mehrere _Name Server_ verantwortlich, um Anfragen zu beantworten, die sogenannten _massgeblichen_ oder _authoritative_ Server.
+* Zusätzlich besitzen Firmen / Organisationen / Internet Service Provider Name Server, die sogenannten _Resolver_, die Anfragen für die Clients ausführen.
+* Standard: https://datatracker.ietf.org/doc/html/rfc1035[RFC 1035]
+* Gute Artikel zu DNS: https://www.cloudflare.com/learning/dns/what-is-dns/
+
+
+== DNS: Wie funktionieren Anfragen und Antworten?
+[.step]
+* Namen, z. B Hostnamen müssen mit allen Domänen in *aufsteigender* Reihenfolge angegeben werden, sogenannte _vollqualifizierte_ Namen (_Fully Qualified Domain Names_ (FQDNs)), z. B. www.stmd.bayern.de
+* Name Server müssen nacheinander in *absteigender* Reihenfolge angefragt werden.
+* Alle Name Server bis auf den letzten antworten (wenn sie den Namen kennen) mit den Namen und IP-Adressen der Name Server, die für die entsprechende Domäne zuständig sind, der letzte antwortet mit der / den IP-Adresse(n) des Hosts.
+* Ein Client oder Resolver kann entweder die notwendigen Anfragen alle selber stellen (_iterativ_) oder den angefragten Server "beauftragen", die weiteren Anfragen für ihn durchzuführen (_rekursiv_), Clients arbeiten normalerweise rekursiv, Resolver iterativ.
+* Sowohl Clients (im Betriebssystem und / oder in Anwendungen wie Browsern) als auch Server haben einen Cache, um die Anzahl der Anfragen zu reduzieren. Lebensdauer (TTL, üblicherweise Stunden oder Tage) in den Antworten gibt an, wie lange Antworten im Cache verbleiben.
+
+
+== DNS: Beispiel für eine Namensauflösung
+// @startuml
+// !theme bluegray
+// Client -> Resolver: IP-Adresse für www.stmd.bayern.de?
+// Resolver -> "Root-Server": IP-Adresse für www.stmd.bayern.de?
+// "Root-Server" -> Resolver: Liste der Name Server für .de
+// Resolver -> "Server für .de": IP-Adresse für www.stmd.bayern.de?
+// "Server für .de" -> Resolver: Liste der Name Server für .bayern.de
+// Resolver -> "Server für .bayern.de": IP-Adresse für www.stmd.bayern.de?
+// "Server für .bayern.de" -> Resolver: IP-Adresse für www.stmd.bayern.de ist 195.200.71.141
+// Resolver -> Client: IP-Adresse für www.stmd.bayern.de ist 195.200.71.141
+// @enduml
+image::dns-name-resolution.svg[width=1800, align="center"]
+
+
+[.columns]
+== DNS: Nachrichten
+
+[.column]
+--
+image::dns-message.svg[width=900, align="center"]
+Quelle: _Computer Networking: A Top-Down Approach_
+--
+
+[.column]
+--
+[.step]
+* Nachrichten werden normalerweise über UDP (Port 53) transportiert, alternativ über TCP, TLS (_DoT_), HTTPS (_DoH_) oder QUIC (_DoQ_)
+* Nachrichten können optional signiert werden, um die Authentizität sicherzustellen (https://en.wikipedia.org/wiki/Domain_Name_System_Security_Extensions[DNSSEC])
+--
+
+
+== DNS: Record-Typen (1)
+|===
+| Typ | Verwendung
+
+| A | IPv4-Adresse zu einem Hostnamen (Standardtyp von Tools wie `dig` und `nslookup`)
+| AAAA | IPv6-Adresse zu einem Hostnamen
+| CNAME | Tatsächlicher Hostname (_Canonical Name_) zu einem Alias
+| MX | Mail Server, der für eine Domäne zuständig ist
+| NS | Name Server, der für eine Domäne zuständig ist
+|===
+
+
+== DNS: Record-Typen (2)
+|===
+| Typ | Verwendung
+
+| PTR | Hostname zu einer IP-Adresse (_Reverse Lookup_, IP-Adresse wird in umgekehrter Reihenfolge in den Domänen .in-addr.arpa bzw. .ip6.arpa gesucht)
+| SRV | Name(n) des / der Hosts, der / die einen bestimmten Dienst anbietet / anbieten, wird für DNS https://en.wikipedia.org/wiki/Zero-configuration_networking#DNS-based_service_discovery[_Service Discovery_] benutzt
+|===
+
+
+== DNS: Multicast DNS (mDNS)
+[.step]
+* ist ein Verfahren, um in einem Subnetz ohne einen DNS-Server und ohne Konfiguration der Geräte Namen auflösen zu können
+* sendet Anfragen per Multicast (an die Adresse 224.0.0.251 oder ff02::fb) an alle Geräte im Subnetz, die mDNS unterstützen
+* Gerät, das den gesuchten Namen besitzt, antwortet mit seiner IP-Adresse, ebenfalls per Multicast
+* wird unter anderem von Apple's https://en.wikipedia.org/wiki/Bonjour_(software)[_Bonjour_] verwendet
+
+
+== DNS: DNS Service Discovery (DNS SD)
+[.step]
+* ist ein Verfahren, um mit Hilfe von DNS-SRV-Records den Host / die Hosts zu finden, der / die einen bestimmten Dienst anbietet / anbieten
+* Service-Namen haben üblicherweise die Form `_service1._udp.example.com` oder `_service2._tcp.example.com`
+* wird unter anderem von Apple's Bonjour und von Microsoft's Active Directory verwendet
+* siehe auch https://www.oreilly.com/library/view/zero-configuration-networking/0596101007/ch04.html
+
+
+== Übung: `dig`
+
+
 == Transmission Control Protocol (TCP)
 
 
 == TCP
 [.step]
 * stellt eine _logische_ Verbindung zwischen Anwendungen auf (normalerweise) verschiedenen Hosts her und ermöglicht eine sichere Datenübertragung über ein (möglicherweise) unsicheres Netz
-* Standard: https://datatracker.ietf.org/doc/html/rfc9293[RFC 9293]
 * Daten werden aus Sicht der Anwendungen als _Bytestrom_, aus Sicht des Netzes als einzelne Segmente übertragen
 * nutzt Prüfsummen, _Sequenznummern_, Bestätigungen, Timeouts und wiederholte Übertragung (_Retransmits_), um die sichere Datenübertragung zu gewährleisten
 * Anwendungen werden durch _Portnummern_ eindeutig identifiziert => mehrere Verbindungen von / zu einem Host gleichzeitig möglich
 * TCP-Verbindungen werden im Netz durch das _Tupel_ Quell-IP-Adresse, Quellport, Ziel-IP-Adresse und Zielport eindeutig identifiziert
 * Bevor Anwendungen die logische Verbindung nutzen können muss sie aufgebaut und danach wieder abgebaut werden
+* Standard: https://datatracker.ietf.org/doc/html/rfc9293[RFC 9293]
 
 
 == TCP: Header
