@@ -152,5 +152,87 @@ a|
 |===
 
 
+== `curl`
+|===
+| Aktion | Befehl | Ergebnisse
+
+| httpbin als Container starten
+| auf der 2. VM: `docker run -p 8080:80 kennethreitz/httpbin`
+| httpbin ist unter der URL http://192.168.56.3:8080/ erreichbar
+
+| verschiedene Methoden: GET und POST + Daten
+| `curl -v http://192.168.56.3:8080/get` und `curl -v -X POST -d bla=blub http://192.168.56.3:8080/post`
+| Anfrage wird als JSON zurückgegeben
+
+| Setzen eines Headers
+| `curl -v -H 'User-Agent: my-agent/1.0' http://192.168.56.3:8080/get` und `curl -v -H 'X-My-Header: bla' http://192.168.56.3:8080/get`
+| Gesetzte Header werden zurückgegeben
+
+| Anfrage mit Query-String
+| `curl -v 'http://192.168.56.3:8080/get?abc=123&xyz=456'`
+| Argumente im Query-String (`abc` und `xyz`) werden zurückgegeben
+
+| Anfrage mit Authentifizierung
+a|
+* Benutzer / Passwort fehlen: `curl -v http://192.168.56.3:8080/basic-auth/hansi/hansi123`
+* Benutzer / Passwort falsch: `curl -v -u hansi:hansi12 http://192.168.56.3:8080/basic-auth/hansi/hansi123`
+* Benutzer / Passwort richtig: `curl -v -u hansi:hansi123 http://192.168.56.3:8080/basic-auth/hansi/hansi123`
+a|
+* Status-Code 401 (Unauthorized), Header `WWW-Authenticate` enthält den Wert `Basic` => Authentifizierung mit Benutzer / Passwort möglich
+* Status-Code 401 (Unauthorized), Header `WWW-Authenticate` enthält den Wert `Basic` => Authentifizierung mit Benutzer / Passwort möglich
+* Status-Code 200 (OK)
+
+| Weiterleitung zu einer anderen URL
+| `curl -v -L 'http://192.168.56.3:8080/redirect-to?url=http%3A%2F%2F192.168.56.3%3A8080%2Fget&status_code=302'` (die Ziel-URL wird als Parameter URL-codiert angegeben)
+| Server antwortet mit Status-Code 302, der Header `Location` enthält die Ziel-URL, `curl` folgt wegen der Option `-L` der Weiterleitung
+
+| Cookies
+a|
+* Server setzt Cookie, Client speichert Cookie in einer Datei: `curl -v -c /tmp/cookies.txt 'http://192.168.56.3:8080/cookies/set?bla=blub'`
+* Client liest Cookie aus einer Datei und sendet es an den Server: `curl -v -b @/tmp/cookies.txt http://192.168.56.3:8080/cookies`
+a|
+* Server sendet den Header `Set-Cookie: bla=blub; Path=/` (Cookie gilt für `/` und alle Pfade unterhalb)
+* Client sendet den Header `Cookie: bla=blub`
+|===
+
+
+== Browser-Konsole
+// TODO
+
+
+== Manueller "Web-Server" mit `nc`
+|===
+| Aktion | Befehl | Ergebnisse
+
+| Server starten
+| auf 1. VM: `nc -lk 192.168.56.2 8080`
+| Server hört auf Anfragen
+
+| Anfrage im Browser absetzen
+| URL http://192.168.56.2:8080/ aufrufen
+| Anfrage landet bei `netcat` auf der 1. VM mit allen Headern, die der Browser mitschickt
+
+| 1. Anfrage beantworten
+a| in der Shell, in der `netcat` läuft folgendes eingeben:
+----
+HTTP/1.1 200 OK
+Content-Type: text/plain
+Content-Length: 14
+ 
+Hallo MVHS :-)
+----
+
+| Text "Hallo MVHS :-)" wird im Brower angezeigt, Browser schickt Anfrage für `/favicon.ico`
+
+| 2. Anfrage beantworten
+a| in der Shell, in der `netcat` läuft folgendes eingeben:
+----
+HTTP/1.1 404 Not found
+
+----
+| Browser zeigt Standard-Icon an
+|===
+
+
 == TLS-Verkehr mit `curl` und Wireshark entschlüsseln
 // TODO: Stichwort SSLKEYLOGFILE
