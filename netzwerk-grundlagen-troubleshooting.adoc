@@ -11,6 +11,7 @@
 :revealjs_center: false
 :source-highlighter: highlight.js
 :highlightjs-theme: https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css
+:icons: font
 
 
 // TODO: Host, Node, Netzelement oder ???
@@ -18,6 +19,7 @@
 // TODO: Hop definieren
 // TODO: Sicherheits- / Datenschutzaspekte ansprechen wie ARP / IP Spoofing, DNS-Amplification-Angriffe, Cookies...
 // TODO: Bilder / Screenshots auf Folien mit den Kapitelüberschriften / Übungen
+// TODO: Gross- / Kleinschreibung am Anfang, Punkte am Ende bei Sätzen
 == Allgemeines
 
 
@@ -751,7 +753,7 @@ image::tcp-teardown.svg[width=500, align="center"]
 
 == Hypertext Transfer Protocol (HTTP)
 [.step]
-* ist das Transportprotokoll für Webseiten, -anwendungen und -dienste und die Basis für das World Wide Web
+* ist das Transportprotokoll für Webseiten, -anwendungen und -dienste und die Basis für das Web
 * kann sowohl Text als auch beliebige binäre Daten (Audio, Video, Programme...) übertragen
 * basiert auf TCP (unverschlüsselt) oder TLS bzw. QUIC (verschlüsselt, wird dann als HTTPS bezeichnet)
 * zur Zeit (April 2024) zwei verbreitete Version: 1.1 (https://datatracker.ietf.org/doc/html/rfc9112[RFC 9112]) und 2 (https://datatracker.ietf.org/doc/html/rfc9113[RFC 9113])
@@ -759,16 +761,45 @@ image::tcp-teardown.svg[width=500, align="center"]
 
 == HTTP: Prinzipien
 [.step]
-* ist ein _Request-Response-Protokoll_ => Client schickt eine Anfrage an den Server, die vom Server bearbeitet und beantwortet wird
+* ist ein textbasiertes _Request-Response-Protokoll_ => Client schickt eine Anfrage an den Server, die vom Server bearbeitet und beantwortet wird
 * verschiedene Arten von Anfragen, die _Methoden_ oder _Verben_ genannt werden
 * Antworten enthalten einen numerischen _Status-Code_, der die erfolgreiche Bearbeitung der Anfrage bzw. einen Fehler anzeigt.
 * Anfragen und Antworten können zusätzliche Informationen oder Parameter als sogenannte _Header_ (Schlüssel-Wert-Paare) enthalten.
 * _Ressourcen_ (z. B. Webseiten oder Dateien) werden weltweit eindeutig durch _Uniform Resource Locators_ URLs (auch als _Uniform Resource Identifiers_ (URIs) oder umgangssprachlich als Webadressen bezeichnet) identifiziert.
 
 
+== HTTP: Beispiel für Anfrage und Antwort
+----
+GET / HTTP/1.1  <1>
+Host: 192.168.56.3:8080  <2>
+User-Agent: curl/8.2.1
+Accept: */*
+Cookie: bla=blub
+<3>
+----
+
+----
+HTTP/1.1 200 OK  <4>
+Server: gunicorn/19.9.0  <2>
+Date: Thu, 15 Feb 2024 16:45:55 GMT
+Connection: keep-alive
+Content-Type: text/html
+Content-Length: 41
+<3>
+...  <5>
+----
+
+[.step]
+1. Request-Zeile mit Methode, Pfad und HTTP-Version
+2. Verschiedene Header
+3. Leerzeile beendet die Liste der Header
+4. Status-Zeile mit HTTP-Version, Status-Code und beschreibendem Text
+5. Daten der Antwort, z. B. die Webseite
+
+
 == HTTP: Bestandteile einer URL
 
-// TODO: An das Farbschema der Präsi anpassen / selber erstellen
+// TODO: Selber erstellen mit PlantUML
 image::url-syntax.svg[width=1800, align="center"]
 
 [.step]
@@ -797,7 +828,6 @@ image::url-syntax.svg[width=1800, align="center"]
 * `GET`: Herunterladen einer Ressource, z. B. einer Webseite oder eines Bildes
 * `POST`: Hochladen von Daten, z. B. Daten, die in ein Formular eingeben wurden
 * `CONNECT`: Aufbauen einer Verbindung über einen Proxy (eines Tunnels), wird für HTTPS verwendet
-// TODO: PUT und DELETE erwähnen?
 
 
 == HTTP: Wichtige Header (1)
@@ -832,45 +862,45 @@ Vollständige Liste: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
 ** 3xx: Weiterleitung
 ** 4xx: Fehler auf Client-Seite (Anfrage fehlerhaft)
 ** 5xx: Fehler auf Server-Seite
-* Zu jedem Code gibt es einen beschreibenen Text, der auch in der Antwort enthalten ist (nur bei HTTP/1.1)
+* Zu jedem Code gibt es einen beschreibenden Text, der auch in der Antwort enthalten ist (nur bei HTTP/1.1)
 * Vollständige Liste: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status
 
 
 == HTTP: Wichtige Status-Codes (1)
 |===
-| Code | Bedeutung
+| Code | Beschreibung | Bedeutung
 
-| 200 | Anfrage wurde erfolgreich bearbeitet
-| 301 / 308 | Permanente Weiterleitung zu einer anderen URL
-| 302 / 307 | Temporäre Weiterleitung (nur für diese eine Anfrage) zu einer anderen URL
-| 304 | Client hat noch die aktuelle Version der angefragten Ressource, deswegen muss sie nicht erneut gesendet werden, wird mit dem Header `If-Modified-Since` verwendet
+| 200 | OK | Anfrage wurde erfolgreich bearbeitet
+| 301 / 308 | Moved Permanently / Permanent Redirect | Permanente Weiterleitung zu einer anderen URL (bei 308 mit der gleichen Methode)
+| 302 / 307 | Found / Temporary Redirect | Temporäre Weiterleitung (nur für diese eine Anfrage) zu einer anderen URL (bei 307 mit der gleichen Methode)
+| 304 | Not Modified | Client hat noch die aktuelle Version der angefragten Ressource, deswegen muss sie nicht erneut gesendet werden, wird mit dem Header `If-Modified-Since` verwendet
 |===
 
 
 == HTTP: Wichtige Status-Codes (2)
 |===
-| Code | Bedeutung
+| Code | Beschreibung | Bedeutung
 
-| 401 | Benutzer hat keine Berechtigung weil er sich (noch) nicht authentifiziert hat, Antwort enthält den `WWW-Authenticate`-Header mit einer Liste von möglichen Authentifizierungsmethoden
-| 403 | Benutzer hat keine Berechtigung (authentifiziert oder nicht)
-| 404 | Ressource wurde nicht gefunden (falscher Pfad)
+| 401 | Unauthorized | Benutzer hat keine Berechtigung weil er sich (noch) nicht authentifiziert hat, Antwort enthält den `WWW-Authenticate`-Header mit einer Liste von möglichen Authentifizierungsmethoden
+| 403 | Forbidden | Benutzer hat keine Berechtigung (authentifiziert oder nicht)
+| 404 | Not Found | Ressource wurde nicht gefunden (falscher Pfad)
 |===
 
 
 == HTTP: Wichtige Status-Codes (3)
 |===
-| Code | Bedeutung
+| Code | Beschreibung | Bedeutung
 
-| 500 | Interner Server-Fehler (meistens Fehler in einer Webanwendung)
-| 502 | Interner Fehler in einem Proxy (siehe unten), kann auch auftreten wenn der eigentliche Server (der _Upstream_-Server) nicht erreichbar ist
-| 503 | Server ist nicht verfügbar, z. B. weil er gerade gewartet wird
+| 500 | Internal Server Error | Interner Server-Fehler (meistens Fehler in einer Webanwendung)
+| 502 | Bad Gateway | Interner Fehler in einem Proxy (siehe unten), kann auch auftreten wenn der eigentliche Server (der _Upstream_-Server) nicht erreichbar ist
+| 503 | Service Unavailable | Server ist nicht verfügbar, z. B. weil er gerade gewartet wird
 |===
 
 
 == HTTP: Cookies
 [.step]
-* sind zusätzliche Daten (nur Text), die zwischen Client und Server ausgetauscht und auf Client-Seite gespeichert werden, um einen Client eindeutig zu identifizieren oder Informationen zu dem Client zu speichern (was beim zustandslosen HTTP sonst nicht möglich wäre)
-* werden z. B. beim Einloggen in eine Webanwendung und für Warenkörbe von Webshops verwendet => siehe nächste Folie
+* sind zusätzliche Daten (nur Text), die zwischen Client und Server ausgetauscht und auf Client-Seite gespeichert werden
+* werden benutzt, um einen Client eindeutig zu identifizieren, z. B. beim Einloggen in eine Webanwendung, oder Informationen zu einem Client zu speichern, z. B. für Warenkörbe von Webshops (was beim zustandslosen HTTP sonst nicht möglich wäre)
 * werden beim ersten Aufruf einer Webseite vom Server an den Client und anschliessend bei allen Aufrufen von Seiten *in der gleichen Domäne* vom Client an den Server gesendet
 * Daten werden mit Hilfe der Header `Cookie` (Client -> Server) und `Set-Cookie` (Server -> Client) ausgetauscht und üblicherweise von einem Browser dauerhaft gespeichert
 * können ein Ablaufdatum und weitere Attribute besitzen
@@ -893,6 +923,7 @@ Vollständige Liste: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
 image::cookies-example.svg[width=1200, align="center"]
 
 
+// TODO: Weglassen?
 == HTTP: Tracking-Cookies
 [.step]
 * werden benutzt, um Nutzer im Web zu "verfolgen", das heisst, die aufgerufenen Webseiten zu erfassen, hauptsächlich zu Werbezwecken
@@ -913,7 +944,7 @@ image::cookies-example.svg[width=1200, align="center"]
 ** Mehrere Anfragen und Antworten (für die einzelnen Elemente einer Webseite) werden nicht mehr nacheinander sondern parallel über eine Verbindung übertragen (durch Aufteilen der Daten in Blöcke / Frames und Multiplexen der Blöcke).
 ** Anfragen können priorisiert werden
 ** Server kann Ressourcen unaufgefordert an den Client schicken (wenn er weiss, dass sie benötigt werden): _Server Push_
-** Header werden komprimiert übertragen, Status-Codes ohne zusätzlichen Text
+** Header werden komprimiert übertragen, Status-Codes ohne zusätzlichen Text, Pseudo-Header für Methode und Pfad statt der Request-Zeile
 * HTTP/3:
 [.step]
 ** wird über QUIC transportiert => Multiplexen der Blöcke passiert in QUIC und nicht mehr in HTTP
@@ -928,7 +959,7 @@ image::cookies-example.svg[width=1200, align="center"]
 [.step]
 * sind Systeme im Netz einer Firma / Organisation oder eines Internetanbieters, die
 [.step]
-** häufig aufgerufene Webseiten zwischenspeichern (Caching)
+** häufig aufgerufene Ressourcen zwischenspeichern (Caching)
 ** den Zugriff filtern (erlaubte / verbotene URLs, Virenscanner...)
 ** alle Zugriffe loggen
 * senden stellvertretend für den Client Anfragen an den Server (HTTP, wenn sich die angefragte Seite nicht im Cache befindet) und senden die Antwort an den Client oder bauen eine TCP-Verbindung zu dem Server auf (HTTPS, mit der CONNECT-Methode), die der Client dann nutzt
@@ -980,6 +1011,6 @@ image::https-conn-via-proxy.svg[width=600, align="right"]
 
 == Streaming
 [.step]
-* Inhalte (Audio / Video) werden heute meistens über HTTP ausgeliefert
+* Inhalte (Audio / Video) werden heute meistens über HTTP ausgeliefert.
 * am häufigsten genutzte Protokolle: _HTTP Live Streaming_ (HLS) und _Dynamic Adaptive Streaming over HTTP_ (DASH)
-* Streams werden codiert (Audio z. B. mit https://en.wikipedia.org/wiki/Advanced_Audio_Coding[AAC] oder MP3, Video üblicherweise mit https://en.wikipedia.org/wiki/H.264/MPEG-4_AVC[H.264]) und in Abschnitte / Segmente aufgeteilt und übertragen
+* Streams werden codiert (Audio z. B. mit https://en.wikipedia.org/wiki/Advanced_Audio_Coding[AAC] oder MP3, Video üblicherweise mit https://en.wikipedia.org/wiki/H.264/MPEG-4_AVC[H.264]) und in Abschnitte / Segmente aufgeteilt und übertragen.
