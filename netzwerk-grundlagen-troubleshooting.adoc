@@ -735,7 +735,7 @@ image::tcp-teardown.svg[width=500, align="center"]
 
 == TCP: RST-Flag
 [.step]
-* beendet eine bestehende Verbindung sofort
+* beendet eine bestehende Verbindung sofort (Reset)
 * wird in Ausnahme- oder Fehlerfällen gesendet
 [.step]
 ** Verbindungsversuch zu einem nicht geöffneten Port
@@ -1022,3 +1022,48 @@ image::https-conn-via-proxy.svg[width=600, align="right"]
 * Inhalte (Audio / Video) werden heute meistens über HTTP ausgeliefert.
 * am häufigsten genutzte Protokolle: _HTTP Live Streaming_ (HLS) und _Dynamic Adaptive Streaming over HTTP_ (DASH)
 * Streams werden codiert (Audio z. B. mit https://en.wikipedia.org/wiki/Advanced_Audio_Coding[AAC] oder MP3, Video üblicherweise mit https://en.wikipedia.org/wiki/H.264/MPEG-4_AVC[H.264]) und in Abschnitte / Segmente aufgeteilt und übertragen.
+
+
+== Firewalls
+
+
+== Firewalls (1)
+[.step]
+* erlauben oder blockieren die Kommunikation zwischen zwei Endpunkten anhand bestimmter Kriterien / Regeln
+* blockieren unerwünschten Verkehr durch Verwerfen der Pakete, ICMP-Nachrichten (z. B. "Port unreachable") oder TCP-Reset-Segmente
+* zwei Arten von Firewalls:
+[.step]
+** Systeme (Hardware und Software), die unterschiedliche (Teil-)Netze unterschiedlicher Vertrauensstufen oder Sicherheitsbedürfnisse (z. B. das interne Firmennetz und das Internet) voneinander abschotten (wie Brandschutzmauern in einem Gebäude)
+** Software-Komponenten auf Systemen (z. B. Windows Firewall, netfilter / iptables bei Linux), die ein- und ausgehenden Netzwerkverkehr filtern (_Host_ oder _Personal_ Firewall)
+* mögliche Kriterien:
+[.step]
+** IP- oder MAC-Adresse
+** Protokoll (z. B. UDP oder TCP oder auch bestimmte Anwendungsprotokolle)
+** Portnummer
+** beteiligter Prozess (bei Host Firewalls)
+
+
+== Firewalls (2)
+[.step]
+* werden nach Funktionsweise unterschieden
+* _Paketfilter_
+[.step]
+** Einzelne Pakete werden isoliert betrachtet und erlaubt oder verworfen.
+** Alle Pakete einer Kommunikation müssen explizit erlaubt werden, auch Antworten auf Anfragen, z. B. bei DNS.
+* _Stateful Packet Inspection_
+[.step]
+** Erweiterung des Paketfilters
+** Firewall "merkt" sich den Zustand einer Kommunikation zwischen zwei Endpunkten => nur das erste Paket einer Kommunikation muss explizit erlaubt werden, alle weiteren Pakete der gleichen Kommunikation sind implizit erlaubt, z. B. alle Pakete einer TCP-Verbindung oder die Antworten zu den Anfragen bei DNS oder HTTP.
+
+
+== Firewalls (3)
+[.step]
+* _Deep Packet Inspection_ / _Content Filter_ / _Application Firewall_
+[.step]
+** Firewall "versteht" Anwendungsprotokolle wie DNS und HTTP => Daten dieser Protokolle können zum Filtern des Netzwerkverkehrs verwendet werden, z. B. Hostnamen bei DNS, URLs bei HTTP oder auch die Inhalte von Webseiten.
+** wird zum Schutz von Webanwendungen (dann auch _Web Application Firewall_ (WAF) genannt), zum Blockieren / Drosseln unerwünschten Verkehrs (z. B. Peer-to-Peer File Sharing bei Netzbetreibern) oder auch für Zensur genutzt
+* _Network Address Translation_ (NAT)
+[.step]
+** Sonderfall einer Firewall: Übersetzt IP-Adressen eines Netzes in die IP-Adressen eines anderen Netzes
+** Häufigste Anwendung: _IP Masquerading_ = (Viele) IP-Adressen eines privaten Netzes werden auf eine / wenige IP-Adresse(n) eines öffentlichen Netzes abgebildet (mit Hilfe unterschiedlicher UDP- / TCP-Ports) => Einsparen von öffentlichen IPv4-Adressen.
+** Beispiel: WLAN-Router zuhause: Angeschlossene Geräte (Laptop, Handy usw.) bekommen IP-Adressen im privaten Netz 192.168.0.0/16, der Router kommuniziert mit dem Internet über eine öffentliche IP-Adresse.
