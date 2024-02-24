@@ -66,7 +66,7 @@
 [.column]
 --
 image::overview-internet.svg[width=400, align="center"]
-Quelle: _Computer Networking: A Top-Down Approach_
+[.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 --
 
 [.column]
@@ -161,7 +161,7 @@ image::coffee-order-protocol.svg[]
 * überträgt Daten zwischen zwei _Anwendungen_ (_logische_ Verbindung)
 +
 image::logical-conn.svg[width=400, align="center"]
-Quelle: _Computer Networking: A Top-Down Approach_
+[.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 --
 
 [.column]
@@ -228,7 +228,7 @@ Quelle: _Computer Networking: A Top-Down Approach_
 
 == Ethernet - Rahmenformat
 image::ethernet-frame.svg[width=900, align="center"]
-Quelle: _Computer Networking: A Top-Down Approach_
+[.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 
 [.step]
 * Rahmen besteht aus
@@ -269,7 +269,7 @@ Quelle: _Computer Networking: A Top-Down Approach_
 [.column]
 --
 image::hierarchical-network.svg[width=900, align="center"]
-Quelle: _Computer Networking: A Top-Down Approach_
+[.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 --
 
 [.column]
@@ -354,13 +354,13 @@ Quelle: _Computer Networking: A Top-Down Approach_
 [.column]
 --
 image::ip-subnets-1.svg[width=400, align="center"]
-Quelle: _Computer Networking: A Top-Down Approach_
+[.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 --
 
 [.column]
 --
 image::ip-subnets-2.svg[width=400, align="center"]
-Quelle: _Computer Networking: A Top-Down Approach_
+[.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 --
 
 
@@ -400,7 +400,7 @@ Weitere Adressbereiche siehe https://en.wikipedia.org/wiki/Reserved_IP_addresses
 
 == IPv4: Header
 image::ipv4-header.svg[width=900, align="center"]
-Quelle: _Computer Networking: A Top-Down Approach_
+[.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 
 
 == IPv4: TOS und TTL
@@ -418,7 +418,7 @@ Quelle: _Computer Networking: A Top-Down Approach_
 
 == IPv6: Header
 image::ipv6-header.svg[width=900, align="center"]
-Quelle: _Computer Networking: A Top-Down Approach_
+[.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 
 
 == IPv6: Was hat sich gegenüber IPv4 geändert?
@@ -524,7 +524,7 @@ Quelle: _Computer Networking: A Top-Down Approach_
 
 == UDP: Header
 image::udp-header.svg[width=800, align="center"]
-Quelle: _Computer Networking: A Top-Down Approach_
+[.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 
 
 == Tool: `traceroute`
@@ -592,7 +592,7 @@ image::dns-name-resolution.svg[width=1800, align="center"]
 [.column]
 --
 image::dns-message.svg[width=900, align="center"]
-Quelle: _Computer Networking: A Top-Down Approach_
+[.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 --
 
 [.column]
@@ -659,7 +659,7 @@ Quelle: _Computer Networking: A Top-Down Approach_
 
 == TCP: Header
 image::tcp-header.svg[width=900, align="center"]
-Quelle: _Computer Networking: A Top-Down Approach_
+[.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 
 
 == TCP: Portnummern
