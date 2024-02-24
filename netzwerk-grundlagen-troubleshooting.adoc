@@ -43,6 +43,14 @@
 * Troubleshooting mit Tools wie `ping`, `traceroute`, Wireshark, `curl` und `dig`
 
 
+== Über mich
+[.step]
+* IT-Allrounder mit 30 Jahren Berufserfahrung
+* arbeite bei der Allianz Technology im Bereich Monitoring / Log Management
+* sehr viel Erfahrung im Netzwerkbereich, unter anderem langjährige Tätigkeit im Netzbetrieb bei Telefonica
+* TODO: Verweis auf Blog?
+
+
 == Was ist ein Netz?
 [.step]
 * verbindet _Hosts_ oder _Endsysteme_ (z. B. Desktop PC, Laptop, Server, Smartphone) über _Links_, _Switches_ und _Router_ miteinander
