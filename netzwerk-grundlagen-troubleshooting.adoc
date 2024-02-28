@@ -1133,6 +1133,43 @@ Gutes Video dazu: https://www.youtube.com/watch?v=GMNOT1aZmD8
 * Guter Artikel zum Thema TCP vs. QUIC: https://systemsapproach.substack.com/p/quic-is-not-a-tcp-replacement
 
 
+== E-Mail
+
+
+== E-Mail: Allgemeines
+[.step]
+* E-Mail-Infrastruktur besteht aus _User Agents_ (Mailprogramme wie Microsoft Outlook), Mail-Servern und _Mailboxen_ auf den Servern, in denen die Mails für die Benutzer gespeichert sind.
+* zwei verschiedenen (textbasierte) Protokolle: _Simple Mail Transfer Protokol_ (https://datatracker.ietf.org/doc/html/rfc2476[SMTP]) zum Versenden, _Internet Message Access Protocol_ (https://datatracker.ietf.org/doc/html/rfc9051[IMAP]) zum Abrufen der Mails vom Server
+* Mails
+[.step]
+** werden heute meistens über TLS transportiert (ursprünglich über TCP), die Protokolle werden dann auch als SMTP**S** bzw. IMAP**S** bezeichnet => **Transport**verschlüsselung.
+** werden heute überlicherweise im https://de.wikipedia.org/wiki/Multipurpose_Internet_Mail_Extensions[_MIME_]-Format übertragen => Mails können aus mehreren Teilen bestehen (z. B. Text + Anhänge) und binäre Daten wie Bilder, Videos, Programme usw. enthalten.
+** können mit https://de.wikipedia.org/wiki/S/MIME[_S/MIME_] oder https://de.wikipedia.org/wiki/Pretty_Good_Privacy[_PGP_] verschlüsselt werden => **Ende-zu-Ende**-Verschlüsselung (guter https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Onlinekommunikation/Verschluesselt-kommunizieren/E-Mail-Verschluesselung/E-Mail-Verschluesselung-in-der-Praxis/e-mail-verschluesselung-in-der-praxis.html[Artikel] vom BSI dazu).
+* Mail-Server scannen eingehende Mails üblicherweise nach Malware und verwenden Sperrlisten von IP-Adressen (in Echtzeit über DNS abgefragt), um Spam-Mails auszufiltern.
+
+
+[.columns]
+== E-Mail: Ablauf der Kommunikation zwischen Absender und Empfänger
+
+[.column]
+--
+image::email-architecture.svg[width=900, align="center"]
+[.small]#Quelle: _Computer Networking: A Top-Down Approach_#
+
+[.step]
+* User Agent des Absenders sendet die Nachricht per SMTP an den Mail-Server des Absenders (Alternative: Web-Frontend).
+* Mail-Server des Absenders speichert die Nachricht und versucht dann, sie per SMTP an den Mail-Server des Empfängers zuzustellen (_Store-and-Forward_-Prinzip).
+--
+
+[.column]
+--
+[.step]
+* Mail-Server des Empfängers wird über DNS ermittelt: MX-Record der Domäne
+* Ist der Mail-Server des Empfängers nicht erreichbar / nimmt die Mail nicht an wird die Zustellung mehrfach versucht, ansonsten bekommt der Absender eine Fehlerbenachrichtigung.
+* User-Agent des Empfängers holt die Nachricht per IMAP vom Mail-Server des Empfängers ab (Alternative: Web-Frontend).
+--
+
+
 == Firewalls
 
 
