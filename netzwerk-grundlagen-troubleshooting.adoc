@@ -16,8 +16,10 @@
 
 // TODO: Host, Node, Netzelement oder ???
 // TODO: Hop definieren
+// TODO: Bildunterschriften sind immer noch nicht kleiner.
 // TODO: Bilder / Screenshots auf Folien mit den Kapitelüberschriften / Übungen
 // TODO: Gross- / Kleinschreibung am Anfang, Punkte am Ende bei Sätzen
+// TODO: Evtl. Sequenzdiagramme auf Theme lightgray umstellen
 == Allgemeines
 
 
@@ -806,7 +808,10 @@ Content-Length: 41
 
 == HTTP: Bestandteile einer URL
 
-// TODO: Selber erstellen mit PlantUML
+// @startebnf
+// !theme lightgray
+// URL = ("http" | "https" | "..."), "://", [["<Benutzer>:<Passwort@"], "<Hostname / IP-Adresse>", [":<Port>"]], "<Pfad>", ["#<Fragment>"], ["?<Query String>"];
+// @endebnf
 image::url-syntax.svg[width=1800, align="center"]
 
 [.step]
@@ -1113,7 +1118,7 @@ Gute Erklärung: https://ssd.eff.org/module/deep-dive-end-end-encryption-how-do-
 * Genauer Ablauf hängt von der TLS-Version und den verwendeten Algorithmen ab, detailierte Erklärung: https://www.youtube.com/watch?v=25_ftpJ-2ME und https://tls13.xargs.org/
  
  
-== Übung: TLS-Verkehr mit `curl` und Wireshark entschlüsseln
+== Übung: Browser-Konsole / TLS-Verkehr mit Wireshark entschlüsseln
 Gutes Video dazu: https://www.youtube.com/watch?v=GMNOT1aZmD8
 
 
