@@ -20,6 +20,7 @@
 // TODO: Bilder / Screenshots auf Folien mit den Kapitelüberschriften / Übungen
 // TODO: Gross- / Kleinschreibung am Anfang, Punkte am Ende bei Sätzen
 // TODO: Evtl. Sequenzdiagramme auf Theme lightgray umstellen
+// TODO: Links mit Wörtern verknüpfen
 == Allgemeines
 
 
@@ -1213,3 +1214,101 @@ image::email-architecture.svg[width=900, align="center"]
 ** Sonderfall einer Firewall: Übersetzt IP-Adressen eines Netzes in die IP-Adressen eines anderen Netzes
 ** Häufigste Anwendung: _IP Masquerading_ = (Viele) IP-Adressen eines privaten Netzes werden auf eine / wenige IP-Adresse(n) eines öffentlichen Netzes abgebildet (mit Hilfe unterschiedlicher UDP- / TCP-Ports) => Einsparen von öffentlichen IPv4-Adressen.
 ** Beispiel: WLAN-Router zuhause: Angeschlossene Geräte (Laptop, Handy usw.) bekommen IP-Adressen im privaten Netz 192.168.0.0/16, der Router kommuniziert mit dem Internet über eine öffentliche IP-Adresse.
+
+
+== Abschluss
+
+
+[.columns]
+== Zusammenfassung: Was passiert beim Öffnen einer Webseite? Ethernet, Switches, ARP
+
+[.column]
+--
+image::wrap-up-1.svg[width=900, align="center"]
+--
+
+[.column]
+--
+[.step]
+* Browser will Host / Domäne in eine IP-Adresse (des entsprechenden Servers) auflösen und fragt das Betriebssystem nach der IP-Adresse.
+* Betriebsssystem will IP-Adresse des DNS-Resolvers (im gleichen Subnetz) auflösen und sendet ARP-Anfrage (in Ethernet verpackt) per Broadcast in das Subnetz.
+* DNS-Resolver antwortet mit seiner IP-Adresse.
+--
+
+
+[.columns]
+== Zusammenfassung: Was passiert beim Öffnen einer Webseite? Namensauflösung mit DNS
+
+[.column]
+--
+image::wrap-up-2.svg[width=900, align="center"]
+--
+
+[.column]
+--
+[.step]
+* Betriebssystem sendet DNS-Anfrage (in UDP, IP und Ethernet verpackt) über den Switch an den DNS-Resolver.
+* DNS-Resolver löst den angefragten Namen iterativ auf (wenn er nicht im Cache ist) und antwortet mit der IP-Adresse des Hosts / der Domäne.
+--
+
+
+[.columns]
+== Zusammenfassung: Was passiert beim Öffnen einer Webseite? TCP-Verbindung, Routing
+
+[.column]
+--
+image::wrap-up-3.svg[width=900, align="center"]
+[.step]
+* Browser will TCP-Verbindung mit dem Server aufbauen.
+--
+
+[.column]
+--
+[.step]
+* Betriebssystem will SYN-Segment an die IP-Adresse des Servers senden, stellt fest, dass sich die IP-Adresse ausserhalb des Subnetzes befindet und schickt das Segment (in IP und Ethernet verpackt) an den Router im Subnetz.
+* Router bestimmt anhand der IP-Adresse den weiteren Weg und leitet das IP-Paket weiter. Dieser Vorgang wiederholt sich bis das IP-Paket den Server erreicht.
+* Server antwortet mit einem SYN-ACK-Segment und das Betriebssystem darauf mit einem ACK-Segment => Verbindung ist aufgebaut.
+--
+
+
+[.columns]
+== Zusammenfassung: Was passiert beim Öffnen einer Webseite? TLS-Verbindung, Laden der Webseite über HTTP
+
+[.column]
+--
+image::wrap-up-4.svg[width=900, align="center"]
+--
+
+[.column]
+--
+[.step]
+1. Browser authentifiziert den Server anhand seines Zertifikats.
+2. Browser und Server bauen mit TLS eine verschlüsselte Verbindung (über die TCP-Verbindung) auf.
+3. Browser sendet über die TLS-Verbindung eine HTTP-GET-Anfrage.
+4. Server antwortet mit der gewünschten Webseite.
+--
+
+
+== Ressourcen
+[.step]
+* _Computer Networking: A Top-Down Approach_
+* _TCP / IP Illustrated_
+* _HTTP: The Definitive Guide_ und _Learning HTTP/2: A Practical Guide for Beginners_
+* RFCs
+* IEEE-Spezifikationen
+
+
+== Mögliche weiterführende Themen
+// TODO: Was gibt es sonst noch?
+[.step]
+* Sicherheitsaspekte
+* Weitere wichtige Protokolle:
+[.step]
+** Remote-Zugriff: SSH / RDP
+** Automatische Konfiguration von Hosts: DHCP
+** Benutzerverwaltung und -authentifizierung: LDAP
+** Zeitsynchronisation: NTP
+** Routing-Protokolle: OSPF / BGP
+
+
+== Vielen Dank!
