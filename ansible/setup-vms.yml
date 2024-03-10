@@ -1,0 +1,88 @@
+- name: Set up VMs for MVHS network course
+  hosts: mvhs
+  remote_user: mvhs
+  become: true
+  tasks:
+    # TODO: Configure SSH access
+    # TODO: Install sudo
+    # TODO: Enable password-less sudo
+    # TODO: Set hostname
+
+    - name: Install necessary packages
+      with_items:
+        - arping
+        - curl
+        - docker.io
+        - jq
+        - netcat-openbsd
+        - python3-pip
+        - vim
+      ansible.builtin.package:
+        name: '{{ item }}'
+        state: present
+
+    # - name: Install necessary Python modules
+    #   with_items:
+    #     - loguru
+    #     - scapy
+
+    - name: Install yq
+      ansible.builtin.get_url:
+        url: https://github.com/mikefarah/yq/releases/download/v4.42.1/yq_linux_amd64
+        dest: /usr/local/bin/yq
+        owner: root
+        group: root
+        mode: 0755
+
+    - name: Install httpbin
+      command: docker pull kennethreitz/httpbin
+
+    # - name: Create TUN device
+
+    - name: Configure the additional network interfaces
+      # TODO: Use different IP addresses for the two VMs
+      ansible.builtin.blockinfile:
+        path: /etc/network/interfaces
+        append_newline: true
+        prepend_newline: true
+        block: |
+          # Interface for SSH access
+          allow-hotplug enp0s8
+          iface enp0s8 inet static
+              address 192.168.1.2
+
+          # Interface for communication between the VMs
+          allow-hotplug enp0s9
+          iface enp0s9 inet static
+              address 192.168.2.2
+
+    - name: Disable firewall
+      with_items:
+        - iptables -P INPUT ACCEPT
+        - iptables -P OUTPUT ACCEPT
+        - iptables -P FORWARD ACCEPT
+        - iptables -F
+      command: '{{ item }}'
+    
+    - name: Copy config files
+      with_items:
+        - .bashrc
+        - .digrc
+        - .vimrc
+      ansible.builtin.copy:
+        src: '/Users/consti/{{ item }}'
+        dest: '/home/mvhs/{{ item }}'
+        owner: mvhs
+        group: mvhs
+        mode: 0644
+
+    - name: Create some directories under the home dir
+      with_items:
+        - bin
+        - log
+      ansible.builtin.file:
+        path: '/home/mvhs/{{ item }}'
+        state: directory
+        owner: mvhs
+        group: mvhs
+        mode: 0755
