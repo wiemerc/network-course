@@ -10,11 +10,11 @@
 | kein Eintrag für 2. VM vorhanden
 
 | ARP Requests an 2. VM senden
-| `arping -c3 192.168.56.3`
+| `arping -c3 192.168.2.3`
 | ARP Requests und Replies, noch kein Eintrag im Cache
 
 | 2. VM anpingen
-| `ping -c3 192.168.56.3`
+| `ping -c3 192.168.2.3`
 | 1x ARP Request / Reply, 3x ICMP Echo Request / Reply (noch nicht erklären), Eintrag im Cache
 
 // TODO: 2. VM mit IPv6 anpingen
@@ -34,7 +34,7 @@
 | Interface wechselt den Zustand, Status LOWER_UP bedeutet, dass das Interface physisch verbunden ist
 
 | IP-Adresse eines Interfaces ändern
-| `ip addr del 192.168.56.3/24 dev enp0s3` und `ip addr add 192.168.56.4/24 dev enp0s3`
+| `ip addr del 192.168.2.3/24 dev enp0s3` und `ip addr add 192.168.2.3/24 dev enp0s3`
 | Interface hat neue IP-Adresse und ist mit dieser pingbar
 
 | Routen anzeigen
@@ -42,11 +42,11 @@
 | Liste der Routen mit Default-Route bzw. Route für die IP-Adresse
 
 | Route löschen
-| `ip route del 192.168.56.0/24`, `ip route get 192.168.56.3`
+| `ip route del 192.168.56.0/24`, `ip route get 192.168.2.3`
 | Route ist gelöscht, Route für IP-Adresse ist Default-Route, IP-Adresse ist nicht mehr pingbar
 
 | Route wieder anlegen
-| `ip route add 192.168.56.0/24 dev enp0s3`, `ip route get 192.168.56.3`
+| `ip route add 192.168.56.0/24 dev enp0s3`, `ip route get 192.168.2.3`
 | Route ist wieder vorhanden, Route für IP-Adresse zeigt wieder auf das richtige Interface, IP-Adresse ist wieder pingbar
 |===
 
@@ -58,7 +58,7 @@
 | _Host unreachable_ nachstellen
 a|
 - auf 1. VM: Default-Route und Route für das Netz 192.168.178.0/24 löschen mit `sudo ip route del default` und `sudo ip route del 192.168.178.0/24`
-- auf 1. VM: Route für das Netz 192.168.178.0/24 über die 2. VM hinzufügen mit `sudo ip route add 192.168.178.0/24 via 192.168.56.3`
+- auf 1. VM: Route für das Netz 192.168.178.0/24 über die 2. VM hinzufügen mit `sudo ip route add 192.168.178.0/24 via 192.168.2.3`
 - auf 1. VM: *Nichtexistierende* Adresse in diesem Netz anpingen mit `ping -c3 192.168.178.100`
 | Adresse ist nicht pingbar, ICMP _Echo Requests_ werden mit ICMP _Destination unreachable (Host unreachable)_ beantwortet
 
@@ -67,12 +67,12 @@ a|
 - Routen wie oben
 - auf 2. VM MTU für das Interface für 192.168.178.0/24 auf 1000 setzen mit `sudo ip l s enp0s9 mtu 1000`
 - auf 1. VM *existierende* Adresse in diesem Netz mit Paketen > 1000 Bytes und gesetztem DF-Flag anpingen mit `ping -c3 -s1200 -M do 192.168.178.22`
-| Adresse ist nicht pingbar, der 1. ICMP _Echo Request_ wird mit ICMP _Destination unreachable (Fragmentation needed)_ beantwortet, danach erlaubt der lokale Netzwerk-Stack das Senden der zu grossen Pakete nicht mehr weil er durch die ICMP-Nachricht die MTU des nächsten Hops (192.168.56.3) gelernt hat
+| Adresse ist nicht pingbar, der 1. ICMP _Echo Request_ wird mit ICMP _Destination unreachable (Fragmentation needed)_ beantwortet, danach erlaubt der lokale Netzwerk-Stack das Senden der zu grossen Pakete nicht mehr weil er durch die ICMP-Nachricht die MTU des nächsten Hops (192.168.2.3) gelernt hat
 
 | _Network unreachable_ nachstellen
 a|
 - auf 2. VM: Default-Route löschen mit `sudo ip route del default`
-- auf 1. VM: Route für das Netz 10.0.0.0/8 über die 2. VM hinzufügen mit `sudo ip route add 10.0.0.0/8 via 192.168.56.3`
+- auf 1. VM: Route für das Netz 10.0.0.0/8 über die 2. VM hinzufügen mit `sudo ip route add 10.0.0.0/8 via 192.168.2.3`
 - auf 1. VM: Adresse in diesem Netz anpingen mit `ping -c3 10.0.0.1`
 | Adresse ist nicht pingbar, ICMP _Echo Requests_ werden mit ICMP _Destination unreachable (Network unreachable)_ beantwortet
 |===
@@ -117,11 +117,11 @@ a|
 | Aktion | Befehl | Ergebnisse
 
 | Verbindungsversuch zu einem geschlossenen Port
-| `nc -v 192.168.56.4 8080`
+| `nc -v 192.168.2.3 8080`
 | Fehlermeldung von `netcat`, SYN wird mit RST beantwortet
 
 | `netcat` als Server starten
-| `nc -l 192.168.56.4 8080`
+| `nc -l 192.168.2.3 8080`
 | -
 
 | Status mit `ss` überprüfen
@@ -129,7 +129,7 @@ a|
 | Verbindung ist im Zustand `LISTEN`
 
 | mit Server verbinden
-| `nc -v 192.168.56.4 8080`
+| `nc -v 192.168.2.3 8080`
 | Bestätigung von `netcat`, Handshake
 
 | Status mit `ss` überprüfen
@@ -145,7 +145,7 @@ a|
 | `netcat` beendet sich, Verbindungsabbau mit FIN (zweites FIN möglicherweise mit ACK zusammengefasst)
 
 | Testen, ob eine Verbindung möglich ist, ohne Daten zu übertragen
-| `nc -vz 192.168.56.4 8080`
+| `nc -vz 192.168.2.3 8080`
 | Bestätigung oder Fehlermeldung von `netcat`, Verbindungsauf- und -abbau bzw. RST
 
 // TODO: Timeout + Retransmit, dazu müsste tcp-conn.py als Server erweitert werden
@@ -158,58 +158,55 @@ a|
 
 | httpbin als Container starten
 | auf der 2. VM: `docker run -p 8080:80 kennethreitz/httpbin`
-| httpbin ist unter der URL http://192.168.56.3:8080/ erreichbar
+| httpbin ist unter der URL http://192.168.2.3:8080/ erreichbar
 
 | verschiedene Methoden: GET und POST + Daten
-| `curl -v http://192.168.56.3:8080/get` und `curl -v -X POST -d bla=blub http://192.168.56.3:8080/post`
+| `curl -v http://192.168.2.3:8080/get` und `curl -v -X POST -d bla=blub http://192.168.2.3:8080/post`
 | Anfrage wird als JSON zurückgegeben
 
 | Setzen eines Headers
-| `curl -v -H 'User-Agent: my-agent/1.0' http://192.168.56.3:8080/get` und `curl -v -H 'X-My-Header: bla' http://192.168.56.3:8080/get`
+| `curl -v -H 'User-Agent: my-agent/1.0' http://192.168.2.3:8080/get` und `curl -v -H 'X-My-Header: bla' http://192.168.2.3:8080/get`
 | Gesetzte Header werden zurückgegeben
 
 | Anfrage mit Query-String
-| `curl -v 'http://192.168.56.3:8080/get?abc=123&xyz=456'`
+| `curl -v 'http://192.168.2.3:8080/get?abc=123&xyz=456'`
 | Argumente im Query-String (`abc` und `xyz`) werden zurückgegeben
 
 | Anfrage mit Authentifizierung
 a|
-* Benutzer / Passwort fehlen: `curl -v http://192.168.56.3:8080/basic-auth/hansi/hansi123`
-* Benutzer / Passwort falsch: `curl -v -u hansi:hansi12 http://192.168.56.3:8080/basic-auth/hansi/hansi123`
-* Benutzer / Passwort richtig: `curl -v -u hansi:hansi123 http://192.168.56.3:8080/basic-auth/hansi/hansi123`
+* Benutzer / Passwort fehlen: `curl -v http://192.168.2.3:8080/basic-auth/hansi/hansi123`
+* Benutzer / Passwort falsch: `curl -v -u hansi:hansi12 http://192.168.2.3:8080/basic-auth/hansi/hansi123`
+* Benutzer / Passwort richtig: `curl -v -u hansi:hansi123 http://192.168.2.3:8080/basic-auth/hansi/hansi123`
 a|
 * Status-Code 401 (Unauthorized), Header `WWW-Authenticate` enthält den Wert `Basic` => Authentifizierung mit Benutzer / Passwort möglich
 * Status-Code 401 (Unauthorized), Header `WWW-Authenticate` enthält den Wert `Basic` => Authentifizierung mit Benutzer / Passwort möglich
 * Status-Code 200 (OK)
 
 | Weiterleitung zu einer anderen URL
-| `curl -v -L 'http://192.168.56.3:8080/redirect-to?url=http%3A%2F%2F192.168.56.3%3A8080%2Fget&status_code=302'` (die Ziel-URL wird als Parameter URL-codiert angegeben)
+| `curl -v -L 'http://192.168.2.3:8080/redirect-to?url=http%3A%2F%2F192.168.2.3%3A8080%2Fget&status_code=302'` (die Ziel-URL wird als Parameter URL-codiert angegeben)
 | Server antwortet mit Status-Code 302, der Header `Location` enthält die Ziel-URL, `curl` folgt wegen der Option `-L` der Weiterleitung
 
 | Cookies
 a|
-* Server setzt Cookie, Client speichert Cookie in einer Datei: `curl -v -c /tmp/cookies.txt 'http://192.168.56.3:8080/cookies/set?bla=blub'`
-* Client liest Cookie aus einer Datei und sendet es an den Server: `curl -v -b @/tmp/cookies.txt http://192.168.56.3:8080/cookies`
+* Server setzt Cookie, Client speichert Cookie in einer Datei: `curl -v -c /tmp/cookies.txt 'http://192.168.2.3:8080/cookies/set?bla=blub'`
+* Client liest Cookie aus einer Datei und sendet es an den Server: `curl -v -b @/tmp/cookies.txt http://192.168.2.3:8080/cookies`
 a|
 * Server sendet den Header `Set-Cookie: bla=blub; Path=/` (Cookie gilt für `/` und alle Pfade unterhalb)
 * Client sendet den Header `Cookie: bla=blub`
 |===
 
 
-== Browser-Konsole
-// TODO
-
-
+// TODO: Weglassen?
 == Manueller "Web-Server" mit `nc`
 |===
 | Aktion | Befehl | Ergebnisse
 
 | Server starten
-| auf 1. VM: `nc -lk 192.168.56.2 8080`
+| auf 1. VM: `nc -lk 192.168.2.2 8080`
 | Server hört auf Anfragen
 
 | Anfrage im Browser absetzen
-| URL http://192.168.56.2:8080/ aufrufen
+| URL http://192.168.2.2:8080/ aufrufen
 | Anfrage landet bei `netcat` auf der 1. VM mit allen Headern, die der Browser mitschickt
 
 | 1. Anfrage beantworten
@@ -234,5 +231,9 @@ HTTP/1.1 404 Not found
 |===
 
 
-== TLS-Verkehr mit `curl` und Wireshark entschlüsseln
-// TODO: Stichwort SSLKEYLOGFILE
+== Browser-Konsole
+// TODO
+
+
+== TLS-Verkehr mit Wireshark entschlüsseln
+siehe https://my.f5.com/manage/s/article/K50557518
