@@ -21,6 +21,7 @@
 // TODO: Gross- / Kleinschreibung am Anfang, Punkte am Ende bei Sätzen
 // TODO: Evtl. Sequenzdiagramme auf Theme lightgray umstellen
 // TODO: Links mit Wörtern verknüpfen
+// TODO: Jede Folie auf eine eigene Seite für die Unterlagen
 == Allgemeines
 
 
@@ -37,29 +38,44 @@
 
 == Inhalte
 [.step]
-* "Was passiert wenn ich im Browser www.mvhs.de eingebe?"
+* Was passiert wenn ich im Browser www.mvhs.de eingebe?
 * Begriffe, Schichtenmodell und Netzwerkarchitekturen
-* Routing und Switching
 * Funktionsweise der Protokolle Ethernet, IP, UDP, TCP, DNS, HTTP und TLS
+* Routing und Switching
 * Firewalls
+* E-Mail
 * Troubleshooting mit Tools wie `ping`, `traceroute`, Wireshark, `curl` und `dig`
 
 
 == Über mich
 [.step]
+* Ausbildung zum Kommunikationselektroniker und Nachrichtentechnik-Studium
 * IT-Allrounder mit 30 Jahren Berufserfahrung
 * arbeite bei der Allianz Technology im Bereich Monitoring / Log Management
 * sehr viel Erfahrung im Netzwerkbereich, unter anderem langjährige Tätigkeit im Netzbetrieb bei Telefonica
-* TODO: Verweis auf Blog?
 
 
 == Was ist ein Netz?
 [.step]
 * verbindet _Hosts_ oder _Endsysteme_ (z. B. Desktop PC, Laptop, Server, Smartphone) über _Links_, _Switches_ und _Router_ miteinander
-* stellt Dienste für verteilte Anwendungen bereit
-* alle Komponenten verwenden _Protokolle_ (z. B. Ethernet, IP, TCP), um Daten auszutauschen
-* Daten nehmen bestimmen _Routen_ oder _Pfade_ durch das Netz
+* stellt Dienste für verteilte Anwendungen bereit, z. B. Web Browser und Web Server
 * arbeitet entweder *paket*- oder leitungsvermittelt
+* verwendet _Protokolle_ (z. B. Ethernet, IP, TCP), um Daten auszutauschen
+
+
+== Netzwerkarchitekturen / Netzwerktopologien
+[.step]
+* Kommunikation erfolgt zwischen einem _Client_ und einem _Server_ oder zwischen gleichberechtigten _Peers_ (Partnern).
+* Daten nehmen bestimmen _Routen_ oder _Pfade_ durch das Netz.
+* verschiedene _Netztopologien_:
++
+[cols="a,a", frame=none, grid=none]
+|===
+| image::star-topo.svg[width=300, align="left"]
+| image::mesh-topo.svg[width=300, align="left"]
+| Stern: Alle Netzelemente sind mit einem zentralen Knoten verbunden, alle Pfade laufen über diesen Knoten.
+| Vermaschtes Netz: Netzelemente sind teilweise oder vollständig untereinander verbunden, mehrere mögliche Pfade zwischen zwei Netzelementen.
+|===
 
 
 [.columns]
@@ -67,29 +83,28 @@
 
 [.column]
 --
-image::overview-internet.svg[width=400, align="center"]
+image::overview-internet.svg[width=600, align="center"]
 [.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 --
 
 [.column]
 --
 [.step]
-* ist ein Netz von Netzen
-* Daten werden paketweise ausgetauscht
-* verwendet die Protokolle IP (bzw. IPv6), UDP, TCP
-* TODO: ???
+* ist ein Netz von gleichberechtigten Netzen
+* keine zentrale Komponenten, (fast) keine zentrale Verwaltung
+* ist teilweise sternförmig, teilweise teilvermascht aufgebaut
+* ist paketvermittelt und verwendet die Protokolle IP, UDP und TCP
 --
 
 
 == Was ist ein Protokoll?
 [.step]
-* definiert das Format und die Reihenfolge der Nachrichten zwischen Netzwerkkomponenten und die durch die Nachrichten ausgelösten Aktionen
-* Protokolle für das Internet werden durch die _Internet Engineering Task Force_ (IETF) in Form von _Requests for Comments_ (RFCs) oder durch IEEE-Standards spezifiziert
-* Nachrichtenaustausch wird oft in einem _Sequenzdiagramm_ dargestellt
+* definiert das Format und die Reihenfolge der Nachrichten zwischen Netzelementen und die durch die Nachrichten ausgelösten Aktionen
+* Protokolle für das Internet werden durch die _Internet Engineering Task Force_ (IETF) in Form von _Requests for Comments_ (RFCs) oder durch IEEE-Standards spezifiziert.
+* Nachrichtenaustausch wird oft in einem _Sequenzdiagramm_ dargestellt.
 
 
 == Beispiel für ein Protokoll aus dem realen Leben: Kunde bestellt Kaffee beim Bäcker
-// TODO: Besseres Beispiel?
 // @startuml
 // Kunde -> Verkäuferin : Hallo
 // Verkäuferin -> Kunde: Hallo, was darf es denn sein?
@@ -102,16 +117,16 @@ image::overview-internet.svg[width=400, align="center"]
 // Kunde -> Verkäuferin: Danke, auf Wiedersehen.
 // Verkäuferin -> Kunde: Auf Wiedersehen.
 // @enduml
-image::coffee-order-protocol.svg[]
+image::coffee-order-protocol.svg[width=600, align="center"]
 
 
 == Schichtenmodell
 [.step]
-* Netze werden üblicherweise in Schichten beschrieben und entwickelt
-* Jede Schicht hat eine bestimmte Aufgabe, stellt der darüberliegenden Schicht Dienste zur Verfügung und nutzt Dienste der darunterliegenden Schicht
-* TODO: Warum Schichtenmodell?
-* Protokolle in verschiedenen Schichten bilden zusammen einen _Protokollstapel_ (_Protocol Stack_)
-* Zwei gängige Modelle: OSI und TCP/IP
+* Um die Komplexität beherrschbar zu machen werden Netze üblicherweise in Schichten beschrieben und entwickelt, Protokolle sind bestimmten Schichten zugeordnet.
+* Jede Schicht hat eine bestimmte Aufgabe, stellt der darüberliegenden Schicht Dienste zur Verfügung und nutzt Dienste der darunterliegenden Schicht => kann unabhängig von den anderen Schichten betrachtet werden.
+* Protokolle in verschiedenen Schichten bilden zusammen einen _Protokollstapel_ (_Protocol Stack_).
+* Zwei gängige Modelle: OSI (7 Schichten) und TCP/IP (4 Schichten)
+* Nicht alle Übertragungstechniken / Protokolle übernehmen alle Aufgaben, die in den Modellen vorgesehen sind.
 
 
 == TCP/IP-Schichtenmodell
@@ -120,38 +135,34 @@ image::coffee-order-protocol.svg[]
 
 | Netzzugangsschicht | Ethernet, WLAN, Mobilfunk
 | Internetschicht | IP, ICMP, IGMP
-| Transportschicht | UDP, TCP
-| Anwendungsschicht | HTTP(S), DNS
+| Transportschicht | UDP, TCP, TLS
+| Anwendungsschicht | HTTP, DNS
 |===
-
-
-== TCP/IP-Protokollstapel
-// TODO: Bild
 
 
 == Schichtenmodell: Netzzugangsschicht (Link Layer)
 [.step]
-* überträgt Daten zwischen _physisch_ verbundenen _Nodes_ (Netzelementen) (z. B. PC und Ethernet-Switch, Laptop und WLAN-Router oder Handy und Mobilfunk-Basisstation)
+* überträgt Daten zwischen _physisch_ verbundenen _Nodes_ (Netzelementen) (z. B. PC und Ethernet-Switch, Laptop und WLAN-Router oder Smartphone und Mobilfunk-Basisstation)
 * besteht aus _Bitübertragungsschicht_ (1) und _Sicherungsschicht_ (2) im OSI-Modell
 * grösstenteils in Hardware implementiert (Netzwerkkarte, Switch)
 * Aufgaben:
 [.step]
-** Übertragen von einzelnen Bits
+** Übertragen von einzelnen _Bits_
 ** Fehlererkennung und -korrektur (z. B. durch Prüfsummen oder CRC)
 ** Aufteilen des Bitstroms in _Frames_ (Rahmen)
-** Steuerung des Zugriffs auf das Übertragungsmedium (bei Bustopologien und drahtlosen Netzen)
+** Steuerung des Zugriffs auf das Übertragungsmedium (bei drahtlosen Netzen und Bustopologien)
 ** Flusssteuerung
 
 
 == Schichtenmodell: Internetschicht (Internet Layer)
 [.step]
-* überträgt Daten zwischen zwei _Hosts_,  denen Adressen zugeordnet sind
+* überträgt Daten zwischen zwei _Hosts_ (Endsystemen),  denen Adressen zugeordnet sind
 * entspricht der _Vermittlungsschicht_ (3) im OSI-Modell
 * Aufgaben:
 [.step]
 ** Übertragen einzelner _Pakete_
 ** Weiterleiten (_Forwarding_) der Pakete zwischen (Teil-)Netzen durch _Router_
-** _Routing_ (Wegsuche) = Bestimmen der Route anhand der Zieladresse
+** _Routing_ (Wegsuche) = Bestimmen der Route oder des Pfades anhand der Zieladresse
 
 
 [.columns]
@@ -160,7 +171,7 @@ image::coffee-order-protocol.svg[]
 [.column]
 --
 [.step]
-* überträgt Daten zwischen zwei _Anwendungen_ (_logische_ Verbindung)
+* überträgt Daten zwischen zwei _logisch_ verbundenen _Anwendungen_, z. B. zwischen Web Browser und Web Server
 +
 image::logical-conn.svg[width=400, align="center"]
 [.small]#Quelle: _Computer Networking: A Top-Down Approach_#
@@ -171,9 +182,9 @@ image::logical-conn.svg[width=400, align="center"]
 [.step]
 * Aufgaben:
 [.step]
-** Übertragen einzelner _Segmente_ (TCP) oder _Datagramme_ (UDP)
-** Auf- und Abbau einer _logischen_ Verbindung
-** Gesicherte Übertragung eines Datenstroms (durch Bestätigung empfangener Daten und ggf. erneutes Versenden)
+** Auf- und Abbau der logischen Verbindung
+** Netzwerksicht: Übertragen einzelner _Segmente_ (TCP) oder _Datagramme_ (UDP)
+** Anwendungssicht: Gesicherte Übertragung eines Datenstroms (durch Bestätigung empfangener Daten und ggf. erneutes Versenden)
 ** Aufteilen des Datenstroms in Segmente
 ** Flusssteuerung
 ** Multi- und Demultiplexen der Daten von verschiedenen Anwendungen
@@ -182,23 +193,17 @@ image::logical-conn.svg[width=400, align="center"]
 
 == Schichtenmodell: Anwendungsschicht (Application Layer)
 [.step]
-* überträgt _anwendungsspezifische_ Daten zwischen zwei Anwendungen (z. B. Webseiten zwischen einen Web Server und einem Browser)
+* überträgt _anwendungsspezifische_ Daten zwischen zwei Anwendungen (z. B. Webseiten zwischen einen Web Server und einem Web Browser)
 * besteht aus Sitzungs-, Darstellungs- und Anwendungsschicht im OSI-Modell (Schichten 5 bis 7)
 * Aufgaben:
 [.step]
 ** Bereitstellen einer _Programmierschnittstelle_ (API) für Anwendungen (z. B. die Socket API)
 ** Anwendungsspezifische Codierung und Decodierung der zu übertragenden Daten
 ** Verschlüsselung
-** Authentifizierung
+** Authentifizierung (z. B. von Client und Server)
 
 
-== Netzwerkarchitekturen
-[.step]
-* TODO: Stern, Bus, Ring, Mesh
-* TODO: Client-Server vs. Peer-to-Peer
-
-
-== Bandbreite, Durchsatz, Latenz
+== Bandbreite, Durchsatz, Latenz (1)
 [.step]
 * Bandbreite = maximal mögliche Datenmenge, die pro Zeiteinheit übertragen werden kann, gemessen z. B. in MBit/s
 * Analogie:
@@ -208,66 +213,74 @@ image::logical-conn.svg[width=400, align="center"]
 ** Bandbreite ist von der Anzahl der Spuren (= Kanäle) und der Länge der LKWs (= Dauer eines Bits) abhängig.
 * _Durchsatz_ = die zu einem bestimmten Zeitpunkt tatsächlich genutzte Bandbreite
 * Analogie: Tatsächliche Anzahl der LKWs, die die Brücke pro Zeiteinheit passieren
+
+
+== Bandbreite, Durchsatz, Latenz (2)
+[.step]
 * _Latenz_ = Zeit, die eine Dateneinheit (Bit, Frame, Paket) braucht, um zwischen zwei Netzelementen übertragen zu werden, gemessen z. B. in Milli- oder Microsekunden
 * Analogie: Zeit, die ein LKW für den Weg zwischen zwei Städten braucht, abhängig von der Entfernung, seiner Geschwindigkeit und der Dauer notwendiger Zwischenstopps, z. B. an Tankstellen oder Mautstationen (= Netzelemente auf dem Weg, z. B. Switches oder Router)
 
 
-== Übung: Arbeiten mit den VMs
+== Übung: Einrichten der VMs
 // TODO: Übersichtsbild mit dem Testnetz
 
 
-== Netzzugangsschicht
+== Netzzugangsschicht: Ethernet, WLAN, ARP
 
 
 == Ethernet
 [.step]
-* überträgt Daten als Frames zwischen Netzelementen (Nodes) über Twisted-Pair-Kabel (verdrillte Doppeladern) oder Glasfaserkabel mit Hilfe von _Switches_
+* überträgt Daten als Frames zwischen Netzelementen über Twisted-Pair-Kabel (verdrillte Doppeladern) oder Glasfaserkabel mit Hilfe von _Switches_
 * verwendet für die Adressierung _MAC-Adressen_
-* Standard IEEE 802.3 (TODO: Link)
 * wird sowohl in LANs als auch in WANs (DSL, Netzbetreiber - nur Sicherungsschicht) eingesetzt => heute *der* universelle Standard für die Netzzugangsschicht
 * ermöglicht Übertragungsraten zwischen 10 MBit/s bis 400 GBit/s und Leitungslängen bis zu mehreren Hundert Metern (Kupferkabel) bzw. vielen Kilometern (Glasfaserkabel)
+* Standard https://ieeexplore.ieee.org/document/9844436[IEEE 802.3]
 
 
-== Ethernet - Rahmenformat
+== Ethernet: Rahmenstruktur
+// TODO: Bild ist abgeschnitten
 image::ethernet-frame.svg[width=900, align="center"]
 [.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 
 [.step]
-* Rahmen besteht aus
+* Rahmen besteht aus:
 [.step]
 ** Quell- und Zieladresse
 ** optional einem VLAN-Tag
 ** einem Typ-Feld, das das nächsthöhere Protokoll (IP, ARP) angibt
 ** den Nutzdaten (z. B. das IP-Paket, zwischen 46 und 1500 Bytes lang, bei _Jumbo Frames_ bis zu 9000 Bytes)
 ** einer Prüfsumme (CRC)
-* Vor dem Rahmen wird eine feste Bytefolge gesendet, mit deren Hilfe der Empfänger den Beginn eines Rahmens erkennen und sich synchronisieren kann
+* Vor dem Rahmen wird eine feste Bytefolge (_Präambel_) gesendet, mit deren Hilfe der Empfänger den Beginn eines Rahmens erkennen und sich synchronisieren kann.
 
 
-== Ethernet - MAC-Adressen
+== Ethernet: MAC-Adressen
 [.step]
 * MAC = _Media Access Control_, ist ein Teil der Schicht 2 im OSI-Modell
 * sind 48 Bits lang => 2^48 = 281 Billionen mögliche Adressen
 * werden üblicherweise hexadezimal als sechs Zweiergruppen (Octets) dargestellt, getrennt durch Doppelpunkte, z. B. a8:60:b6:2b:68:fc
-* verschiedene Arten von Adressen:
-[.step]
-** global verwaltete Adressen (Universally Administered Addresses = UAA, Bit 0 nicht gesetzt): Werden vom Hersteller in die Hardware (z. B. Netzwerkkarte) "eingebrannt". Die ersten drei Octets identifizieren den Hersteller (Organizationally Unique Identifier = OUI), werden vom IEEE vergeben.
-** lokal verwaltete Adressen (Locally Administered Addresses = LAA, Bit 0 gesetzt): Können vom Betriebssystem oder einem Administrator vergeben werden
-** _Unicast_-Adressen (Bit 1 nicht gesetzt): Adressieren ein einzelnes Netzelement
-** _Multicast_-Adressen (Bit 1 gesetzt): Adressieren mehrere Netzelemente (z. B. alle Switches), werden für spezielle Protokolle wie STP benutzt
-** _Broadcast_-Adresse (alle Bits auf 1 gesetzt): Adressiert alle Netzelemente in einer _Broadcast-Domäne_ (siehe nächste Folie), wird für ARP benutzt
 
 
-== Ethernet - Switching (1)
+== Ethernet: Verschiedene Arten von MAC-Adressen
 [.step]
-* Ethernet war ursprünglich eine Bustopologie (Netzelemente hingen "aufgereiht" an einem Kabel), heute existiert praktisch nur noch _Switched Ethernet_
-* Netzelemente sind Punkt zu Punkt mit einem Switch verbunden, ein _Switch Port_ pro Netzelement => Sterntopologie
-* Switches leiten Frames von dem Switch Port des Absenders an den Switch Port des Empfängers (Unicast-Adresse) bzw. an alle anderen Switch Ports (Broadcast-Adresse) weiter
-* Alle an einen Switch angeschlossenen Netzelemente bilden eine _Broadcast-Domäne_
-* Switches "lernen" die MAC-Adressen der angeschlossenen Netzelemente durch Beobachten des Verkehrs, keine manuelle Konfiguration notwendig
+* Global verwaltete Adressen (_Universally Administered Addresses_ = UAA, Bit 0 nicht gesetzt): Werden vom Hersteller in die Hardware (z. B. Netzwerkkarte) "eingebrannt". Die ersten drei Octets identifizieren den Hersteller (_Organizationally Unique Identifier_ = OUI, werden vom IEEE vergeben).
+* Lokal verwaltete Adressen (_Locally Administered Addresses_ = LAA, Bit 0 gesetzt): Können von einem Anwender / Administrator vergeben werden.
+* _Unicast_-Adressen (Bit 1 nicht gesetzt): Adressieren ein einzelnes Netzelement.
+* _Multicast_-Adressen (Bit 1 gesetzt): Adressieren mehrere Netzelemente (z. B. alle Switches), werden für spezielle Protokolle wie STP benutzt.
+* _Broadcast_-Adresse (alle Bits auf 1 gesetzt): Adressiert alle Netzelemente in einer _Broadcast-Domäne_ (siehe nächste Folie), wird für ARP benutzt.
+
+
+// TODO: Hier geht es weiter.
+== Ethernet: Switching (1)
+[.step]
+* Ethernet war ursprünglich eine Bustopologie (Netzelemente hingen "aufgereiht" an einem Kabel), heute existiert praktisch nur noch _Switched Ethernet_.
+* Netzelemente sind Punkt zu Punkt mit einem Switch verbunden, ein _Switch Port_ pro Netzelement => Sterntopologie.
+* Switches leiten Frames von dem Switch Port des Absenders an den Switch Port des Empfängers (Unicast-Adresse) bzw. an alle anderen Switch Ports (Broadcast-Adresse) weiter.
+* Alle an einen Switch angeschlossenen Netzelemente bilden eine _Broadcast-Domäne_.
+* Switches "lernen" die MAC-Adressen der angeschlossenen Netzelemente durch Beobachten des Verkehrs, keine manuelle Konfiguration notwendig.
 
 
 [.columns]
-== Ethernet - Switching (2)
+== Ethernet: Switching (2)
 [.column]
 --
 image::hierarchical-network.svg[width=900, align="center"]
@@ -277,8 +290,8 @@ image::hierarchical-network.svg[width=900, align="center"]
 [.column]
 --
 [.step]
-* Mehrere Switches können miteinander verbunden werden, entweder auf der gleichen Ebene (aus Redundanz-Gründen) oder in einer Baumstruktur (um ein grosses Netzwerk aufzuteilen), bilden eine Broadcast-Domäne
-* Physische LANs (bestehend aus einem oder mehreren Switches und den angeschlossenen Geräten) können in _virtuelle LANs_ (VLANs) unterteilt werden, häufig um verschiedene Arten von Netzwerkverkehr zu trennen, z. B. produktiven Verkehr und Datensicherung
+* Mehrere Switches können miteinander verbunden werden, entweder auf der gleichen Ebene (aus Redundanz-Gründen) oder in einer Baumstruktur (um ein grosses Netzwerk aufzuteilen), bilden eine Broadcast-Domäne.
+* Physische LANs (bestehend aus einem oder mehreren Switches und den angeschlossenen Geräten) können in _virtuelle LANs_ (VLANs) unterteilt werden, häufig um verschiedene Arten von Netzwerkverkehr zu trennen, z. B. produktiven Verkehr und Datensicherung (mit getrennten Netzwerkschnittstellen, die mit dem gleichen Switch verbunden, aber unterschiedlichen VLANs zugeordnet sind).
 --
 
 
@@ -286,17 +299,17 @@ image::hierarchical-network.svg[width=900, align="center"]
 [.step]
 * überträgt Daten drahtlos als Frames zwischen Netzelementen (Nodes), üblicherweise zwischen einem _Access Point_ und einem Gerät wie Laptop oder Handy
 * verwendet für die Adressierung _MAC-Adressen_
-* Standard IEEE 802.11 (TODO: Link)
 * ermöglicht Übertragungsraten bis zu 46 GBit/s und Reichweiten bis zu TODO Metern
-* TODO: ???
+* Standard https://ieeexplore.ieee.org/document/9363693[IEEE 802.11]
+// TODO: ???
 
 
 == Address Resolution Protocol (ARP)
 [.step]
-* ermittelt Schicht-2-Adressen (üblicherweise MAC-Adressen) zu Schicht-3-Adressen (üblicherweise IP-Adressen) innerhalb eines Subnetzes (einer Broadcast-Domäne)
-* wird benötigt, um IP-Pakete in Ethernet-Frames verpackt an einen Empfänger senden zu können
-* sendet Anfragen per Ethernet-Broadcast an alle Netzelemente innerhalb eines Subnetzes, Netzelement mit der gesuchten IP-Adresse antwortet mit seiner MAC-Adresse (per Unicast)
-* Zuordnung wird in einem Cache gespeichert (standardmässig für TODO Sekunden)
+* ermittelt Schicht-2-Adressen (üblicherweise MAC-Adressen) zu Schicht-3-Adressen (üblicherweise IP-Adressen) innerhalb eines Subnetzes (einer Broadcast-Domäne) => Bindeglied zwischen Ethernet / WLAN und IP
+* wird benötigt, um IP-Pakete in Ethernet- / WLAN-Frames verpackt an einen Empfänger senden zu können
+* sendet Anfragen per Ethernet- / WLAN-Broadcast an alle Netzelemente innerhalb eines Subnetzes, Netzelement mit der gesuchten IP-Adresse antwortet mit seiner MAC-Adresse (per Unicast)
+* Zuordnung wird in einem Cache gespeichert (standardmässig für 15 - 45 Sekunden)
 * Standard: https://datatracker.ietf.org/doc/html/rfc826[RFC 826]
 * bei IPv6 übernimmt das _Neighbor Discovery Protcol_ (NDP, Teil von ICMPv6) die Aufgabe von ARP
 
@@ -319,11 +332,10 @@ image::hierarchical-network.svg[width=900, align="center"]
 
 == Internet Protocol (IP)
 [.step]
-* überträgt Daten als Pakete zwischen den Endpunkten (Systemen) einer Kommunikation (z. B. Laptop und Server)
-* Pakete werden dabei zwischen (Teil-)Netzen durch _Router_ weitergeleitet (_Forwarding_)
+* überträgt Daten als Pakete zwischen den Endpunkten (Systemen) einer Kommunikation (z. B. Laptop und Server) mit Hilfe von _Routern_
 * verwendet für die Adressierung _IP-Adressen_
-* Standard: https://datatracker.ietf.org/doc/html/rfc791[RFC 791]
 * wird sowohl in LANs als auch in WANs (DSL, Netzbetreiber) und für alle Arten von Daten (auch Audio und Video) eingesetzt => heute *das* universelle Schicht-3-Protokoll
+* zwei verschiedene Versionen, die parallel verwendet werden: https://datatracker.ietf.org/doc/html/rfc791[IPv4] und https://datatracker.ietf.org/doc/html/rfc8200[IPv6]
 
 
 == IP: Adressen
@@ -337,18 +349,21 @@ image::hierarchical-network.svg[width=900, align="center"]
 * IPv6-Adressen:
 [.step]
 ** sind 128-Bit-Zahlen (16 Bytes) => 2^128 mögliche Adressen
-** werden üblicherweise hexadezimal in 8 Gruppen von jeweils 2 Bytes = 4 Hexadezimalstellen dargestellt, wobei Gruppen, die aus 2 Nullbytes bestehen, weggelassen werden, z. B. 2001:0db8:0000:0000:0000:8a2e:0370:7334 wird zu 2001:db8::8a2e:370:7334
+** werden üblicherweise hexadezimal in 8 Gruppen von jeweils 2 Bytes = 4 Hexadezimalstellen dargestellt, wobei führende Nullen und Gruppen, die nur aus Nullen bestehen, weggelassen werden, z. B. 2001:0db8:0000:0000:0000:8a2e:0370:7334 wird zu 2001:db8::8a2e:370:7334
 
 
+// TODO: Passt diese Folie auf den Bildschirm?
 == IP: Netze, Subnetze, Netzmasken, CIDR-Schreibweise
 [.step]
-* vorhandene Adressen werden (von der ICANN) in Blöcke aufgeteilt und an Firmen / Organisationen für deren Netze vergeben
-* Firmen / Organisationen teilen die Netze meist weiter in _Subnetze_ auf, wobei ein Subnetz normalerweise einer Ethernet-Broadcast-Domäne entspricht
-* Netze / Subnetze werden heute meistens in _CIDR_-Schreibweise (_Classless Inter-Domain Routing_) angegeben mit einem Netzwerkpräfix und der Präfixlänge, z. B. 192.168.1.0/24 oder 2001:db8::/48
-* Präfix identifiziert ein Netz / Subnetz eindeutig, die Länge gibt die Anzahl der Bits an, die zum Präfix gehören, die restlichen Bits werden für die Hosts in dem Netz / Subnetz verwendet
-* Adresse mit allen Host-Bits auf 1 gesetzt ist Broadcast-Adresse => adressiert alle Hosts in dem Netz / Subnetz
-* Statt der Präfixlänge kann auch eine _Netzmaske_ verwendet werden => die zum Präfix gehörenden Bits werden auf 1 gesetzt und in Punktschreibweise dargestellt, z. B. 255.255.255.0 statt /24
-* Präfixlänge bzw. Netzmaske wird auch bei IP-Adressen von Hosts angegeben bzw. konfiguriert, wichtig für die Unterscheidung zwischen Adressen im eigenen Subnetz (die direkt erreichbar sind) und Adressen ausserhalb (die über einen Router / ein Gateway erreichbar sind)
+* Vorhandene Adressen werden (von der ICANN) in Blöcke aufgeteilt und an Firmen / Organisationen für deren Netze vergeben.
+* Firmen / Organisationen teilen die Netze meist weiter in _Subnetze_ auf, wobei ein Subnetz normalerweise einer Ethernet-Broadcast-Domäne entspricht.
+* Netze / Subnetze werden durch Router miteinander verbunden und Pakete aus dem einen (Sub-)Netz in das andere weitergeleitet (_Forwarding_).
+* Netze / Subnetze werden heute meistens in _CIDR_-Schreibweise (_Classless Inter-Domain Routing_) angegeben mit einem Netzwerkpräfix und der Präfixlänge, z. B. 192.168.1.0/24 oder 2001:db8::/48.
+* Präfix identifiziert ein Netz / Subnetz eindeutig, die Länge gibt die Anzahl der Bits an, die zum Präfix gehören, die restlichen Bits werden für die Hosts in dem Netz / Subnetz verwendet.
+* Adresse mit allen Host-Bits auf 1 gesetzt ist Broadcast-Adresse => adressiert alle Hosts in dem Netz / Subnetz.
+* Statt der Präfixlänge kann auch eine _Netzmaske_ verwendet werden => die zum Präfix gehörenden Bits werden auf 1 gesetzt und in Punktschreibweise dargestellt, z. B. 255.255.255.0 statt /24.
+// TODO: Hier ist Schluss.
+* Präfixlänge bzw. Netzmaske wird auch bei IP-Adressen von Hosts angegeben bzw. konfiguriert, wichtig für die Unterscheidung zwischen Adressen im eigenen Subnetz (die direkt erreichbar sind) und Adressen ausserhalb (die über einen Router / ein Gateway erreichbar sind).
 
 
 [.columns]
@@ -367,6 +382,7 @@ image::ip-subnets-2.svg[width=400, align="center"]
 
 
 == IP: Beispiel für Netz mit Subnetzen (2)
+// TODO: Bilder mit binärer Darstellung
 [.step]
 * Subnetz 10.1.2.0/25
 +
@@ -400,25 +416,25 @@ image::ip-subnets-2.svg[width=400, align="center"]
 Weitere Adressbereiche siehe https://en.wikipedia.org/wiki/Reserved_IP_addresses
 
 
-== IPv4: Header
+== IPv4: Paketstruktur
 image::ipv4-header.svg[width=900, align="center"]
 [.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 
 
-== IPv4: TOS und TTL
+== IPv4: TTL und TOS
 [.step]
-* _Type of service_ (TOS): besteht aus zwei Teilen
-[.step]
-** _Differentiated Services Code Point_ (DSCP): ermöglicht verschiedene Klassen von Verkehr, die im Netz unterschiedlich behandelt werden können, z. B. Downloads, Audio- und Video-Streaming oder interaktive Anwendungen wie Spiele
-** https://en.wikipedia.org/wiki/Explicit_Congestion_Notification[_Explicit Congestion Notification_ (ECN)]: eine Methode der Überlaststeuerung, siehe TCP
 * _Time-to-live_ (TTL): "Lebensdauer" des Pakets = maximale Anzahl der Hops
 [.step]
 ** wird von jedem Router auf dem Weg zum Ziel um 1 erniedrigt
 ** ist der Wert 0 wird das Paket verworfen
 ** sorgt dafür, dass Pakete bei fehlerhaftem Routing (Kreisrouting) nicht endlos im Netz zirkulieren
+* _Type of service_ (TOS): besteht aus zwei Teilen
+[.step]
+** _Differentiated Services Code Point_ (DSCP): ermöglicht verschiedene Klassen von Verkehr, die im Netz unterschiedlich behandelt werden können, z. B. Downloads, Audio- und Video-Streaming oder interaktive Anwendungen wie Spiele
+** https://en.wikipedia.org/wiki/Explicit_Congestion_Notification[_Explicit Congestion Notification_ (ECN)]: eine Methode der Überlaststeuerung, siehe TCP
 
 
-== IPv6: Header
+== IPv6: Paketstruktur
 image::ipv6-header.svg[width=900, align="center"]
 [.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 
@@ -432,29 +448,30 @@ image::ipv6-header.svg[width=900, align="center"]
 
 == IP: Grösse eines Pakets, Maximum Transmission Unit (MTU)
 [.step]
-* Felder _Datagram length_ (IPv4) bzw. _Payload length_ (IPv6) geben die Grösse eines IP-Pakets mit bzw. ohne den Header an => Pakete können maximal 65535 Bytes = 64KB bzw. 64KB + 40 Bytes gross sein
-* MTU ist die maximale Grösse eines IP-Pakets (einschliesslich des Headers), das über eine Netzwerkschnittstelle in einem Frame übertragen werden kann (bei Ethernet üblicherweise 1500 Bytes)
-* Bei IPv4 können Pakete grösser als die MTU in mehrere kleinere Pakete aufgeteilt = _fragmentiert_ werden (wenn sie nicht in den Optionen das Flag _Don't Fragment_ gesetzt haben)
-* Betriebssystem kann mit Hilfe von ICMP-Nachrichten (siehe unten) die sogenannte _Path MTU_ = kleinste MTU aller Hops auf dem Weg zum Ziel bestimmen
+* Felder _Datagram length_ (IPv4) bzw. _Payload length_ (IPv6) geben die Grösse eines IP-Pakets mit bzw. ohne den Header an => Pakete können maximal 65535 Bytes = 64KB bzw. 64KB + 40 Bytes gross sein.
+* MTU ist die maximale Grösse eines IP-Pakets (einschliesslich des Headers), das über eine Netzwerkschnittstelle in einem Frame übertragen werden kann (bei Ethernet üblicherweise 1500 Bytes).
+* Bei IPv4 können Pakete grösser als die MTU in mehrere kleinere Pakete aufgeteilt = _fragmentiert_ werden (wenn sie nicht in den Optionen das Flag _Don't Fragment_ gesetzt haben).
+* Betriebssystem kann mit Hilfe von ICMP-Nachrichten die sogenannte _Path MTU_ = kleinste MTU aller Hops auf dem Weg zum Ziel bestimmen.
 * Guter Artikel zu dem Thema: https://www.cloudflare.com/learning/network-layer/what-is-mtu/
 
 
 == Routing (Wegsuche)
 [.step]
-* Bestimmen des Weges oder Pfades für ein IP-Paket anhand der Zieladresse, möglicherweise über einen oder mehrere _Router_
+* Bestimmen des Weges oder Pfades für ein IP-Paket anhand der Zieladresse, möglicherweise über einen oder mehrere _Router_ (auch Hops genannt)
 * erfolgt auf dem sendenden Host und den Routern entlang des Weges zum Ziel
-* Hosts und Router besitzen dafür _Routing-Tabellen_ mit der Zuordnung von Zieladressen (einzelne Hosts oder Netze in CIDR-Schreibweise) zu Netzwerk-Interfaces, über die die Pakete versendet werden
-* Routing-Tabellen können von Hand (Hosts) oder durch _Routing-Protokolle_ (Router, z. B. OSPF oder BGP) konfiguriert werden
-* Hosts müssen unterscheiden zwischen direkt erreichbaren Adressen im eigenen Subnetz und Adressen, die nur über einen Router im Subnetz erreichbar sind
-* Normalerweise enthält Routing-Tabelle auf einem Host einen Default-Eintrag, der greift wenn vorher keine andere Route gefunden wird, die _Default-Route_ oder das _Default-Gateway_
+* Hosts und Router besitzen dafür _Routing-Tabellen_ mit der Information, wie einzelne Zieladressen (einzelne Hosts oder Netze in CIDR-Schreibweise) erreichbar sind => zwei Möglichkeiten:
+[.step]
+** Ziel ist direkt über eine Netzwerkschnittstelle erreichbar.
+** Ziel ist indirekt über einen (weiteren) Router erreichbar, dieser Router muss wiederum direkt erreichbar sein.
+* Routing-Tabellen können statisch (Hosts, feste Konfiguration) oder dynamisch (Router, Konfiguration mit Hilfe von _Routing-Protokollen_ wie z. B. OSPF oder BGP) sein.
+* Normalerweise enthält Routing-Tabelle auf einem Host einen Default-Eintrag, der greift wenn vorher keine andere Route gefunden wird, die _Default-Route_ oder das _Default-Gateway_.
 
 
 == Internet Control Message Protocol (ICMP)
 [.step]
 * dient zur Übertragung von Verwaltungsinformationen und Fehlermeldungen
-* Nachrichten werden durch _Type_ und _Code_ am Anfang der Nachricht unterschieden, der Rest der Nachricht ist davon abhängig
-* Mit ICMPv6 sind einige neue Typen dazugekommen, unter anderem sind das Neighbor Discovery Protocol (NDP) und das Multicast Listener Discovery (MLD) Teil von ICMPv6
-* Fehlermeldungen werden an den Absender des zugehörigen IP-Pakets (das den Fehler verursacht hat) gesendet und enthalten dessen IP-Header und die ersten 8 Bytes des UDP- oder TCP-Headers
+* Nachrichten werden durch _Type_ und _Code_ am Anfang der Nachricht unterschieden, der Rest der Nachricht ist davon abhängig.
+* Fehlermeldungen werden an den Absender des zugehörigen IP-Pakets (das den Fehler verursacht hat) gesendet und enthalten dessen IP-Header und die ersten 8 Bytes des UDP- oder TCP-Headers.
 
 
 == ICMP: Wichtige Nachrichtentypen (1)
@@ -496,7 +513,7 @@ image::ipv6-header.svg[width=900, align="center"]
 |===
 
 
-== Multicast / IGMP
+== _Optional_: Multicast / IGMP
 [.step]
 * sendet Pakete an eine Gruppe von Hosts = spezielle IP-Adressen im Netz 224.0.0.0/4 bzw. ff00::/8
 * Hosts können einer Multicast-Gruppe beitreten und damit Interesse an den Paketen / Daten, die an diese Gruppe gesendet werden, bekunden und die Gruppe auch wieder verlassen
@@ -506,7 +523,7 @@ image::ipv6-header.svg[width=900, align="center"]
 * wird unter anderem von Routing-Protokollen und Multicast DNS verwendet
 
 
-== Übung: `ip`, `ping`, Routing und ICMP
+== Übung: `ip`, `ping`, _Optional_: Routing und ICMP
 
 
 == Transport- und Anwendungsschicht
@@ -518,15 +535,22 @@ image::ipv6-header.svg[width=900, align="center"]
 == UDP
 [.step]
 * ermöglicht einen ungesicherten Austausch von Nachrichten oder _Datagrammen_ zwischen Anwendungen auf (normalerweise) verschiedenen Hosts
-* Standard: https://datatracker.ietf.org/doc/html/rfc768[RFC 768]
 * keine Bestätigung empfangener Nachrichten oder wiederholte Übertragung (_Fire and forget_), fehlerhaft übertragene Daten werden normalerweise durch eine Prüfsumme erkannt 
 * Anwendungen werden durch _Portnummern_ eindeutig identifiziert => mehrere Anwendungen auf einem Host können gleichzeitig UDP nutzen
 * sinnvoll wenn der Verlust einzelner Nachrichten / Datagramme nicht kritisch ist, die sichere Übertragung durch ein darüber liegendes Protokoll sichergestellt wird oder Multicast (weil keine Verbindung aufgebaut werden muss)
+* Standard: https://datatracker.ietf.org/doc/html/rfc768[RFC 768]
 
 
-== UDP: Header
+== UDP: Paketstruktur
 image::udp-header.svg[width=800, align="center"]
 [.small]#Quelle: _Computer Networking: A Top-Down Approach_#
+
+
+== UDP: Portnummern
+[.step]
+* sind 16-bittige Zahlen (zwischen 0 und 65535), die eine Anwendung auf einem Host eindeutig identifizieren
+* Clients nutzen im allgemeinen einen zufälligen (_ephemeral_) Port (ab 1024).
+* Server besitzen im allgemeinen feste (_well-known_) Ports, z. B. 53 für DNS.
 
 
 == Tool: `traceroute`
@@ -547,9 +571,9 @@ image::udp-header.svg[width=800, align="center"]
 
 == DNS (1)
 [.step]
-* ist eine über das Internet verteilte Datenbank mit der Zuordnung von _Hostnamen_ zu IP-Adressen und anderen Informationen
-* besteht aus einer Software-Bibliothek auf jedem Host und Servern
-* ist _hierarchisch_ aufgebaut mit
+* ist eine über das Internet verteilte Datenbank mit der Zuordnung von Hostnamen / Domänen zu IP-Adressen (_Namensauflösung_) und anderen Informationen
+* besteht aus Clients = Software-Bibliothek auf jedem Host und Servern
+* Namen sind _hierarchisch_ aufgebaut mit
 [.step]
 ** einer (namenlosen) _Root_-Domäne
 ** _Top-Level_-Domänen (TLDs) wie .de oder .com
@@ -566,9 +590,9 @@ image::udp-header.svg[width=800, align="center"]
 
 == DNS: Wie funktionieren Anfragen und Antworten?
 [.step]
-* Namen, z. B Hostnamen müssen mit allen Domänen in *aufsteigender* Reihenfolge angegeben werden, sogenannte _vollqualifizierte_ Namen (_Fully Qualified Domain Names_ (FQDNs)), z. B. www.stmd.bayern.de
-* Name Server müssen nacheinander in *absteigender* Reihenfolge angefragt werden.
-* Alle Name Server bis auf den letzten antworten (wenn sie den Namen kennen) mit den Namen und IP-Adressen der Name Server, die für die entsprechende Domäne zuständig sind, der letzte antwortet mit der / den IP-Adresse(n) des Hosts.
+* Namen müssen mit allen Domänen in *aufsteigender* Reihenfolge angegeben werden, sogenannte _vollqualifizierte_ Namen (_Fully Qualified Domain Names_ (FQDNs)), z. B. www.stmd.bayern.de.
+* Name Server müssen nacheinander in *absteigender* Reihenfolge angefragt werden, beginnend bei einem Root-Server (13 IP-Adressen, mehrere Hundert Server).
+* Alle Name Server bis auf den letzten antworten (wenn sie den Namen kennen) mit den Namen und IP-Adressen der Name Server, die für die entsprechende Domäne zuständig sind, der letzte antwortet mit der / den IP-Adresse(n) des Hosts / der Domäne.
 * Ein Client oder Resolver kann entweder die notwendigen Anfragen alle selber stellen (_iterativ_) oder den angefragten Server "beauftragen", die weiteren Anfragen für ihn durchzuführen (_rekursiv_), Clients arbeiten normalerweise rekursiv, Resolver iterativ.
 * Sowohl Clients (im Betriebssystem und / oder in Anwendungen wie Browsern) als auch Server haben einen Cache, um die Anzahl der Anfragen zu reduzieren. Lebensdauer (TTL, üblicherweise Stunden oder Tage) in den Antworten gibt an, wie lange Antworten im Cache verbleiben.
 
@@ -600,8 +624,8 @@ image::dns-message.svg[width=900, align="center"]
 [.column]
 --
 [.step]
-* Nachrichten werden normalerweise über UDP (Port 53) transportiert, alternativ über TCP, TLS (_DoT_), HTTPS (_DoH_) oder QUIC (_DoQ_)
-* Nachrichten können optional signiert werden, um die Authentizität sicherzustellen (https://en.wikipedia.org/wiki/Domain_Name_System_Security_Extensions[DNSSEC])
+* Nachrichten werden normalerweise über UDP (Port 53) transportiert, alternativ über TCP, TLS (_DoT_), HTTPS (_DoH_) oder QUIC (_DoQ_).
+* Nachrichten können optional signiert werden, um die Authentizität sicherzustellen (https://en.wikipedia.org/wiki/Domain_Name_System_Security_Extensions[DNSSEC]).
 --
 
 
@@ -609,8 +633,8 @@ image::dns-message.svg[width=900, align="center"]
 |===
 | Typ | Verwendung
 
-| A | IPv4-Adresse zu einem Hostnamen (Standardtyp von Tools wie `dig` und `nslookup`)
-| AAAA | IPv6-Adresse zu einem Hostnamen
+| A | IPv4-Adresse zu einer Domäne / einem Hostnamen (Standardtyp von Tools wie `dig` und `nslookup`)
+| AAAA | IPv6-Adresse zu einer Domäne / einem Hostnamen
 | CNAME | Tatsächlicher Hostname (_Canonical Name_) zu einem Alias
 | MX | Mail Server, der für eine Domäne zuständig ist
 | NS | Name Server, der für eine Domäne zuständig ist
@@ -621,12 +645,12 @@ image::dns-message.svg[width=900, align="center"]
 |===
 | Typ | Verwendung
 
-| PTR | Hostname zu einer IP-Adresse (_Reverse Lookup_, IP-Adresse wird in umgekehrter Reihenfolge in den Domänen .in-addr.arpa bzw. .ip6.arpa gesucht)
+| PTR | Domäne / Hostname zu einer IP-Adresse (_Reverse Lookup_, IP-Adresse wird in umgekehrter Reihenfolge in den Domänen .in-addr.arpa bzw. .ip6.arpa gesucht)
 | SRV | Name(n) des / der Hosts, der / die einen bestimmten Dienst anbietet / anbieten, wird für DNS https://en.wikipedia.org/wiki/Zero-configuration_networking#DNS-based_service_discovery[_Service Discovery_] benutzt
 |===
 
 
-== DNS: Multicast DNS (mDNS)
+== _Optional_: DNS: Multicast DNS (mDNS)
 [.step]
 * ist ein Verfahren, um in einem Subnetz ohne einen DNS-Server und ohne Konfiguration der Geräte Namen auflösen zu können
 * sendet Anfragen per Multicast (an die Adresse 224.0.0.251 oder ff02::fb) an alle Geräte im Subnetz, die mDNS unterstützen
@@ -634,7 +658,7 @@ image::dns-message.svg[width=900, align="center"]
 * wird unter anderem von Apple's https://en.wikipedia.org/wiki/Bonjour_(software)[_Bonjour_] verwendet
 
 
-== DNS: DNS Service Discovery (DNS SD)
+== _Optional_: DNS: DNS Service Discovery (DNS SD)
 [.step]
 * ist ein Verfahren, um mit Hilfe von DNS-SRV-Records den Host / die Hosts zu finden, der / die einen bestimmten Dienst anbietet / anbieten
 * Service-Namen haben üblicherweise die Form `_service1._udp.example.com` oder `_service2._tcp.example.com`
@@ -659,7 +683,7 @@ image::dns-message.svg[width=900, align="center"]
 * Standard: https://datatracker.ietf.org/doc/html/rfc9293[RFC 9293]
 
 
-== TCP: Header
+== TCP: Paketstruktur
 image::tcp-header.svg[width=900, align="center"]
 [.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 
@@ -667,23 +691,23 @@ image::tcp-header.svg[width=900, align="center"]
 == TCP: Portnummern
 [.step]
 * sind 16-bittige Zahlen (zwischen 0 und 65535), die eine Anwendung auf einem Host eindeutig identifizieren
-* Sender nutzt im allgemeinen zufälligen (_ephemeral_) Port
-* Server besitzen im allgemeinen feste (_well-known_) Ports, z. B 443 für HTTPS
+* Clients nutzen im allgemeinen einen zufälligen (_ephemeral_) Port (ab 1024).
+* Server besitzen im allgemeinen feste (_well-known_) Ports, z. B. 80 für HTTP und 443 für HTTPS.
 
 
 == TCP: Sequenznummern
 [.step]
 * sind fortlaufende 32-bittige Zahlen, die pro Verbindung die gesendeten Bytes durchnummerieren
 * zwei Sequenznummern pro Verbindung, je eine für jede Richtung
-* Sequenznummer in einem Segment ist die Nummer des ersten Bytes in diesem Segment, bei Bestätigungen die Nummer des nächsten erwarteten Bytes
-* Startwerte werden vom Betriebssystem pseudo-zufällig ausgewählt
+* Sequenznummer in einem Segment ist die Nummer des ersten Bytes in diesem Segment, bei Bestätigungen die Nummer des nächsten erwarteten Bytes.
+* Startwerte werden vom Betriebssystem pseudo-zufällig ausgewählt.
 
 
 == TCP: Verbindungsaufbau (Handshake)
 [.step]
 * dient zur Synchronisation der Sequenznummern (Austausch der Startwerte)
-* Betriebssystem allokiert Speicher für Verwaltungsinformationen (Sequenznummern und Zustand)
-* Zusätzlich werden Grösse des _Empfangsfensters_ und die _Maximum Segment Size_ (MSS) ausgetauscht
+* Betriebssystem speichert Verwaltungsinformationen (Sequenznummern und Zustand) für diese Verbindung (identifiziert durch das Tupel mit den IP-Adressen und Portnummern).
+* Zusätzlich werden Grösse des _Empfangsfensters_ und die _Maximum Segment Size_ (MSS) = MTU - Grösse der IP- und TCP-Header ausgetauscht.
 * Ablauf:
 +
 // TODO: Zustände hinzufügen
@@ -698,17 +722,18 @@ image::tcp-setup.svg[width=500, align="center"]
 
 == TCP: Datenübertragung
 [.step]
-* Zu übertragende Daten werden vom Betriebssystem in maximal MSS Bytes grosse Segmente aufgeteilt und gesendet
-* Empfangene Segmente müssen vom Empfänger bestätigt werden (normalerweise mindestens jedes zweite Segment oder nach einer bestimmten Zeit) => Segmente mit gesetztem ACK-Bit (können ebenfalls Daten enthalten)
-* Bestätigungssequenznummer (_Acknowledgement Number_) gibt die Nummer des nächsten erwarteten Bytes an => alle vorherigen Bytes wurden empfangen
-* Es können mehrere empfangene Segmente auf einmal bestätigt werden, siehe Sender- und Empfängerfenster
-* Bei Ausbleiben der Bestätigung nach einer bestimmten Zeit (TODO: Standardwert) werden das Segment / die Segmente erneut gesendet (_Retransmits_), bis zu TODO Mal
+* Zu übertragende Daten werden vom Betriebssystem in maximal MSS Bytes grosse Segmente aufgeteilt und gesendet.
+* Empfangene Segmente müssen vom Empfänger bestätigt werden (normalerweise mindestens jedes zweite Segment oder nach einer bestimmten Zeit) => Segmente mit gesetztem ACK-Bit (können ebenfalls Daten enthalten).
+* Bestätigungssequenznummer (_Acknowledgement Number_) gibt die Nummer des nächsten erwarteten Bytes an => alle vorherigen Bytes wurden empfangen.
+* Es können mehrere empfangene Segmente auf einmal bestätigt werden, siehe Sender- und Empfängerfenster.
+* Bei Ausbleiben der Bestätigung nach einer bestimmten Zeit (TODO: Standardwert) werden das Segment / die Segmente erneut gesendet (_Retransmits_), bis zu TODO Mal.
+* Fluss- und Überlaststeuerung: Übertragungsgeschwindigkeit wird an das Netz (verfügbare Bandbreite, Latenz) und den Empfänger angepasst.
 
 
 == TCP: Verbindungsabbau
 [.step]
-* Beide Richtungen der Verbindung müssen abgebaut werden
-* Betriebssystem gibt Speicher für Verwaltungsinformationen wieder frei
+* Beide Richtungen der Verbindung müssen abgebaut werden.
+* Betriebssystem gibt Speicher für Verwaltungsinformationen wieder frei.
 * Ablauf:
 +
 // @startuml
@@ -721,20 +746,6 @@ image::tcp-setup.svg[width=500, align="center"]
 image::tcp-teardown.svg[width=500, align="center"]
 
 
-== TCP: Fluss- und Überlaststeuerung - Sender- und Empfängerfenster
-[.step]
-* regelt die Geschwindigkeit der Datenübertragung
-* ist notwendig weil Sender schneller als Empfänger oder die Übertragungsstrecke überlastet sein können
-* TCP verwendet das _Sliding-Window_-Verfahren
-[.step]
-** Sender und Empfänger besitzen jeweils ein Fenster = Anzahl der Bytes, die der Sender senden darf, bevor er auf die Bestätigung warten muss, der kleinere Wert ist die Grenze
-** Senderfenster (_Congestion Window_) wird vom Sender an die verfügbare Bandbreite und Latenz der Übertragungsstrecke angepasst, wird am Anfang einer Datenübertragung langsam erhöht (_Slow-Start_-Algorithmus)
-** Empfängerfenster (_Receive Window_) wird durch die Grösse des Puffers für die empfangenen Pakete bestimmt
-** Empfänger teilt dem Sender sein Fenster in den Bestätigungen mit (Feld im Header)
-* Gutes Video zu dem Thema: https://www.youtube.com/watch?v=NdvWI6RH1eo
-* zusätzlich kann https://en.wikipedia.org/wiki/Explicit_Congestion_Notification[_Explicit Congestion Notification_ (ECN)] verwendet werden
-
-
 == TCP: RST-Flag
 [.step]
 * beendet eine bestehende Verbindung sofort (Reset)
@@ -743,8 +754,23 @@ image::tcp-teardown.svg[width=500, align="center"]
 ** Verbindungsversuch zu einem nicht geöffneten Port
 ** Firewall erlaubt die Verbindung nicht (manchmal)
 ** Antwort auf ein ungültiges Segment (z. B. falsche Sequenznummer)
-** Server (oder Firewall, Load Balancer...) hat keine Ressourcen, die Verbindung anzunehmen
-** Schlecht programmierte Server-Software
+** Server (oder Firewall, Load Balancer...) hat keine Ressourcen, die Verbindung anzunehmen.
+** Normaler Verbindungsabbau von schlecht programmierter Server-Software
+
+
+== _Optional_: TCP: Fluss- und Überlaststeuerung - Sender- und Empfängerfenster
+[.step]
+* regelt die Geschwindigkeit der Datenübertragung
+* ist notwendig weil Sender schneller als Empfänger oder die Übertragungsstrecke überlastet sein können
+* TCP verwendet das _Sliding-Window_-Verfahren.
+[.step]
+** Sender und Empfänger besitzen jeweils ein Fenster = Anzahl der Bytes, die der Sender senden darf, bevor er auf die Bestätigung warten muss, der kleinere Wert ist die Grenze.
+** Senderfenster (_Congestion Window_) wird vom Sender an die verfügbare Bandbreite und Latenz der Übertragungsstrecke angepasst, wird am Anfang einer Datenübertragung langsam erhöht (_Slow-Start_-Algorithmus).
+** Empfängerfenster (_Receive Window_) wird durch die Grösse des Puffers für die empfangenen Pakete bestimmt.
+** Empfänger teilt dem Sender sein Fenster in den Bestätigungen mit (Feld im Header).
+// TODO: Hier ist Schluss.
+* Gutes Video zu dem Thema: https://www.youtube.com/watch?v=NdvWI6RH1eo
+* Zusätzlich kann https://en.wikipedia.org/wiki/Explicit_Congestion_Notification[_Explicit Congestion Notification_ (ECN)] verwendet werden.
 
 
 == Tool: `netcat`
@@ -936,8 +962,7 @@ Vollständige Liste: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
 image::cookies-example.svg[width=1200, align="center"]
 
 
-// TODO: Weglassen?
-== HTTP: Tracking-Cookies
+== _Optional_: HTTP: Tracking-Cookies
 [.step]
 * werden benutzt, um Nutzer im Web zu "verfolgen", das heisst, die aufgerufenen Webseiten zu erfassen, hauptsächlich zu Werbezwecken
 * Funktionsweise:
@@ -1119,7 +1144,7 @@ Gute Erklärung: https://ssd.eff.org/module/deep-dive-end-end-encryption-how-do-
 * Genauer Ablauf hängt von der TLS-Version und den verwendeten Algorithmen ab, detailierte Erklärung: https://www.youtube.com/watch?v=25_ftpJ-2ME und https://tls13.xargs.org/
  
  
-== Übung: Browser-Konsole / TLS-Verkehr mit Wireshark entschlüsseln
+== _Optional_: Übung: Browser-Konsole / TLS-Verkehr mit Wireshark entschlüsseln
 Gutes Video dazu: https://www.youtube.com/watch?v=GMNOT1aZmD8
 
 
@@ -1134,7 +1159,7 @@ Gutes Video dazu: https://www.youtube.com/watch?v=GMNOT1aZmD8
 * Guter Artikel zum Thema TCP vs. QUIC: https://systemsapproach.substack.com/p/quic-is-not-a-tcp-replacement
 
 
-== E-Mail
+== _Optional_: E-Mail
 
 
 == E-Mail: Allgemeines
@@ -1145,8 +1170,8 @@ Gutes Video dazu: https://www.youtube.com/watch?v=GMNOT1aZmD8
 [.step]
 ** werden heute meistens über TLS transportiert (ursprünglich über TCP), die Protokolle werden dann auch als SMTP**S** bzw. IMAP**S** bezeichnet => **Transport**verschlüsselung.
 ** werden heute überlicherweise im https://de.wikipedia.org/wiki/Multipurpose_Internet_Mail_Extensions[_MIME_]-Format übertragen => Mails können aus mehreren Teilen bestehen (z. B. Text + Anhänge) und binäre Daten wie Bilder, Videos, Programme usw. enthalten.
-** können mit https://de.wikipedia.org/wiki/S/MIME[_S/MIME_] oder https://de.wikipedia.org/wiki/Pretty_Good_Privacy[_PGP_] verschlüsselt werden => **Ende-zu-Ende**-Verschlüsselung (guter https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Onlinekommunikation/Verschluesselt-kommunizieren/E-Mail-Verschluesselung/E-Mail-Verschluesselung-in-der-Praxis/e-mail-verschluesselung-in-der-praxis.html[Artikel] vom BSI dazu).
-* Mail-Server scannen eingehende Mails üblicherweise nach Malware und verwenden Sperrlisten von IP-Adressen (in Echtzeit über DNS abgefragt), um Spam-Mails auszufiltern.
+** können mit https://de.wikipedia.org/wiki/S/MIME[_S/MIME_] oder https://de.wikipedia.org/wiki/Pretty_Good_Privacy[_Pretty Good Privacy_ (PGP)] verschlüsselt werden => **Ende-zu-Ende**-Verschlüsselung (guter https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Onlinekommunikation/Verschluesselt-kommunizieren/E-Mail-Verschluesselung/E-Mail-Verschluesselung-in-der-Praxis/e-mail-verschluesselung-in-der-praxis.html[Artikel] vom BSI dazu).
+* Mail-Server scannen eingehende Mails üblicherweise nach Malware und filtern Spam-Mails aus (mit Hilfe von Listen mit bekannten Spam-Versendern)
 
 
 [.columns]
@@ -1298,17 +1323,29 @@ image::wrap-up-4.svg[width=900, align="center"]
 * IEEE-Spezifikationen
 
 
-== Mögliche weiterführende Themen
+== Mögliche weiterführende Themen (1)
+[.step]
+* Sicherheitsaspekte (mögliche Themen für einen dritten Tag)
+[.step]
+** Verschlüsselung / Zertifikate / Signaturen
+** Authentifizierung (Methoden, Protokolle wie LDAP, Kerberos, OIDC, SAML)
+** Firewalls
+** Intrusion-Detection-Systeme
+** Angriffsarten ((D)DOS, Spoofing, ...)
+** VPNs
+
+
+== Mögliche weiterführende Themen (2)
 // TODO: Was gibt es sonst noch?
 [.step]
-* Sicherheitsaspekte
 * Weitere wichtige Protokolle:
 [.step]
 ** Remote-Zugriff: SSH / RDP
 ** Automatische Konfiguration von Hosts: DHCP
-** Benutzerverwaltung und -authentifizierung: LDAP
 ** Zeitsynchronisation: NTP
 ** Routing-Protokolle: OSPF / BGP
+* Betrieb von Netzwerkgeräten wie Switches, Router, Firewalls (herstellerspezifische Schulungen)
+* Netzwerkprogrammierung (z. B. mit Python)
 
 
 == Vielen Dank!
