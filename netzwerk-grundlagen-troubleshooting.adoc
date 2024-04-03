@@ -16,15 +16,18 @@
 
 // TODO: Host, Node, Netzelement oder ???
 // TODO: Hop definieren
-// TODO: Bildunterschriften sind immer noch nicht kleiner.
+// TODO: Bildunterschriften sind in der Präsi immer noch nicht kleiner, im PDF schon.
 // TODO: Bilder / Screenshots auf Folien mit den Kapitelüberschriften / Übungen
 // TODO: Gross- / Kleinschreibung am Anfang, Punkte am Ende bei Sätzen
 // TODO: Evtl. Sequenzdiagramme auf Theme lightgray umstellen
 // TODO: Links mit Wörtern verknüpfen
-// TODO: Jede Folie auf eine eigene Seite für die Unterlagen
+// TODO: Grössere Schrift im PDF
+// TODO: PDF doch aus Folien generieren? Oder PDF mit einem eigenen Theme anpassen?
+<<<
 == Allgemeines
 
 
+<<<
 == Aufbau des Kurses / Vorkenntnisse
 [.step]
 * Grundlagen und Umgang mit Tools für das Troubleshooting
@@ -36,6 +39,7 @@
 ** Erfahrung mit dem Arbeiten auf einer Kommandozeile wünschenswert
 
 
+<<<
 == Inhalte
 [.step]
 * Was passiert wenn ich im Browser www.mvhs.de eingebe?
@@ -47,6 +51,7 @@
 * Troubleshooting mit Tools wie `ping`, `traceroute`, Wireshark, `curl` und `dig`
 
 
+<<<
 == Über mich
 [.step]
 * Ausbildung zum Kommunikationselektroniker und Nachrichtentechnik-Studium
@@ -55,6 +60,7 @@
 * sehr viel Erfahrung im Netzwerkbereich, unter anderem langjährige Tätigkeit im Netzbetrieb bei Telefonica
 
 
+<<<
 == Was ist ein Netz?
 [.step]
 * verbindet _Hosts_ oder _Endsysteme_ (z. B. Desktop PC, Laptop, Server, Smartphone) über _Links_, _Switches_ und _Router_ miteinander
@@ -63,6 +69,7 @@
 * verwendet _Protokolle_ (z. B. Ethernet, IP, TCP), um Daten auszutauschen
 
 
+<<<
 == Netzwerkarchitekturen / Netzwerktopologien
 [.step]
 * Kommunikation erfolgt zwischen einem _Client_ und einem _Server_ oder zwischen gleichberechtigten _Peers_ (Partnern).
@@ -78,16 +85,14 @@
 |===
 
 
-[.columns]
+<<<
 == Was ist das Internet?
-
-[.column]
---
-image::overview-internet.svg[width=600, align="center"]
+[cols="a,a", frame=none, grid=none]
+|===
+| image::overview-internet.svg[width=400, align="left"]
 [.small]#Quelle: _Computer Networking: A Top-Down Approach_#
---
 
-[.column]
+|
 --
 [.step]
 * ist ein Netz von gleichberechtigten Netzen
@@ -95,8 +100,10 @@ image::overview-internet.svg[width=600, align="center"]
 * ist teilweise sternförmig, teilweise teilvermascht aufgebaut
 * ist paketvermittelt und verwendet die Protokolle IP, UDP und TCP
 --
+|===
 
 
+<<<
 == Was ist ein Protokoll?
 [.step]
 * definiert das Format und die Reihenfolge der Nachrichten zwischen Netzelementen und die durch die Nachrichten ausgelösten Aktionen
@@ -104,6 +111,7 @@ image::overview-internet.svg[width=600, align="center"]
 * Nachrichtenaustausch wird oft in einem _Sequenzdiagramm_ dargestellt.
 
 
+<<<
 == Beispiel für ein Protokoll aus dem realen Leben: Kunde bestellt Kaffee beim Bäcker
 // @startuml
 // Kunde -> Verkäuferin : Hallo
@@ -120,6 +128,7 @@ image::overview-internet.svg[width=600, align="center"]
 image::coffee-order-protocol.svg[width=600, align="center"]
 
 
+<<<
 == Schichtenmodell
 [.step]
 * Um die Komplexität beherrschbar zu machen werden Netze üblicherweise in Schichten beschrieben und entwickelt, Protokolle sind bestimmten Schichten zugeordnet.
@@ -129,6 +138,7 @@ image::coffee-order-protocol.svg[width=600, align="center"]
 * Nicht alle Übertragungstechniken / Protokolle übernehmen alle Aufgaben, die in den Modellen vorgesehen sind.
 
 
+<<<
 == TCP/IP-Schichtenmodell
 |===
 | Schicht | Beispiele für Übertragungstechniken / Protokolle
@@ -140,6 +150,7 @@ image::coffee-order-protocol.svg[width=600, align="center"]
 |===
 
 
+<<<
 == Schichtenmodell: Netzzugangsschicht (Link Layer)
 [.step]
 * überträgt Daten zwischen _physisch_ verbundenen _Nodes_ (Netzelementen) (z. B. PC und Ethernet-Switch, Laptop und WLAN-Router oder Smartphone und Mobilfunk-Basisstation)
@@ -154,6 +165,7 @@ image::coffee-order-protocol.svg[width=600, align="center"]
 ** Flusssteuerung
 
 
+<<<
 == Schichtenmodell: Internetschicht (Internet Layer)
 [.step]
 * überträgt Daten zwischen zwei _Hosts_ (Endsystemen),  denen Adressen zugeordnet sind
@@ -165,10 +177,11 @@ image::coffee-order-protocol.svg[width=600, align="center"]
 ** _Routing_ (Wegsuche) = Bestimmen der Route oder des Pfades anhand der Zieladresse
 
 
-[.columns]
+<<<
 == Schichtenmodell: Transportschicht (Transport Layer)
-
-[.column]
+[cols="a,a", frame=none, grid=none]
+|===
+|
 --
 [.step]
 * überträgt Daten zwischen zwei _logisch_ verbundenen _Anwendungen_, z. B. zwischen Web Browser und Web Server
@@ -177,7 +190,7 @@ image::logical-conn.svg[width=400, align="center"]
 [.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 --
 
-[.column]
+|
 --
 [.step]
 * Aufgaben:
@@ -189,8 +202,10 @@ image::logical-conn.svg[width=400, align="center"]
 ** Flusssteuerung
 ** Multi- und Demultiplexen der Daten von verschiedenen Anwendungen
 --
+|===
 
 
+<<<
 == Schichtenmodell: Anwendungsschicht (Application Layer)
 [.step]
 * überträgt _anwendungsspezifische_ Daten zwischen zwei Anwendungen (z. B. Webseiten zwischen einen Web Server und einem Web Browser)
@@ -203,6 +218,7 @@ image::logical-conn.svg[width=400, align="center"]
 ** Authentifizierung (z. B. von Client und Server)
 
 
+<<<
 == Bandbreite, Durchsatz, Latenz (1)
 [.step]
 * Bandbreite = maximal mögliche Datenmenge, die pro Zeiteinheit übertragen werden kann, gemessen z. B. in MBit/s
@@ -215,19 +231,23 @@ image::logical-conn.svg[width=400, align="center"]
 * Analogie: Tatsächliche Anzahl der LKWs, die die Brücke pro Zeiteinheit passieren
 
 
+<<<
 == Bandbreite, Durchsatz, Latenz (2)
 [.step]
 * _Latenz_ = Zeit, die eine Dateneinheit (Bit, Frame, Paket) braucht, um zwischen zwei Netzelementen übertragen zu werden, gemessen z. B. in Milli- oder Microsekunden
 * Analogie: Zeit, die ein LKW für den Weg zwischen zwei Städten braucht, abhängig von der Entfernung, seiner Geschwindigkeit und der Dauer notwendiger Zwischenstopps, z. B. an Tankstellen oder Mautstationen (= Netzelemente auf dem Weg, z. B. Switches oder Router)
 
 
+<<<
 == Übung: Einrichten der VMs
 // TODO: Übersichtsbild mit dem Testnetz
 
 
+<<<
 == Netzzugangsschicht: Ethernet, WLAN, ARP
 
 
+<<<
 == Ethernet
 [.step]
 * überträgt Daten als Frames zwischen Netzelementen über Twisted-Pair-Kabel (verdrillte Doppeladern) oder Glasfaserkabel mit Hilfe von _Switches_
@@ -237,6 +257,7 @@ image::logical-conn.svg[width=400, align="center"]
 * Standard https://ieeexplore.ieee.org/document/9844436[IEEE 802.3]
 
 
+<<<
 == Ethernet: Rahmenstruktur
 // TODO: Bild ist abgeschnitten
 image::ethernet-frame.svg[width=900, align="center"]
@@ -253,6 +274,7 @@ image::ethernet-frame.svg[width=900, align="center"]
 * Vor dem Rahmen wird eine feste Bytefolge (_Präambel_) gesendet, mit deren Hilfe der Empfänger den Beginn eines Rahmens erkennen und sich synchronisieren kann.
 
 
+<<<
 == Ethernet: MAC-Adressen
 [.step]
 * MAC = _Media Access Control_, ist ein Teil der Schicht 2 im OSI-Modell
@@ -260,6 +282,7 @@ image::ethernet-frame.svg[width=900, align="center"]
 * werden üblicherweise hexadezimal als sechs Zweiergruppen (Octets) dargestellt, getrennt durch Doppelpunkte, z. B. a8:60:b6:2b:68:fc
 
 
+<<<
 == Ethernet: Verschiedene Arten von MAC-Adressen
 [.step]
 * Global verwaltete Adressen (_Universally Administered Addresses_ = UAA, Bit 0 nicht gesetzt): Werden vom Hersteller in die Hardware (z. B. Netzwerkkarte) "eingebrannt". Die ersten drei Octets identifizieren den Hersteller (_Organizationally Unique Identifier_ = OUI, werden vom IEEE vergeben).
@@ -270,6 +293,7 @@ image::ethernet-frame.svg[width=900, align="center"]
 
 
 // TODO: Hier geht es weiter.
+<<<
 == Ethernet: Switching (1)
 [.step]
 * Ethernet war ursprünglich eine Bustopologie (Netzelemente hingen "aufgereiht" an einem Kabel), heute existiert praktisch nur noch _Switched Ethernet_.
@@ -279,22 +303,26 @@ image::ethernet-frame.svg[width=900, align="center"]
 * Switches "lernen" die MAC-Adressen der angeschlossenen Netzelemente durch Beobachten des Verkehrs, keine manuelle Konfiguration notwendig.
 
 
-[.columns]
+<<<
 == Ethernet: Switching (2)
-[.column]
+[cols="a,a", frame=none, grid=none]
+|===
+|
 --
 image::hierarchical-network.svg[width=900, align="center"]
 [.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 --
 
-[.column]
+|
 --
 [.step]
 * Mehrere Switches können miteinander verbunden werden, entweder auf der gleichen Ebene (aus Redundanz-Gründen) oder in einer Baumstruktur (um ein grosses Netzwerk aufzuteilen), bilden eine Broadcast-Domäne.
 * Physische LANs (bestehend aus einem oder mehreren Switches und den angeschlossenen Geräten) können in _virtuelle LANs_ (VLANs) unterteilt werden, häufig um verschiedene Arten von Netzwerkverkehr zu trennen, z. B. produktiven Verkehr und Datensicherung (mit getrennten Netzwerkschnittstellen, die mit dem gleichen Switch verbunden, aber unterschiedlichen VLANs zugeordnet sind).
 --
+|===
 
 
+<<<
 == WLAN
 [.step]
 * überträgt Daten drahtlos als Frames zwischen Netzelementen (Nodes), üblicherweise zwischen einem _Access Point_ und einem Gerät wie Laptop oder Handy
@@ -304,6 +332,7 @@ image::hierarchical-network.svg[width=900, align="center"]
 // TODO: ???
 
 
+<<<
 == Address Resolution Protocol (ARP)
 [.step]
 * ermittelt Schicht-2-Adressen (üblicherweise MAC-Adressen) zu Schicht-3-Adressen (üblicherweise IP-Adressen) innerhalb eines Subnetzes (einer Broadcast-Domäne) => Bindeglied zwischen Ethernet / WLAN und IP
@@ -314,6 +343,7 @@ image::hierarchical-network.svg[width=900, align="center"]
 * bei IPv6 übernimmt das _Neighbor Discovery Protcol_ (NDP, Teil von ICMPv6) die Aufgabe von ARP
 
 
+<<<
 == Tool: Wireshark
 [.step]
 * ist *das* Tool zum Analysieren von Netzwerk-Protokollen und -Problemen
@@ -324,12 +354,15 @@ image::hierarchical-network.svg[width=900, align="center"]
 * Gute Tutorials von Chris Greer: https://www.youtube.com/playlist?list=PLW8bTPfXNGdC5Co0VnBK1yVzAwSSphzpJ
 
 
+<<<
 == Übung: Arbeiten mit Wireshark, `arping`
 
 
+<<<
 == Internetschicht
 
 
+<<<
 == Internet Protocol (IP)
 [.step]
 * überträgt Daten als Pakete zwischen den Endpunkten (Systemen) einer Kommunikation (z. B. Laptop und Server) mit Hilfe von _Routern_
@@ -338,6 +371,7 @@ image::hierarchical-network.svg[width=900, align="center"]
 * zwei verschiedene Versionen, die parallel verwendet werden: https://datatracker.ietf.org/doc/html/rfc791[IPv4] und https://datatracker.ietf.org/doc/html/rfc8200[IPv6]
 
 
+<<<
 == IP: Adressen
 [.step]
 * _öffentliche_ (werden im Internet geroutet) und _private_ (werden nur in einem privaten Netz geroutet) Adressen
@@ -353,6 +387,7 @@ image::hierarchical-network.svg[width=900, align="center"]
 
 
 // TODO: Passt diese Folie auf den Bildschirm?
+<<<
 == IP: Netze, Subnetze, Netzmasken, CIDR-Schreibweise
 [.step]
 * Vorhandene Adressen werden (von der ICANN) in Blöcke aufgeteilt und an Firmen / Organisationen für deren Netze vergeben.
@@ -366,21 +401,25 @@ image::hierarchical-network.svg[width=900, align="center"]
 * Präfixlänge bzw. Netzmaske wird auch bei IP-Adressen von Hosts angegeben bzw. konfiguriert, wichtig für die Unterscheidung zwischen Adressen im eigenen Subnetz (die direkt erreichbar sind) und Adressen ausserhalb (die über einen Router / ein Gateway erreichbar sind).
 
 
-[.columns]
+<<<
 == IP: Beispiel für Netz mit Subnetzen (1)
-[.column]
+[cols="a,a", frame=none, grid=none]
+|===
+|
 --
 image::ip-subnets-1.svg[width=400, align="center"]
 [.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 --
 
-[.column]
+|
 --
 image::ip-subnets-2.svg[width=400, align="center"]
 [.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 --
+|===
 
 
+<<<
 == IP: Beispiel für Netz mit Subnetzen (2)
 // TODO: Bilder mit binärer Darstellung
 [.step]
@@ -403,6 +442,7 @@ image::ip-subnets-2.svg[width=400, align="center"]
 * Nützliches Tool: https://www.heise.de/netze/tools/netzwerkrechner/[Netzwerkrechner von Heise]
 
 
+<<<
 == Reservierte IP-Adressen
 |===
 | Zweck | IPv4 | IPv6
@@ -416,11 +456,13 @@ image::ip-subnets-2.svg[width=400, align="center"]
 Weitere Adressbereiche siehe https://en.wikipedia.org/wiki/Reserved_IP_addresses
 
 
+<<<
 == IPv4: Paketstruktur
-image::ipv4-header.svg[width=900, align="center"]
+image::ipv4-header.svg[width=800, align="center"]
 [.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 
 
+<<<
 == IPv4: TTL und TOS
 [.step]
 * _Time-to-live_ (TTL): "Lebensdauer" des Pakets = maximale Anzahl der Hops
@@ -434,11 +476,13 @@ image::ipv4-header.svg[width=900, align="center"]
 ** https://en.wikipedia.org/wiki/Explicit_Congestion_Notification[_Explicit Congestion Notification_ (ECN)]: eine Methode der Überlaststeuerung, siehe TCP
 
 
+<<<
 == IPv6: Paketstruktur
 image::ipv6-header.svg[width=900, align="center"]
 [.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 
 
+<<<
 == IPv6: Was hat sich gegenüber IPv4 geändert?
 [.step]
 * Längere Adressen, 128 statt 32 Bits
@@ -446,6 +490,7 @@ image::ipv6-header.svg[width=900, align="center"]
 * Type of service => Traffic class, Time-to-live => Hop limit, Upper-layer protocol => Next hdr
 
 
+<<<
 == IP: Grösse eines Pakets, Maximum Transmission Unit (MTU)
 [.step]
 * Felder _Datagram length_ (IPv4) bzw. _Payload length_ (IPv6) geben die Grösse eines IP-Pakets mit bzw. ohne den Header an => Pakete können maximal 65535 Bytes = 64KB bzw. 64KB + 40 Bytes gross sein.
@@ -455,6 +500,7 @@ image::ipv6-header.svg[width=900, align="center"]
 * Guter Artikel zu dem Thema: https://www.cloudflare.com/learning/network-layer/what-is-mtu/
 
 
+<<<
 == Routing (Wegsuche)
 [.step]
 * Bestimmen des Weges oder Pfades für ein IP-Paket anhand der Zieladresse, möglicherweise über einen oder mehrere _Router_ (auch Hops genannt)
@@ -467,6 +513,7 @@ image::ipv6-header.svg[width=900, align="center"]
 * Normalerweise enthält Routing-Tabelle auf einem Host einen Default-Eintrag, der greift wenn vorher keine andere Route gefunden wird, die _Default-Route_ oder das _Default-Gateway_.
 
 
+<<<
 == Internet Control Message Protocol (ICMP)
 [.step]
 * dient zur Übertragung von Verwaltungsinformationen und Fehlermeldungen
@@ -474,6 +521,7 @@ image::ipv6-header.svg[width=900, align="center"]
 * Fehlermeldungen werden an den Absender des zugehörigen IP-Pakets (das den Fehler verursacht hat) gesendet und enthalten dessen IP-Header und die ersten 8 Bytes des UDP- oder TCP-Headers.
 
 
+<<<
 == ICMP: Wichtige Nachrichtentypen (1)
 // TODO: Welche Namen? Wikipedia? RFCs? Wireshark?
 |===
@@ -489,6 +537,7 @@ image::ipv6-header.svg[width=900, align="center"]
 |===
 
 
+<<<
 == ICMP: Wichtige Nachrichtentypen (2)
 |===
 | Fehler- / Anwendungsfall | Typ IPv4 | Typ IPv6
@@ -503,6 +552,7 @@ image::ipv6-header.svg[width=900, align="center"]
 |===
 
 
+<<<
 == ICMP: Wichtige Nachrichtentypen (3)
 |===
 | Fehler- / Anwendungsfall | Typ IPv4 | Typ IPv6
@@ -513,6 +563,7 @@ image::ipv6-header.svg[width=900, align="center"]
 |===
 
 
+<<<
 == _Optional_: Multicast / IGMP
 [.step]
 * sendet Pakete an eine Gruppe von Hosts = spezielle IP-Adressen im Netz 224.0.0.0/4 bzw. ff00::/8
@@ -523,15 +574,19 @@ image::ipv6-header.svg[width=900, align="center"]
 * wird unter anderem von Routing-Protokollen und Multicast DNS verwendet
 
 
+<<<
 == Übung: `ip`, `ping`, _Optional_: Routing und ICMP
 
 
+<<<
 == Transport- und Anwendungsschicht
 
 
+<<<
 == User Datagram Protocol (UDP)
 
 
+<<<
 == UDP
 [.step]
 * ermöglicht einen ungesicherten Austausch von Nachrichten oder _Datagrammen_ zwischen Anwendungen auf (normalerweise) verschiedenen Hosts
@@ -541,11 +596,13 @@ image::ipv6-header.svg[width=900, align="center"]
 * Standard: https://datatracker.ietf.org/doc/html/rfc768[RFC 768]
 
 
+<<<
 == UDP: Paketstruktur
-image::udp-header.svg[width=800, align="center"]
+image::udp-header.svg[width=600, align="center"]
 [.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 
 
+<<<
 == UDP: Portnummern
 [.step]
 * sind 16-bittige Zahlen (zwischen 0 und 65535), die eine Anwendung auf einem Host eindeutig identifizieren
@@ -553,6 +610,7 @@ image::udp-header.svg[width=800, align="center"]
 * Server besitzen im allgemeinen feste (_well-known_) Ports, z. B. 53 für DNS.
 
 
+<<<
 == Tool: `traceroute`
 [.step]
 * ist ein Tool zum Ermitteln der Route, die Pakte zu einer bestimmten IP-Adresse nehmen => Liste der _Hops_ (Router, Firewalls, ...) auf dem Weg
@@ -563,12 +621,15 @@ image::udp-header.svg[width=800, align="center"]
 * Alternativen: `tracepath`, `tracert` (Windows)
 
 
+<<<
 == Übung: `traceroute`
 
 
+<<<
 == Domain Name System (DNS)
 
 
+<<<
 == DNS (1)
 [.step]
 * ist eine über das Internet verteilte Datenbank mit der Zuordnung von Hostnamen / Domänen zu IP-Adressen (_Namensauflösung_) und anderen Informationen
@@ -581,6 +642,7 @@ image::udp-header.svg[width=800, align="center"]
 ** ggf. weiteren Subdomänen wie z. B. stmd.bayern.de
 
 
+<<<
 == DNS (2)
 * Für jede Domäne sind ein oder mehrere _Name Server_ verantwortlich, um Anfragen zu beantworten, die sogenannten _massgeblichen_ oder _authoritative_ Server.
 * Zusätzlich besitzen Firmen / Organisationen / Internet Service Provider Name Server, die sogenannten _Resolver_, die Anfragen für die Clients ausführen.
@@ -588,6 +650,7 @@ image::udp-header.svg[width=800, align="center"]
 * Gute Artikel zu DNS: https://www.cloudflare.com/learning/dns/what-is-dns/
 
 
+<<<
 == DNS: Wie funktionieren Anfragen und Antworten?
 [.step]
 * Namen müssen mit allen Domänen in *aufsteigender* Reihenfolge angegeben werden, sogenannte _vollqualifizierte_ Namen (_Fully Qualified Domain Names_ (FQDNs)), z. B. www.stmd.bayern.de.
@@ -597,6 +660,7 @@ image::udp-header.svg[width=800, align="center"]
 * Sowohl Clients (im Betriebssystem und / oder in Anwendungen wie Browsern) als auch Server haben einen Cache, um die Anzahl der Anfragen zu reduzieren. Lebensdauer (TTL, üblicherweise Stunden oder Tage) in den Antworten gibt an, wie lange Antworten im Cache verbleiben.
 
 
+<<<
 == DNS: Beispiel für eine Namensauflösung
 // @startuml
 // !theme bluegray
@@ -612,23 +676,26 @@ image::udp-header.svg[width=800, align="center"]
 image::dns-name-resolution.svg[width=1800, align="center"]
 
 
-[.columns]
+<<<
 == DNS: Nachrichten
-
-[.column]
+[cols="a,a", frame=none, grid=none]
+|===
+|
 --
 image::dns-message.svg[width=900, align="center"]
 [.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 --
 
-[.column]
+|
 --
 [.step]
 * Nachrichten werden normalerweise über UDP (Port 53) transportiert, alternativ über TCP, TLS (_DoT_), HTTPS (_DoH_) oder QUIC (_DoQ_).
 * Nachrichten können optional signiert werden, um die Authentizität sicherzustellen (https://en.wikipedia.org/wiki/Domain_Name_System_Security_Extensions[DNSSEC]).
 --
+|===
 
 
+<<<
 == DNS: Record-Typen (1)
 |===
 | Typ | Verwendung
@@ -641,6 +708,7 @@ image::dns-message.svg[width=900, align="center"]
 |===
 
 
+<<<
 == DNS: Record-Typen (2)
 |===
 | Typ | Verwendung
@@ -650,6 +718,7 @@ image::dns-message.svg[width=900, align="center"]
 |===
 
 
+<<<
 == _Optional_: DNS: Multicast DNS (mDNS)
 [.step]
 * ist ein Verfahren, um in einem Subnetz ohne einen DNS-Server und ohne Konfiguration der Geräte Namen auflösen zu können
@@ -658,6 +727,7 @@ image::dns-message.svg[width=900, align="center"]
 * wird unter anderem von Apple's https://en.wikipedia.org/wiki/Bonjour_(software)[_Bonjour_] verwendet
 
 
+<<<
 == _Optional_: DNS: DNS Service Discovery (DNS SD)
 [.step]
 * ist ein Verfahren, um mit Hilfe von DNS-SRV-Records den Host / die Hosts zu finden, der / die einen bestimmten Dienst anbietet / anbieten
@@ -666,12 +736,15 @@ image::dns-message.svg[width=900, align="center"]
 * siehe auch https://www.oreilly.com/library/view/zero-configuration-networking/0596101007/ch04.html
 
 
+<<<
 == Übung: `dig`
 
 
+<<<
 == Transmission Control Protocol (TCP)
 
 
+<<<
 == TCP
 [.step]
 * stellt eine _logische_ Verbindung zwischen Anwendungen auf (normalerweise) verschiedenen Hosts her und ermöglicht eine sichere Datenübertragung über ein (möglicherweise) unsicheres Netz
@@ -683,11 +756,13 @@ image::dns-message.svg[width=900, align="center"]
 * Standard: https://datatracker.ietf.org/doc/html/rfc9293[RFC 9293]
 
 
+<<<
 == TCP: Paketstruktur
-image::tcp-header.svg[width=900, align="center"]
+image::tcp-header.svg[width=700, align="center"]
 [.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 
 
+<<<
 == TCP: Portnummern
 [.step]
 * sind 16-bittige Zahlen (zwischen 0 und 65535), die eine Anwendung auf einem Host eindeutig identifizieren
@@ -695,6 +770,7 @@ image::tcp-header.svg[width=900, align="center"]
 * Server besitzen im allgemeinen feste (_well-known_) Ports, z. B. 80 für HTTP und 443 für HTTPS.
 
 
+<<<
 == TCP: Sequenznummern
 [.step]
 * sind fortlaufende 32-bittige Zahlen, die pro Verbindung die gesendeten Bytes durchnummerieren
@@ -703,6 +779,7 @@ image::tcp-header.svg[width=900, align="center"]
 * Startwerte werden vom Betriebssystem pseudo-zufällig ausgewählt.
 
 
+<<<
 == TCP: Verbindungsaufbau (Handshake)
 [.step]
 * dient zur Synchronisation der Sequenznummern (Austausch der Startwerte)
@@ -717,9 +794,10 @@ image::tcp-header.svg[width=900, align="center"]
 // B -> A: SYN(456) / ACK(124 = Startwert + 1)
 // A -> B: ACK(457 = Startwert + 1)
 // @enduml
-image::tcp-setup.svg[width=500, align="center"]
+image::tcp-setup.svg[width=400, align="center"]
 
 
+<<<
 == TCP: Datenübertragung
 [.step]
 * Zu übertragende Daten werden vom Betriebssystem in maximal MSS Bytes grosse Segmente aufgeteilt und gesendet.
@@ -730,6 +808,7 @@ image::tcp-setup.svg[width=500, align="center"]
 * Fluss- und Überlaststeuerung: Übertragungsgeschwindigkeit wird an das Netz (verfügbare Bandbreite, Latenz) und den Empfänger angepasst.
 
 
+<<<
 == TCP: Verbindungsabbau
 [.step]
 * Beide Richtungen der Verbindung müssen abgebaut werden.
@@ -743,9 +822,10 @@ image::tcp-setup.svg[width=500, align="center"]
 // B -> A: FIN(2000) / ACK(1001)
 // A -> B: ACK(2001)
 // @enduml
-image::tcp-teardown.svg[width=500, align="center"]
+image::tcp-teardown.svg[width=400, align="center"]
 
 
+<<<
 == TCP: RST-Flag
 [.step]
 * beendet eine bestehende Verbindung sofort (Reset)
@@ -758,6 +838,7 @@ image::tcp-teardown.svg[width=500, align="center"]
 ** Normaler Verbindungsabbau von schlecht programmierter Server-Software
 
 
+<<<
 == _Optional_: TCP: Fluss- und Überlaststeuerung - Sender- und Empfängerfenster
 [.step]
 * regelt die Geschwindigkeit der Datenübertragung
@@ -773,6 +854,7 @@ image::tcp-teardown.svg[width=500, align="center"]
 * Zusätzlich kann https://en.wikipedia.org/wiki/Explicit_Congestion_Notification[_Explicit Congestion Notification_ (ECN)] verwendet werden.
 
 
+<<<
 == Tool: `netcat`
 [.step]
 * Kommandozeilentool zum Testen von und Fehlersuche in Netzwerken
@@ -781,12 +863,15 @@ image::tcp-teardown.svg[width=500, align="center"]
 * nützlich unter anderem zum Testen, ob eine Verbindung zu einem bestimmten Port möglich ist (oder z. B. von einer Firewall blockiert wird)
 
 
+<<<
 == Übung: `netcat` und `ss`
 
 
+<<<
 == HTTP
 
 
+<<<
 == Hypertext Transfer Protocol (HTTP)
 [.step]
 * ist das Transportprotokoll für Webseiten, -anwendungen und -dienste und die Basis für das Web
@@ -795,6 +880,7 @@ image::tcp-teardown.svg[width=500, align="center"]
 * zur Zeit (April 2024) zwei verbreitete Version: 1.1 (https://datatracker.ietf.org/doc/html/rfc9112[RFC 9112]) und 2 (https://datatracker.ietf.org/doc/html/rfc9113[RFC 9113])
 
 
+<<<
 == HTTP: Prinzipien
 [.step]
 * ist ein textbasiertes _Request-Response-Protokoll_ => Client schickt eine Anfrage an den Server, die vom Server bearbeitet und beantwortet wird
@@ -804,6 +890,7 @@ image::tcp-teardown.svg[width=500, align="center"]
 * _Ressourcen_ (z. B. Webseiten oder Dateien) werden weltweit eindeutig durch _Uniform Resource Locators_ URLs (auch als _Uniform Resource Identifiers_ (URIs) oder umgangssprachlich als Webadressen bezeichnet) identifiziert.
 
 
+<<<
 == HTTP: Beispiel für Anfrage und Antwort
 ----
 GET / HTTP/1.1  <1>
@@ -833,6 +920,7 @@ Content-Length: 41
 5. Daten der Antwort, z. B. die Webseite
 
 
+<<<
 == HTTP: Bestandteile einer URL
 
 // @startebnf
@@ -851,6 +939,7 @@ image::url-syntax.svg[width=1800, align="center"]
 * optional ein _Query String_ = Liste von Parametern als Schlüssel-Wert-Paare
 
 
+<<<
 == HTTP: Beispiele für URLs
 |===
 | URL | Beschreibung
@@ -861,6 +950,7 @@ image::url-syntax.svg[width=1800, align="center"]
 |===
 
 
+<<<
 == HTTP: Methoden
 [.step]
 * unterschiedliche Arten von Requests = _Methoden_, die server-seitig unterschiedliche Aktionen auslösen
@@ -869,6 +959,7 @@ image::url-syntax.svg[width=1800, align="center"]
 * `CONNECT`: Aufbauen einer Verbindung über einen Proxy (eines Tunnels), wird für HTTPS verwendet
 
 
+<<<
 == HTTP: Wichtige Header (1)
 |===
 | Name | Verwendung
@@ -879,6 +970,7 @@ image::url-syntax.svg[width=1800, align="center"]
 |===
 
 
+<<<
 == HTTP: Wichtige Header (2)
 |===
 | Name | Verwendung
@@ -892,6 +984,7 @@ image::url-syntax.svg[width=1800, align="center"]
 Vollständige Liste: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
 
 
+<<<
 == HTTP: Status-Codes
 [.step]
 * können sowohl erfolgreiche Bearbeitung einer Anfrage als auch Fehler anzeigen => verschiedene Wertebereiche
@@ -905,6 +998,7 @@ Vollständige Liste: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
 * Vollständige Liste: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status
 
 
+<<<
 == HTTP: Wichtige Status-Codes (1)
 |===
 | Code | Beschreibung | Bedeutung
@@ -916,6 +1010,7 @@ Vollständige Liste: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
 |===
 
 
+<<<
 == HTTP: Wichtige Status-Codes (2)
 |===
 | Code | Beschreibung | Bedeutung
@@ -926,6 +1021,7 @@ Vollständige Liste: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
 |===
 
 
+<<<
 == HTTP: Wichtige Status-Codes (3)
 |===
 | Code | Beschreibung | Bedeutung
@@ -936,6 +1032,7 @@ Vollständige Liste: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
 |===
 
 
+<<<
 == HTTP: Cookies
 [.step]
 * sind zusätzliche Daten (nur Text), die zwischen Client und Server ausgetauscht und auf Client-Seite gespeichert werden
@@ -945,6 +1042,7 @@ Vollständige Liste: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
 * können ein Ablaufdatum und weitere Attribute besitzen
 
 
+<<<
 == HTTP: Beispiel für Cookies
 // @startuml
 // !theme bluegray
@@ -962,6 +1060,7 @@ Vollständige Liste: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
 image::cookies-example.svg[width=1200, align="center"]
 
 
+<<<
 == _Optional_: HTTP: Tracking-Cookies
 [.step]
 * werden benutzt, um Nutzer im Web zu "verfolgen", das heisst, die aufgerufenen Webseiten zu erfassen, hauptsächlich zu Werbezwecken
@@ -974,6 +1073,7 @@ image::cookies-example.svg[width=1200, align="center"]
 * Gutes Video zu dem Thema: https://www.youtube.com/watch?v=QWw7Wd2gUJk
 
 
+<<<
 == HTTP: Unterschied zwischen den Versionen 1.1, 2 und 3
 [.step]
 * HTTP/2:
@@ -990,9 +1090,11 @@ image::cookies-example.svg[width=1200, align="center"]
 ** noch relativ wenig verbreitet
 
 
+<<<
 == Übung: `curl`
 
 
+<<<
 == HTTP: Proxies (1)
 [.step]
 * sind Systeme im Netz einer Firma / Organisation oder eines Internetanbieters, die
@@ -1003,10 +1105,11 @@ image::cookies-example.svg[width=1200, align="center"]
 * senden stellvertretend für den Client Anfragen an den Server (HTTP, wenn sich die angefragte Seite nicht im Cache befindet) und senden die Antwort an den Client oder bauen eine TCP-Verbindung zu dem Server auf (HTTPS, mit der CONNECT-Methode), die der Client dann nutzt
 
 
-[.columns]
+<<<
 == HTTP: Proxies (2)
-
-[.column]
+[cols="a,a", frame=none, grid=none]
+|===
+|
 --
 // @startuml
 // !theme bluegray
@@ -1015,11 +1118,11 @@ image::cookies-example.svg[width=1200, align="center"]
 // Server -> Proxy: HTTP/1.1 200 OK\n...
 // Proxy -> Client: HTTP/1.1 200 OK\n...
 // @enduml
-image::http-conn-via-proxy.svg[width=600, align="left"]
+image::http-conn-via-proxy.svg[width=400, align="left"]
 *HTTP*-Verbindung über einen Proxy
 --
 
-[.column]
+|
 --
 // @startuml
 // !theme bluegray
@@ -1035,11 +1138,13 @@ image::http-conn-via-proxy.svg[width=600, align="left"]
 // Client --> Server: GET / HTTP/1.1\n...
 // Server --> Client: HTTP/1.1 200 OK\n...
 // @enduml
-image::https-conn-via-proxy.svg[width=600, align="right"]
+image::https-conn-via-proxy.svg[width=400, align="right"]
 *HTTPS*-Verbindung über einen Proxy
 --
+|===
 
 
+<<<
 == HTTP: Proxies (3)
 [.step]
 * müssen entweder auf den Clients konfiguriert werden oder der gesamte HTTP(S)-Verkehr wird auf IP-Ebene (mit Hilfe einer Firewall) an einen _transparenten_ Proxy weitergeleitet
@@ -1047,6 +1152,7 @@ image::https-conn-via-proxy.svg[width=600, align="right"]
 * Erweiterung (als Dienstleistung für Content-Anbieter): _Content Delivery Networks_ (CDNs), z. B. Akamai oder Cloudflare
 
 
+<<<
 == Streaming
 [.step]
 * Inhalte (Audio / Video) werden heute meistens über HTTP ausgeliefert.
@@ -1054,9 +1160,11 @@ image::https-conn-via-proxy.svg[width=600, align="right"]
 * Streams werden codiert (Audio z. B. mit https://en.wikipedia.org/wiki/Advanced_Audio_Coding[AAC] oder MP3, Video üblicherweise mit https://en.wikipedia.org/wiki/H.264/MPEG-4_AVC[H.264]) und in Abschnitte / Segmente aufgeteilt und übertragen.
 
 
+<<<
 == TLS
 
 
+<<<
 == Transport Layer Security (TLS)
 [.step]
 * bietet auf der Transportschicht
@@ -1071,15 +1179,16 @@ image::https-conn-via-proxy.svg[width=600, align="right"]
 * aktuell (April 2024) zwei verbreitete Versionen: 1.2 (https://datatracker.ietf.org/doc/rfc5246/[RFC 5246]) und 1.3 (https://datatracker.ietf.org/doc/rfc8446/[RFC 8446])
 
 
-[.columns]
+<<<
 == TLS: Symmetrische Verschlüsselung
-
-[.column]
+[cols="a,a", frame=none, grid=none]
+|===
+|
 --
 image::symmetric-encryption.svg[width=600, align="left"]
 --
 
-[.column]
+|
 --
 [.step]
 * ein gemeinsamer Schlüssel zum Ver- und Entschlüsseln
@@ -1087,18 +1196,20 @@ image::symmetric-encryption.svg[width=600, align="left"]
 * Schlüssel muss vor der Kommunikation zwischen den Kommunikationspartnern ausgetauscht werden.
 * wird bei TLS für die Verschlüsselung der Daten verwendet
 --
+|===
 
 
-[.columns]
+<<<
 == TLS: Asymmetrische Verschlüsselung
-
-[.column]
+[cols="a,a", frame=none, grid=none]
+|===
+|
 --
 image::asymmetric-encryption.svg[width=600, align="right"]
 Gute Erklärung: https://ssd.eff.org/module/deep-dive-end-end-encryption-how-do-public-key-encryption-systems-work
 --
 
-[.column]
+|
 --
 [.step]
 * ein Schlüssel**paar** pro Kommunikationspartner, ein öffentlicher Schlüssel zum Ver- und ein privater Schlüssel zum Entschlüsseln
@@ -1107,7 +1218,10 @@ Gute Erklärung: https://ssd.eff.org/module/deep-dive-end-end-encryption-how-do-
 * Sender verschlüsselt Nachricht mit dem öffentlichen Schlüssel des *Empfängers*, Empfänger entschlüsselt die Daten mit seinem privaten Schlüssel.
 * wird bei TLS beim Handshake verwendet, u. a. für die Authentifizierung
 --
+|===
 
+
+<<<
 == TLS: Hashes / Message Authentication Codes (MACs) / Digitale Signaturen
 [.step]
 * Hash-Funktionen berechnen für Daten beliebiger Länge eine Zahl *fester* Länge (z. B. 256 Bits), die die Daten repräsentiert.
@@ -1119,6 +1233,7 @@ Gute Erklärung: https://ssd.eff.org/module/deep-dive-end-end-encryption-how-do-
 * MACs werden bei TLS für das Sicherstellen der Integrität verwendet, Signaturen für die Authentifizierung.
 
 
+<<<
 == TLS: Zertifikate / Certificate Authorities
 [.step]
 * enthalten öffentlichen Schlüssel und die Bestätigung (in Form einer digitalen Signatur) der Identität durch eine Zertifizierungsstelle (_Certificate Authority_, CA)
@@ -1132,6 +1247,7 @@ Gute Erklärung: https://ssd.eff.org/module/deep-dive-end-end-encryption-how-do-
 * Zusammenschluss von Browser-Hersteller und CAs (https://de.wikipedia.org/wiki/CA/Browser_Forum[_CA/Browser Forum_]) einigen sich auf Liste von vertrauenswürdigen CAs, Browser und Betriebssysteme werden mit deren Zertifikaten ausgeliefert.
 
 
+<<<
 == TLS: Handshake
 [.step]
 * baut eine neue TLS-Verbindung auf (wie der Handshake bei TCP)
@@ -1144,10 +1260,12 @@ Gute Erklärung: https://ssd.eff.org/module/deep-dive-end-end-encryption-how-do-
 * Genauer Ablauf hängt von der TLS-Version und den verwendeten Algorithmen ab, detailierte Erklärung: https://www.youtube.com/watch?v=25_ftpJ-2ME und https://tls13.xargs.org/
  
  
+<<<
 == _Optional_: Übung: Browser-Konsole / TLS-Verkehr mit Wireshark entschlüsseln
 Gutes Video dazu: https://www.youtube.com/watch?v=GMNOT1aZmD8
 
 
+<<<
 == QUIC
 [.step]
 * Weiteres Transportprotokoll als schnellere Alternative zu TCP, speziell für HTTP (ursprünglich von Google entwickelt)
@@ -1159,9 +1277,11 @@ Gutes Video dazu: https://www.youtube.com/watch?v=GMNOT1aZmD8
 * Guter Artikel zum Thema TCP vs. QUIC: https://systemsapproach.substack.com/p/quic-is-not-a-tcp-replacement
 
 
+<<<
 == _Optional_: E-Mail
 
 
+<<<
 == E-Mail: Allgemeines
 [.step]
 * E-Mail-Infrastruktur besteht aus _User Agents_ (Mailprogramme wie Microsoft Outlook), Mail-Servern und _Mailboxen_ auf den Servern, in denen die Mails für die Benutzer gespeichert sind.
@@ -1174,10 +1294,11 @@ Gutes Video dazu: https://www.youtube.com/watch?v=GMNOT1aZmD8
 * Mail-Server scannen eingehende Mails üblicherweise nach Malware und filtern Spam-Mails aus (mit Hilfe von Listen mit bekannten Spam-Versendern)
 
 
-[.columns]
+<<<
 == E-Mail: Ablauf der Kommunikation zwischen Absender und Empfänger
-
-[.column]
+[cols="a,a", frame=none, grid=none]
+|===
+|
 --
 image::email-architecture.svg[width=900, align="center"]
 [.small]#Quelle: _Computer Networking: A Top-Down Approach_#
@@ -1187,18 +1308,21 @@ image::email-architecture.svg[width=900, align="center"]
 * Mail-Server des Absenders speichert die Nachricht und versucht dann, sie per SMTP an den Mail-Server des Empfängers zuzustellen (_Store-and-Forward_-Prinzip).
 --
 
-[.column]
+|
 --
 [.step]
 * Mail-Server des Empfängers wird über DNS ermittelt: MX-Record der Domäne
 * Ist der Mail-Server des Empfängers nicht erreichbar / nimmt die Mail nicht an wird die Zustellung mehrfach versucht, ansonsten bekommt der Absender eine Fehlerbenachrichtigung.
 * User-Agent des Empfängers holt die Nachricht per IMAP vom Mail-Server des Empfängers ab (Alternative: Web-Frontend).
 --
+|===
 
 
+<<<
 == Firewalls
 
 
+<<<
 == Firewalls (1)
 [.step]
 * erlauben oder blockieren die Kommunikation zwischen zwei Endpunkten anhand bestimmter Kriterien / Regeln
@@ -1215,6 +1339,7 @@ image::email-architecture.svg[width=900, align="center"]
 ** beteiligter Prozess (bei Host Firewalls)
 
 
+<<<
 == Firewalls (2)
 [.step]
 * werden nach Funktionsweise unterschieden
@@ -1228,6 +1353,7 @@ image::email-architecture.svg[width=900, align="center"]
 ** Firewall "merkt" sich den Zustand einer Kommunikation zwischen zwei Endpunkten => nur das erste Paket einer Kommunikation muss explizit erlaubt werden, alle weiteren Pakete der gleichen Kommunikation sind implizit erlaubt, z. B. alle Pakete einer TCP-Verbindung oder die Antworten zu den Anfragen bei DNS oder HTTP.
 
 
+<<<
 == Firewalls (3)
 [.step]
 * _Deep Packet Inspection_ / _Content Filter_ / _Application Firewall_
@@ -1241,70 +1367,78 @@ image::email-architecture.svg[width=900, align="center"]
 ** Beispiel: WLAN-Router zuhause: Angeschlossene Geräte (Laptop, Handy usw.) bekommen IP-Adressen im privaten Netz 192.168.0.0/16, der Router kommuniziert mit dem Internet über eine öffentliche IP-Adresse.
 
 
+<<<
 == Abschluss
 
 
-[.columns]
+<<<
 == Zusammenfassung: Was passiert beim Öffnen einer Webseite? Ethernet, Switches, ARP
-
-[.column]
+[cols="a,a", frame=none, grid=none]
+|===
+|
 --
 image::wrap-up-1.svg[width=900, align="center"]
 --
 
-[.column]
+|
 --
 [.step]
 * Browser will Host / Domäne in eine IP-Adresse (des entsprechenden Servers) auflösen und fragt das Betriebssystem nach der IP-Adresse.
 * Betriebsssystem will IP-Adresse des DNS-Resolvers (im gleichen Subnetz) auflösen und sendet ARP-Anfrage (in Ethernet verpackt) per Broadcast in das Subnetz.
 * DNS-Resolver antwortet mit seiner IP-Adresse.
 --
+|===
 
 
-[.columns]
+<<<
 == Zusammenfassung: Was passiert beim Öffnen einer Webseite? Namensauflösung mit DNS
-
-[.column]
+[cols="a,a", frame=none, grid=none]
+|===
+|
 --
 image::wrap-up-2.svg[width=900, align="center"]
 --
 
-[.column]
+|
 --
 [.step]
 * Betriebssystem sendet DNS-Anfrage (in UDP, IP und Ethernet verpackt) über den Switch an den DNS-Resolver.
 * DNS-Resolver löst den angefragten Namen iterativ auf (wenn er nicht im Cache ist) und antwortet mit der IP-Adresse des Hosts / der Domäne.
 --
+|===
 
 
-[.columns]
+<<<
 == Zusammenfassung: Was passiert beim Öffnen einer Webseite? TCP-Verbindung, Routing
-
-[.column]
+[cols="a,a", frame=none, grid=none]
+|===
+|
 --
 image::wrap-up-3.svg[width=900, align="center"]
 [.step]
 * Browser will TCP-Verbindung mit dem Server aufbauen.
 --
 
-[.column]
+|
 --
 [.step]
 * Betriebssystem will SYN-Segment an die IP-Adresse des Servers senden, stellt fest, dass sich die IP-Adresse ausserhalb des Subnetzes befindet und schickt das Segment (in IP und Ethernet verpackt) an den Router im Subnetz.
 * Router bestimmt anhand der IP-Adresse den weiteren Weg und leitet das IP-Paket weiter. Dieser Vorgang wiederholt sich bis das IP-Paket den Server erreicht.
 * Server antwortet mit einem SYN-ACK-Segment und das Betriebssystem darauf mit einem ACK-Segment => Verbindung ist aufgebaut.
 --
+|===
 
 
-[.columns]
+<<<
 == Zusammenfassung: Was passiert beim Öffnen einer Webseite? TLS-Verbindung, Laden der Webseite über HTTP
-
-[.column]
+[cols="a,a", frame=none, grid=none]
+|===
+|
 --
 image::wrap-up-4.svg[width=900, align="center"]
 --
 
-[.column]
+|
 --
 [.step]
 1. Browser authentifiziert den Server anhand seines Zertifikats.
@@ -1312,8 +1446,10 @@ image::wrap-up-4.svg[width=900, align="center"]
 3. Browser sendet über die TLS-Verbindung eine HTTP-GET-Anfrage.
 4. Server antwortet mit der gewünschten Webseite.
 --
+|===
 
 
+<<<
 == Ressourcen
 [.step]
 * _Computer Networking: A Top-Down Approach_
@@ -1323,6 +1459,7 @@ image::wrap-up-4.svg[width=900, align="center"]
 * IEEE-Spezifikationen
 
 
+<<<
 == Mögliche weiterführende Themen (1)
 [.step]
 * Sicherheitsaspekte (mögliche Themen für einen dritten Tag)
@@ -1335,6 +1472,7 @@ image::wrap-up-4.svg[width=900, align="center"]
 ** VPNs
 
 
+<<<
 == Mögliche weiterführende Themen (2)
 // TODO: Was gibt es sonst noch?
 [.step]
@@ -1348,4 +1486,5 @@ image::wrap-up-4.svg[width=900, align="center"]
 * Netzwerkprogrammierung (z. B. mit Python)
 
 
+<<<
 == Vielen Dank!
