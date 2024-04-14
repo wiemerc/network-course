@@ -1,0 +1,79 @@
+<mxfile host="Electron" modified="2024-04-04T13:24:33.375Z" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.0.4 Chrome/120.0.6099.109 Electron/28.1.0 Safari/537.36" etag="zEmenw9m2ahNUQWJRbLJ" version="24.0.4" type="device">
+  <diagram name="Seite-1" id="eVHpbq8Pjqfh1-E8yETj">
+    <mxGraphModel dx="691" dy="376" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-1" value="" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;direction=south;flipV=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="90" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-2" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 20px;&quot;&gt;&lt;b style=&quot;&quot;&gt;0000 1010 0000 0001 0000 0010 0&lt;/b&gt;000 0000&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="10" y="70" width="480" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-3" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;10&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="55" y="110" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-7" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;1&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="175" y="110" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-8" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;2&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="295" y="110" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-9" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;0&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="415" y="110" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-10" value="" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;direction=south;flipV=0;" parent="1" vertex="1">
+          <mxGeometry x="20" y="50" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-11" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;Netzwerk&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="185" y="30" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-21" value="&lt;span style=&quot;font-size: 20px;&quot;&gt;&lt;font face=&quot;Courier New&quot;&gt;&lt;b&gt;1111 1111 1111 1111 1111 1111 1&lt;/b&gt;000 0000&lt;/font&gt;&lt;/span&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="10" y="150" width="480" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-22" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;255&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="55" y="190" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-26" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;255&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="175" y="190" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-27" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;255&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="295" y="190" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-28" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;128&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="415" y="190" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-29" value="" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;direction=south;flipV=1;" parent="1" vertex="1">
+          <mxGeometry x="140" y="90" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-30" value="" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;direction=south;flipV=1;" parent="1" vertex="1">
+          <mxGeometry x="260" y="90" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-31" value="" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;direction=south;flipV=1;" parent="1" vertex="1">
+          <mxGeometry x="380" y="90" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-32" value="" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;direction=south;flipV=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="170" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-33" value="" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;direction=south;flipV=1;" parent="1" vertex="1">
+          <mxGeometry x="140" y="170" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-34" value="" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;direction=south;flipV=1;" parent="1" vertex="1">
+          <mxGeometry x="260" y="170" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-35" value="" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;direction=south;flipV=1;" parent="1" vertex="1">
+          <mxGeometry x="380" y="170" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-36" value="&lt;font face=&quot;Courier New&quot;&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;111 1111&lt;/span&gt;&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="386" y="40" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-37" value="" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;direction=south;flipV=0;" parent="1" vertex="1">
+          <mxGeometry x="380" y="25" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Fpz0VYiRCEop_YpIHE-38" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;Broadcast-Adresse = 127&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="316" y="5" width="240" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

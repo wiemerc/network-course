@@ -6,6 +6,9 @@
 :revealjs_theme: white
 :revealjs_width: 1800
 :revealjs_height: 1000
+// TODO: Test presentation with the size below
+//:revealjs_width: 2560
+//:revealjs_height: 1440
 :revealjs_margin: 0
 :revealjs_hash: true
 :revealjs_center: false
@@ -14,13 +17,9 @@
 :icons: font
 
 
-// TODO: Host, Node, Netzelement oder ???
-// TODO: Hop definieren
 // TODO: Bildunterschriften sind in der Präsi immer noch nicht kleiner, im PDF schon.
 // TODO: Bilder / Screenshots auf Folien mit den Kapitelüberschriften / Übungen
-// TODO: Gross- / Kleinschreibung am Anfang, Punkte am Ende bei Sätzen
 // TODO: Evtl. Sequenzdiagramme auf Theme lightgray umstellen
-// TODO: Links mit Wörtern verknüpfen
 // TODO: Grössere Schrift im PDF
 // TODO: PDF doch aus Folien generieren? Oder PDF mit einem eigenen Theme anpassen?
 <<<
@@ -234,7 +233,7 @@ image::logical-conn.svg[width=400, align="center"]
 <<<
 == Bandbreite, Durchsatz, Latenz (2)
 [.step]
-* _Latenz_ = Zeit, die eine Dateneinheit (Bit, Frame, Paket) braucht, um zwischen zwei Netzelementen übertragen zu werden, gemessen z. B. in Milli- oder Microsekunden
+* _Latenz_ = Zeit, die eine Dateneinheit (Bit, Frame, Paket) braucht, um zwischen zwei Netzelementen übertragen zu werden, gemessen z. B. in Milli- oder Mikrosekunden
 * Analogie: Zeit, die ein LKW für den Weg zwischen zwei Städten braucht, abhängig von der Entfernung, seiner Geschwindigkeit und der Dauer notwendiger Zwischenstopps, z. B. an Tankstellen oder Mautstationen (= Netzelemente auf dem Weg, z. B. Switches oder Router)
 
 
@@ -292,7 +291,6 @@ image::ethernet-frame.svg[width=900, align="center"]
 * _Broadcast_-Adresse (alle Bits auf 1 gesetzt): Adressiert alle Netzelemente in einer _Broadcast-Domäne_ (siehe nächste Folie), wird für ARP benutzt.
 
 
-// TODO: Hier geht es weiter.
 <<<
 == Ethernet: Switching (1)
 [.step]
@@ -327,9 +325,8 @@ image::hierarchical-network.svg[width=900, align="center"]
 [.step]
 * überträgt Daten drahtlos als Frames zwischen Netzelementen (Nodes), üblicherweise zwischen einem _Access Point_ und einem Gerät wie Laptop oder Handy
 * verwendet für die Adressierung _MAC-Adressen_
-* ermöglicht Übertragungsraten bis zu 46 GBit/s und Reichweiten bis zu TODO Metern
+* ermöglicht Übertragungsraten bis zu 46 GBit/s und Reichweiten bis zu mehreren Hundert Metern
 * Standard https://ieeexplore.ieee.org/document/9363693[IEEE 802.11]
-// TODO: ???
 
 
 <<<
@@ -340,7 +337,7 @@ image::hierarchical-network.svg[width=900, align="center"]
 * sendet Anfragen per Ethernet- / WLAN-Broadcast an alle Netzelemente innerhalb eines Subnetzes, Netzelement mit der gesuchten IP-Adresse antwortet mit seiner MAC-Adresse (per Unicast)
 * Zuordnung wird in einem Cache gespeichert (standardmässig für 15 - 45 Sekunden)
 * Standard: https://datatracker.ietf.org/doc/html/rfc826[RFC 826]
-* bei IPv6 übernimmt das _Neighbor Discovery Protcol_ (NDP, Teil von ICMPv6) die Aufgabe von ARP
+* bei IPv6 übernimmt das _Neighbor Discovery Protocol_ (NDP, Teil von ICMPv6) die Aufgabe von ARP
 
 
 <<<
@@ -386,19 +383,23 @@ image::hierarchical-network.svg[width=900, align="center"]
 ** werden üblicherweise hexadezimal in 8 Gruppen von jeweils 2 Bytes = 4 Hexadezimalstellen dargestellt, wobei führende Nullen und Gruppen, die nur aus Nullen bestehen, weggelassen werden, z. B. 2001:0db8:0000:0000:0000:8a2e:0370:7334 wird zu 2001:db8::8a2e:370:7334
 
 
-// TODO: Passt diese Folie auf den Bildschirm?
 <<<
-== IP: Netze, Subnetze, Netzmasken, CIDR-Schreibweise
+== IP: Netze, Subnetze
 [.step]
 * Vorhandene Adressen werden (von der ICANN) in Blöcke aufgeteilt und an Firmen / Organisationen für deren Netze vergeben.
 * Firmen / Organisationen teilen die Netze meist weiter in _Subnetze_ auf, wobei ein Subnetz normalerweise einer Ethernet-Broadcast-Domäne entspricht.
 * Netze / Subnetze werden durch Router miteinander verbunden und Pakete aus dem einen (Sub-)Netz in das andere weitergeleitet (_Forwarding_).
+
+
+<<<
+== IP: CIDR-Schreibweise, Netzmasken
+[.step]
 * Netze / Subnetze werden heute meistens in _CIDR_-Schreibweise (_Classless Inter-Domain Routing_) angegeben mit einem Netzwerkpräfix und der Präfixlänge, z. B. 192.168.1.0/24 oder 2001:db8::/48.
 * Präfix identifiziert ein Netz / Subnetz eindeutig, die Länge gibt die Anzahl der Bits an, die zum Präfix gehören, die restlichen Bits werden für die Hosts in dem Netz / Subnetz verwendet.
 * Adresse mit allen Host-Bits auf 1 gesetzt ist Broadcast-Adresse => adressiert alle Hosts in dem Netz / Subnetz.
 * Statt der Präfixlänge kann auch eine _Netzmaske_ verwendet werden => die zum Präfix gehörenden Bits werden auf 1 gesetzt und in Punktschreibweise dargestellt, z. B. 255.255.255.0 statt /24.
-// TODO: Hier ist Schluss.
 * Präfixlänge bzw. Netzmaske wird auch bei IP-Adressen von Hosts angegeben bzw. konfiguriert, wichtig für die Unterscheidung zwischen Adressen im eigenen Subnetz (die direkt erreichbar sind) und Adressen ausserhalb (die über einen Router / ein Gateway erreichbar sind).
+* Nützliches Tool: https://www.heise.de/netze/tools/netzwerkrechner/[Netzwerkrechner von Heise]
 
 
 <<<
@@ -421,25 +422,28 @@ image::ip-subnets-2.svg[width=400, align="center"]
 
 <<<
 == IP: Beispiel für Netz mit Subnetzen (2)
-// TODO: Bilder mit binärer Darstellung
-[.step]
-* Subnetz 10.1.2.0/25
-+
+Subnetz 10.1.2.0/25
+
 |===
 | Präfix | Länge | Netzmaske | Anzahl Hosts | Host-Adressen | Broadcast-Adresse
 
 | 10.1.2.0 | 25 | 255.255.255.128 | 126 | 10.1.2.1 - 10.1.2.126 | 10.1.2.127
 |===
 
-* Subnetz 10.1.2.128/25
-+
+image::ip-subnet-example-1.svg[width=1000, align="center"]
+
+
+<<<
+== IP: Beispiel für Netz mit Subnetzen (3)
+Subnetz 10.1.2.128/25
+
 |===
 | Präfix | Länge | Netzmaske | Anzahl Hosts | Host-Adressen | Broadcast-Adresse
 
 | 10.1.2.128 | 25 | 255.255.255.128 | 126 | 10.1.2.129 - 10.1.2.254 | 10.1.2.255
 |===
 
-* Nützliches Tool: https://www.heise.de/netze/tools/netzwerkrechner/[Netzwerkrechner von Heise]
+image::ip-subnet-example-2.svg[width=1000, align="center"]
 
 
 <<<
@@ -465,7 +469,7 @@ image::ipv4-header.svg[width=800, align="center"]
 <<<
 == IPv4: TTL und TOS
 [.step]
-* _Time-to-live_ (TTL): "Lebensdauer" des Pakets = maximale Anzahl der Hops
+* _Time-to-live_ (TTL): "Lebensdauer" des Pakets, maximale Anzahl der _Hops_ = Netzelemente / Systeme (z. B. Router) auf dem Weg zum Ziel
 [.step]
 ** wird von jedem Router auf dem Weg zum Ziel um 1 erniedrigt
 ** ist der Wert 0 wird das Paket verworfen
@@ -503,9 +507,9 @@ image::ipv6-header.svg[width=900, align="center"]
 <<<
 == Routing (Wegsuche)
 [.step]
-* Bestimmen des Weges oder Pfades für ein IP-Paket anhand der Zieladresse, möglicherweise über einen oder mehrere _Router_ (auch Hops genannt)
+* ist Bestimmen des Weges oder Pfades für ein IP-Paket anhand der Zieladresse, möglicherweise über einen oder mehrere _Router_
 * erfolgt auf dem sendenden Host und den Routern entlang des Weges zum Ziel
-* Hosts und Router besitzen dafür _Routing-Tabellen_ mit der Information, wie einzelne Zieladressen (einzelne Hosts oder Netze in CIDR-Schreibweise) erreichbar sind => zwei Möglichkeiten:
+* Hosts und Router besitzen dafür _Routing-Tabellen_ mit der Information, wie die Zieladressen (einzelne Hosts oder Netze in CIDR-Schreibweise) erreichbar sind => zwei Möglichkeiten:
 [.step]
 ** Ziel ist direkt über eine Netzwerkschnittstelle erreichbar.
 ** Ziel ist indirekt über einen (weiteren) Router erreichbar, dieser Router muss wiederum direkt erreichbar sein.
@@ -542,11 +546,11 @@ image::ipv6-header.svg[width=900, align="center"]
 |===
 | Fehler- / Anwendungsfall | Typ IPv4 | Typ IPv6
 
-| Host ist nicht erreichbar (Netz des Hosts ist am Router angeschlossen aber Hostadresse kann nicht über ARP / NDP aufgelöst werden weil der Host nicht auf ARP / NDP Requests antwortet)
+| Host ist nicht erreichbar (Netz des Hosts ist am Router angeschlossen aber Hostadresse kann nicht aufgelöst werden weil der Host nicht auf ARP / NDP antwortet)
 | Destination unreachable - Host unreachable
 | Destination unreachable - Address unreachable
 
-| Port auf dem Host ist nicht erreichbar, nur bei UDP (bei TCP wird auf TCP-Ebene ein Reset-Segment gesendet)
+| Port auf dem Host ist nicht erreichbar, nur bei UDP (bei TCP wird ein Reset-Segment gesendet)
 | Destination unreachable - Port unreachable
 | Destination unreachable - Port unreachable
 |===
@@ -567,9 +571,9 @@ image::ipv6-header.svg[width=900, align="center"]
 == _Optional_: Multicast / IGMP
 [.step]
 * sendet Pakete an eine Gruppe von Hosts = spezielle IP-Adressen im Netz 224.0.0.0/4 bzw. ff00::/8
-* Hosts können einer Multicast-Gruppe beitreten und damit Interesse an den Paketen / Daten, die an diese Gruppe gesendet werden, bekunden und die Gruppe auch wieder verlassen
-* Beitreten zu und Verlassen von Multicast-Gruppen wird über das _Internet Group Management Protocol_ (IGMP) verwaltet (_Multicast Listener Discovery_ (MLD) bei IPv6, Teil von ICMPv6)
-* auf Ethernet-Ebene wird Multicast-Verkehr entweder an alle Hosts im Subnetz gesendet oder der Switch "lernt" (durch sogenanntes _IGMP Snooping_) welche Hosts zu einer Multicast-Gruppe gehören und sendet den entsprechenden Verkehr nur an diese Geräte
+* Hosts können einer Multicast-Gruppe beitreten und damit Interesse an den Paketen / Daten, die an diese Gruppe gesendet werden, bekunden und die Gruppe auch wieder verlassen.
+* Beitreten zu und Verlassen von Multicast-Gruppen wird über das _Internet Group Management Protocol_ (IGMP) verwaltet (_Multicast Listener Discovery_ (MLD) bei IPv6, Teil von ICMPv6).
+* Auf Ethernet-Ebene wird Multicast-Verkehr entweder an alle Hosts im Subnetz gesendet oder der Switch "lernt" (durch sogenanntes _IGMP Snooping_) welche Hosts zu einer Multicast-Gruppe gehören und sendet den entsprechenden Verkehr nur an diese Geräte.
 * kann nur mit UDP als Transportprotokoll benutzt werden (weil mit TCP eine 1:1-Verbindung aufgebaut werden muss)
 * wird unter anderem von Routing-Protokollen und Multicast DNS verwendet
 
@@ -591,8 +595,8 @@ image::ipv6-header.svg[width=900, align="center"]
 [.step]
 * ermöglicht einen ungesicherten Austausch von Nachrichten oder _Datagrammen_ zwischen Anwendungen auf (normalerweise) verschiedenen Hosts
 * keine Bestätigung empfangener Nachrichten oder wiederholte Übertragung (_Fire and forget_), fehlerhaft übertragene Daten werden normalerweise durch eine Prüfsumme erkannt 
-* Anwendungen werden durch _Portnummern_ eindeutig identifiziert => mehrere Anwendungen auf einem Host können gleichzeitig UDP nutzen
-* sinnvoll wenn der Verlust einzelner Nachrichten / Datagramme nicht kritisch ist, die sichere Übertragung durch ein darüber liegendes Protokoll sichergestellt wird oder Multicast (weil keine Verbindung aufgebaut werden muss)
+* Anwendungen werden durch _Portnummern_ eindeutig identifiziert => mehrere Anwendungen auf einem Host können gleichzeitig UDP nutzen.
+* sinnvoll wenn der Verlust einzelner Nachrichten / Datagramme nicht kritisch ist, die sichere Übertragung durch ein darüber liegendes Protokoll sichergestellt wird oder für Multicast (weil keine Verbindung aufgebaut werden muss)
 * Standard: https://datatracker.ietf.org/doc/html/rfc768[RFC 768]
 
 
@@ -611,18 +615,18 @@ image::udp-header.svg[width=600, align="center"]
 
 
 <<<
-== Tool: `traceroute`
+== _Optional_: Tool: `traceroute`
 [.step]
 * ist ein Tool zum Ermitteln der Route, die Pakte zu einer bestimmten IP-Adresse nehmen => Liste der _Hops_ (Router, Firewalls, ...) auf dem Weg
 * kann beim Analysieren von Routing-Problemen nützlich sein oder um zu sehen, welche Netzelemente (z. B. Firewalls) eine Verbindung blockieren
 * sendet UDP- oder TCP-Pakete an zufällige Ports, setzt Time to Live / Hop Limit im IP-Header auf 1, 2, 3...
-* Hops auf dem Weg antworten mit ICMP-Time-Exceeded-Nachrichten, das Ziel mit einer ICMP-Destination-Unreachable-Nachricht (bei UDP) => `traceroute` gibt die Absender der Nachrichten aus
-* funktioniert nur, wenn die ICMP-Nachrichten nicht blockiert werden, was heute oft der Fall ist
+* Hops auf dem Weg antworten mit ICMP-Time-Exceeded-Nachrichten, das Ziel mit einer ICMP-Destination-Unreachable-Nachricht (bei UDP) => `traceroute` gibt die Absender der Nachrichten aus.
+* funktioniert nur, wenn die UDP- / TCP-Pakete und die ICMP-Nachrichten nicht blockiert werden, was heute oft der Fall ist
 * Alternativen: `tracepath`, `tracert` (Windows)
 
 
 <<<
-== Übung: `traceroute`
+== _Optional_: Übung: `traceroute`
 
 
 <<<
@@ -640,6 +644,7 @@ image::udp-header.svg[width=600, align="center"]
 ** _Top-Level_-Domänen (TLDs) wie .de oder .com
 ** einer Domäne pro Firma / Organisation wie z. B. bayern.de
 ** ggf. weiteren Subdomänen wie z. B. stmd.bayern.de
+** ggf. einem Hostnamen wie z. B. www.stmd.bayern.de
 
 
 <<<
@@ -690,6 +695,7 @@ image::dns-message.svg[width=900, align="center"]
 --
 [.step]
 * Nachrichten werden normalerweise über UDP (Port 53) transportiert, alternativ über TCP, TLS (_DoT_), HTTPS (_DoH_) oder QUIC (_DoQ_).
+* Antworten enthalten sogenannte _Resource Records_, Typ ist abhängig von der enthaltenen Information => siehe nächste Folien.
 * Nachrichten können optional signiert werden, um die Authentizität sicherzustellen (https://en.wikipedia.org/wiki/Domain_Name_System_Security_Extensions[DNSSEC]).
 --
 |===
@@ -719,19 +725,19 @@ image::dns-message.svg[width=900, align="center"]
 
 
 <<<
-== _Optional_: DNS: Multicast DNS (mDNS)
+== _Optional_: Multicast DNS (mDNS)
 [.step]
 * ist ein Verfahren, um in einem Subnetz ohne einen DNS-Server und ohne Konfiguration der Geräte Namen auflösen zu können
 * sendet Anfragen per Multicast (an die Adresse 224.0.0.251 oder ff02::fb) an alle Geräte im Subnetz, die mDNS unterstützen
-* Gerät, das den gesuchten Namen besitzt, antwortet mit seiner IP-Adresse, ebenfalls per Multicast
+* Gerät, das den gesuchten Namen besitzt, antwortet mit seiner IP-Adresse, ebenfalls per Multicast.
 * wird unter anderem von Apple's https://en.wikipedia.org/wiki/Bonjour_(software)[_Bonjour_] verwendet
 
 
 <<<
-== _Optional_: DNS: DNS Service Discovery (DNS SD)
+== _Optional_: DNS Service Discovery (DNS SD)
 [.step]
 * ist ein Verfahren, um mit Hilfe von DNS-SRV-Records den Host / die Hosts zu finden, der / die einen bestimmten Dienst anbietet / anbieten
-* Service-Namen haben üblicherweise die Form `_service1._udp.example.com` oder `_service2._tcp.example.com`
+* Service-Namen haben üblicherweise die Form `_service1._udp.example.com` oder `_service2._tcp.example.com`.
 * wird unter anderem von Apple's Bonjour und von Microsoft's Active Directory verwendet
 * siehe auch https://www.oreilly.com/library/view/zero-configuration-networking/0596101007/ch04.html
 
@@ -748,11 +754,11 @@ image::dns-message.svg[width=900, align="center"]
 == TCP
 [.step]
 * stellt eine _logische_ Verbindung zwischen Anwendungen auf (normalerweise) verschiedenen Hosts her und ermöglicht eine sichere Datenübertragung über ein (möglicherweise) unsicheres Netz
-* Daten werden aus Sicht der Anwendungen als _Bytestrom_, aus Sicht des Netzes als einzelne Segmente übertragen
+* Daten werden aus Sicht der Anwendungen als _Bytestrom_, aus Sicht des Netzes als einzelne _Segmente_ übertragen.
 * nutzt Prüfsummen, _Sequenznummern_, Bestätigungen, Timeouts und wiederholte Übertragung (_Retransmits_), um die sichere Datenübertragung zu gewährleisten
-* Anwendungen werden durch _Portnummern_ eindeutig identifiziert => mehrere Verbindungen von / zu einem Host gleichzeitig möglich
-* TCP-Verbindungen werden im Netz durch das _Tupel_ Quell-IP-Adresse, Quellport, Ziel-IP-Adresse und Zielport eindeutig identifiziert
-* Bevor Anwendungen die logische Verbindung nutzen können muss sie aufgebaut und danach wieder abgebaut werden
+* Anwendungen werden durch _Portnummern_ eindeutig identifiziert => mehrere Verbindungen von / zu einem Host gleichzeitig möglich.
+* TCP-Verbindungen werden im Netz durch das _Tupel_ Quell-IP-Adresse, Quellport, Ziel-IP-Adresse und Zielport eindeutig identifiziert.
+* Bevor Anwendungen die logische Verbindung nutzen können muss sie aufgebaut und danach wieder abgebaut werden.
 * Standard: https://datatracker.ietf.org/doc/html/rfc9293[RFC 9293]
 
 
@@ -783,8 +789,8 @@ image::tcp-header.svg[width=700, align="center"]
 == TCP: Verbindungsaufbau (Handshake)
 [.step]
 * dient zur Synchronisation der Sequenznummern (Austausch der Startwerte)
-* Betriebssystem speichert Verwaltungsinformationen (Sequenznummern und Zustand) für diese Verbindung (identifiziert durch das Tupel mit den IP-Adressen und Portnummern).
-* Zusätzlich werden Grösse des _Empfangsfensters_ und die _Maximum Segment Size_ (MSS) = MTU - Grösse der IP- und TCP-Header ausgetauscht.
+* Zusätzlich werden Grösse des _Empfangsfensters_ und die _Maximum Segment Size_ (MSS) ausgetauscht. MSS = MTU - Grösse der IP- und TCP-Header.
+* Betriebssystem speichert beim Verbindungsaufbau Verwaltungsinformationen (Sequenznummern und Zustand) für diese Verbindung (identifiziert durch das Tupel mit den IP-Adressen und Portnummern).
 * Ablauf:
 +
 // TODO: Zustände hinzufügen
@@ -801,10 +807,9 @@ image::tcp-setup.svg[width=400, align="center"]
 == TCP: Datenübertragung
 [.step]
 * Zu übertragende Daten werden vom Betriebssystem in maximal MSS Bytes grosse Segmente aufgeteilt und gesendet.
-* Empfangene Segmente müssen vom Empfänger bestätigt werden (normalerweise mindestens jedes zweite Segment oder nach einer bestimmten Zeit) => Segmente mit gesetztem ACK-Bit (können ebenfalls Daten enthalten).
+* Empfangene Segmente müssen vom Empfänger bestätigt werden (möglicherweise auch mehrere auf einmal, normalerweise mindestens jedes zweite Segment oder nach einer bestimmten Zeit) => Segmente mit gesetztem ACK-Bit (können ebenfalls Daten enthalten).
 * Bestätigungssequenznummer (_Acknowledgement Number_) gibt die Nummer des nächsten erwarteten Bytes an => alle vorherigen Bytes wurden empfangen.
-* Es können mehrere empfangene Segmente auf einmal bestätigt werden, siehe Sender- und Empfängerfenster.
-* Bei Ausbleiben der Bestätigung nach einer bestimmten Zeit (TODO: Standardwert) werden das Segment / die Segmente erneut gesendet (_Retransmits_), bis zu TODO Mal.
+* Bei Ausbleiben der Bestätigung nach einer bestimmten Zeit (mehrere Hundert Millisekunden bis mehrere Sekunden, abhängig von der _Round Trip Time_ (RTT) zwischen Sender und Empfänger und vom Betriebssystem) werden das Segment / die Segmente erneut gesendet (_Retransmits_), bis zu 5 (Windows) bzw. 15 (Linux) Mal.
 * Fluss- und Überlaststeuerung: Übertragungsgeschwindigkeit wird an das Netz (verfügbare Bandbreite, Latenz) und den Empfänger angepasst.
 
 
@@ -818,7 +823,6 @@ image::tcp-setup.svg[width=400, align="center"]
 // @startuml
 // !theme bluegray
 // A -> B: FIN(1000) / ACK(2000)
-// B -> A: ACK(1001)
 // B -> A: FIN(2000) / ACK(1001)
 // A -> B: ACK(2001)
 // @enduml
@@ -832,7 +836,7 @@ image::tcp-teardown.svg[width=400, align="center"]
 * wird in Ausnahme- oder Fehlerfällen gesendet
 [.step]
 ** Verbindungsversuch zu einem nicht geöffneten Port
-** Firewall erlaubt die Verbindung nicht (manchmal)
+** Firewall erlaubt die Verbindung nicht (manchmal).
 ** Antwort auf ein ungültiges Segment (z. B. falsche Sequenznummer)
 ** Server (oder Firewall, Load Balancer...) hat keine Ressourcen, die Verbindung anzunehmen.
 ** Normaler Verbindungsabbau von schlecht programmierter Server-Software
@@ -849,9 +853,7 @@ image::tcp-teardown.svg[width=400, align="center"]
 ** Senderfenster (_Congestion Window_) wird vom Sender an die verfügbare Bandbreite und Latenz der Übertragungsstrecke angepasst, wird am Anfang einer Datenübertragung langsam erhöht (_Slow-Start_-Algorithmus).
 ** Empfängerfenster (_Receive Window_) wird durch die Grösse des Puffers für die empfangenen Pakete bestimmt.
 ** Empfänger teilt dem Sender sein Fenster in den Bestätigungen mit (Feld im Header).
-// TODO: Hier ist Schluss.
 * Gutes Video zu dem Thema: https://www.youtube.com/watch?v=NdvWI6RH1eo
-* Zusätzlich kann https://en.wikipedia.org/wiki/Explicit_Congestion_Notification[_Explicit Congestion Notification_ (ECN)] verwendet werden.
 
 
 <<<
@@ -887,7 +889,7 @@ image::tcp-teardown.svg[width=400, align="center"]
 * verschiedene Arten von Anfragen, die _Methoden_ oder _Verben_ genannt werden
 * Antworten enthalten einen numerischen _Status-Code_, der die erfolgreiche Bearbeitung der Anfrage bzw. einen Fehler anzeigt.
 * Anfragen und Antworten können zusätzliche Informationen oder Parameter als sogenannte _Header_ (Schlüssel-Wert-Paare) enthalten.
-* _Ressourcen_ (z. B. Webseiten oder Dateien) werden weltweit eindeutig durch _Uniform Resource Locators_ URLs (auch als _Uniform Resource Identifiers_ (URIs) oder umgangssprachlich als Webadressen bezeichnet) identifiziert.
+* _Ressourcen_ (z. B. Webseiten oder Dateien) werden weltweit eindeutig durch _Uniform Resource Locators_ = URLs (auch als _Uniform Resource Identifiers_ = URIs oder umgangssprachlich als Webadressen bezeichnet) identifiziert.
 
 
 <<<
@@ -1003,10 +1005,10 @@ Vollständige Liste: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
 |===
 | Code | Beschreibung | Bedeutung
 
-| 200 | OK | Anfrage wurde erfolgreich bearbeitet
+| 200 | OK | Anfrage wurde erfolgreich bearbeitet.
 | 301 / 308 | Moved Permanently / Permanent Redirect | Permanente Weiterleitung zu einer anderen URL (bei 308 mit der gleichen Methode)
 | 302 / 307 | Found / Temporary Redirect | Temporäre Weiterleitung (nur für diese eine Anfrage) zu einer anderen URL (bei 307 mit der gleichen Methode)
-| 304 | Not Modified | Client hat noch die aktuelle Version der angefragten Ressource, deswegen muss sie nicht erneut gesendet werden, wird mit dem Header `If-Modified-Since` verwendet
+| 304 | Not Modified | Client hat noch die aktuelle Version der angefragten Ressource, deswegen muss sie nicht erneut gesendet werden, wird mit dem Header `If-Modified-Since` verwendet.
 |===
 
 
@@ -1015,9 +1017,9 @@ Vollständige Liste: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
 |===
 | Code | Beschreibung | Bedeutung
 
-| 401 | Unauthorized | Benutzer hat keine Berechtigung weil er sich (noch) nicht authentifiziert hat, Antwort enthält den `WWW-Authenticate`-Header mit einer Liste von möglichen Authentifizierungsmethoden
-| 403 | Forbidden | Benutzer hat keine Berechtigung (authentifiziert oder nicht)
-| 404 | Not Found | Ressource wurde nicht gefunden (falscher Pfad)
+| 401 | Unauthorized | Benutzer hat keine Berechtigung weil er sich (noch) nicht authentifiziert hat, Antwort enthält den `WWW-Authenticate`-Header mit einer Liste von möglichen Authentifizierungsmethoden.
+| 403 | Forbidden | Benutzer hat keine Berechtigung (authentifiziert oder nicht).
+| 404 | Not Found | Ressource wurde nicht gefunden (falscher Pfad).
 |===
 
 
@@ -1028,7 +1030,7 @@ Vollständige Liste: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
 
 | 500 | Internal Server Error | Interner Server-Fehler (meistens Fehler in einer Webanwendung)
 | 502 | Bad Gateway | Interner Fehler in einem Proxy (siehe unten), kann auch auftreten wenn der eigentliche Server (der _Upstream_-Server) nicht erreichbar ist
-| 503 | Service Unavailable | Server ist nicht verfügbar, z. B. weil er gerade gewartet wird
+| 503 | Service Unavailable | Server ist nicht verfügbar, z. B. weil er gerade gewartet wird.
 |===
 
 
@@ -1038,7 +1040,7 @@ Vollständige Liste: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
 * sind zusätzliche Daten (nur Text), die zwischen Client und Server ausgetauscht und auf Client-Seite gespeichert werden
 * werden benutzt, um einen Client eindeutig zu identifizieren, z. B. beim Einloggen in eine Webanwendung, oder Informationen zu einem Client zu speichern, z. B. für Warenkörbe von Webshops (was beim zustandslosen HTTP sonst nicht möglich wäre)
 * werden beim ersten Aufruf einer Webseite vom Server an den Client und anschliessend bei allen Aufrufen von Seiten *in der gleichen Domäne* vom Client an den Server gesendet
-* Daten werden mit Hilfe der Header `Cookie` (Client -> Server) und `Set-Cookie` (Server -> Client) ausgetauscht und üblicherweise von einem Browser dauerhaft gespeichert
+* Daten werden mit Hilfe der Header `Cookie` (Client -> Server) und `Set-Cookie` (Server -> Client) ausgetauscht und üblicherweise von einem Browser dauerhaft gespeichert.
 * können ein Ablaufdatum und weitere Attribute besitzen
 
 
@@ -1074,20 +1076,21 @@ image::cookies-example.svg[width=1200, align="center"]
 
 
 <<<
-== HTTP: Unterschied zwischen den Versionen 1.1, 2 und 3
+== HTTP: Änderungen in Version 2
 [.step]
-* HTTP/2:
+* wird nur noch über TLS transportiert => immer verschlüsselt
+* Mehrere Anfragen und Antworten (für die einzelnen Elemente einer Webseite) werden nicht mehr nacheinander sondern parallel über eine Verbindung übertragen (durch Aufteilen der Daten in Blöcke / Frames und Multiplexen der Blöcke).
+* Anfragen können priorisiert werden.
+* Server kann Ressourcen unaufgefordert an den Client schicken (wenn er weiss, dass sie benötigt werden): _Server Push_
+* Header werden komprimiert übertragen, Status-Codes ohne zusätzlichen Text, Pseudo-Header für Methode und Pfad statt der Request-Zeile.
+
+
+<<<
+== HTTP: Änderungen in Version 3
 [.step]
-** wird nur noch über TLS transportiert => immer verschlüsselt
-** Mehrere Anfragen und Antworten (für die einzelnen Elemente einer Webseite) werden nicht mehr nacheinander sondern parallel über eine Verbindung übertragen (durch Aufteilen der Daten in Blöcke / Frames und Multiplexen der Blöcke).
-** Anfragen können priorisiert werden
-** Server kann Ressourcen unaufgefordert an den Client schicken (wenn er weiss, dass sie benötigt werden): _Server Push_
-** Header werden komprimiert übertragen, Status-Codes ohne zusätzlichen Text, Pseudo-Header für Methode und Pfad statt der Request-Zeile
-* HTTP/3:
-[.step]
-** wird über QUIC transportiert => Multiplexen der Blöcke passiert in QUIC und nicht mehr in HTTP
-** ansonsten wenige Änderungen gegenüber HTTP/2
-** noch relativ wenig verbreitet
+* wird über QUIC transportiert => Multiplexen der Blöcke passiert in QUIC und nicht mehr in HTTP
+* ansonsten wenige Änderungen gegenüber HTTP/2
+* noch relativ wenig verbreitet
 
 
 <<<
@@ -1185,7 +1188,7 @@ image::https-conn-via-proxy.svg[width=400, align="right"]
 |===
 |
 --
-image::symmetric-encryption.svg[width=600, align="left"]
+image::symmetric-encryption.svg[width=500, align="left"]
 --
 
 |
@@ -1195,6 +1198,7 @@ image::symmetric-encryption.svg[width=600, align="left"]
 * Schlüssel muss geheim gehalten werden.
 * Schlüssel muss vor der Kommunikation zwischen den Kommunikationspartnern ausgetauscht werden.
 * wird bei TLS für die Verschlüsselung der Daten verwendet
+* Gute Erklärung zu symmetrischer / asymmetrische Verschlüsselung: https://ssd.eff.org/module/deep-dive-end-end-encryption-how-do-public-key-encryption-systems-work
 --
 |===
 
@@ -1205,14 +1209,15 @@ image::symmetric-encryption.svg[width=600, align="left"]
 |===
 |
 --
-image::asymmetric-encryption.svg[width=600, align="right"]
-Gute Erklärung: https://ssd.eff.org/module/deep-dive-end-end-encryption-how-do-public-key-encryption-systems-work
+image::asymmetric-encryption.svg[width=500, align="left"]
+
+[.step]
+* ein Schlüssel**paar** pro Kommunikationspartner, ein öffentlicher Schlüssel zum Ver- und ein privater Schlüssel zum Entschlüsseln
 --
 
 |
 --
 [.step]
-* ein Schlüssel**paar** pro Kommunikationspartner, ein öffentlicher Schlüssel zum Ver- und ein privater Schlüssel zum Entschlüsseln
 * Beide Schlüssel sind mathematisch miteinander verknüpft, z. B. Primfaktoren einer Zahl.
 * Der private Schlüssel muss geheim gehalten, der öffentliche Schlüssel dem Kommunikationspartner bekannt gemacht werden.
 * Sender verschlüsselt Nachricht mit dem öffentlichen Schlüssel des *Empfängers*, Empfänger entschlüsselt die Daten mit seinem privaten Schlüssel.
@@ -1234,17 +1239,22 @@ Gute Erklärung: https://ssd.eff.org/module/deep-dive-end-end-encryption-how-do-
 
 
 <<<
-== TLS: Zertifikate / Certificate Authorities
+== TLS: Zertifikate
 [.step]
 * enthalten öffentlichen Schlüssel und die Bestätigung (in Form einer digitalen Signatur) der Identität durch eine Zertifizierungsstelle (_Certificate Authority_, CA)
 * Server besitzt immer ein Zertifikat, Client kann eines besitzen (_Mutual TLS_, mTLS)
 * werden bei TLS für die Authentifizierung verwendet
+
+
+<<<
+== TLS: Certificate Authorities
+[.step]
 * CAs bestätigen,
 [.step]
 ** dass der Besitzer des öffentlichen Schlüssels auch den privaten Schlüssel besitzt,
 ** er oder sie der Administrator für die Domäne / Webseite ist, für die das Zertifikat ausgestellt werden soll (er oder sie Änderungen vornehmen kann) => _Domain-Validated_-Zertifikat (kann auch automatisiert erfolgen, siehe z. B. https://letsencrypt.org/de/how-it-works/),
 ** *optional* die tatsächliche Identität des Antragstellers (in der echten Welt, z. B. durch einen Ausweis) => _Individual-Validated_-, _Organization-Validated_- oder _Extended-Validation_-Zertifikat, siehe auch https://de.wikipedia.org/wiki/Zertifizierungsstelle_(Digitale_Zertifikate).
-* Zusammenschluss von Browser-Hersteller und CAs (https://de.wikipedia.org/wiki/CA/Browser_Forum[_CA/Browser Forum_]) einigen sich auf Liste von vertrauenswürdigen CAs, Browser und Betriebssysteme werden mit deren Zertifikaten ausgeliefert.
+* Zusammenschluss von Browser-Herstellern und CAs (https://de.wikipedia.org/wiki/CA/Browser_Forum[_CA/Browser Forum_]) einigen sich auf Liste von vertrauenswürdigen CAs, Browser und Betriebssysteme werden mit deren Zertifikaten ausgeliefert.
 
 
 <<<
@@ -1257,7 +1267,7 @@ Gute Erklärung: https://ssd.eff.org/module/deep-dive-end-end-encryption-how-do-
 ** Aushandeln von Version und _Cipher Suite_ = Satz von Algorithmen, die verwendet werden für Schlüsselaustausch, Verschlüsselung und MACs
 ** Authentifizierung des Servers und optional des Clients mit Hilfe des Zertifikats
 ** Austausch / Berechnung der Schlüssel für diese Verbindung, der sogenannten _Sitzungsschlüssel_ (_Session Keys_), zwei Schlüssel pro Richtung, je einer für Verschlüsselung und MAC
-* Genauer Ablauf hängt von der TLS-Version und den verwendeten Algorithmen ab, detailierte Erklärung: https://www.youtube.com/watch?v=25_ftpJ-2ME und https://tls13.xargs.org/
+* Genauer Ablauf hängt von der TLS-Version und den verwendeten Algorithmen ab, detaillierte Erklärung: https://www.youtube.com/watch?v=25_ftpJ-2ME und https://tls13.xargs.org/
  
  
 <<<
@@ -1268,7 +1278,7 @@ Gutes Video dazu: https://www.youtube.com/watch?v=GMNOT1aZmD8
 <<<
 == QUIC
 [.step]
-* Weiteres Transportprotokoll als schnellere Alternative zu TCP, speziell für HTTP (ursprünglich von Google entwickelt)
+* weiteres Transportprotokoll als schnellere Alternative zu TCP, speziell für HTTP (ursprünglich von Google entwickelt)
 * basiert auf UDP => implementiert Fluss- und Überlaststeuerung selber
 * integriert TLS => nur noch ein Handshake anstelle von getrennten Handshakes für TCP und TLS
 * bietet mehrere parallele Datenströme wie HTTP/2
@@ -1285,13 +1295,13 @@ Gutes Video dazu: https://www.youtube.com/watch?v=GMNOT1aZmD8
 == E-Mail: Allgemeines
 [.step]
 * E-Mail-Infrastruktur besteht aus _User Agents_ (Mailprogramme wie Microsoft Outlook), Mail-Servern und _Mailboxen_ auf den Servern, in denen die Mails für die Benutzer gespeichert sind.
-* zwei verschiedenen (textbasierte) Protokolle: _Simple Mail Transfer Protokol_ (https://datatracker.ietf.org/doc/html/rfc2476[SMTP]) zum Versenden, _Internet Message Access Protocol_ (https://datatracker.ietf.org/doc/html/rfc9051[IMAP]) zum Abrufen der Mails vom Server
+* zwei verschiedenen (textbasierte) Protokolle: _Simple Mail Transfer Protocol_ (https://datatracker.ietf.org/doc/html/rfc2476[SMTP]) zum Versenden, _Internet Message Access Protocol_ (https://datatracker.ietf.org/doc/html/rfc9051[IMAP]) zum Abrufen der Mails vom Server
 * Mails
 [.step]
 ** werden heute meistens über TLS transportiert (ursprünglich über TCP), die Protokolle werden dann auch als SMTP**S** bzw. IMAP**S** bezeichnet => **Transport**verschlüsselung.
-** werden heute überlicherweise im https://de.wikipedia.org/wiki/Multipurpose_Internet_Mail_Extensions[_MIME_]-Format übertragen => Mails können aus mehreren Teilen bestehen (z. B. Text + Anhänge) und binäre Daten wie Bilder, Videos, Programme usw. enthalten.
+** werden heute üblicherweise im https://de.wikipedia.org/wiki/Multipurpose_Internet_Mail_Extensions[_MIME_]-Format übertragen => Mails können aus mehreren Teilen bestehen (z. B. Text + Anhänge) und binäre Daten wie Bilder, Videos, Programme usw. enthalten.
 ** können mit https://de.wikipedia.org/wiki/S/MIME[_S/MIME_] oder https://de.wikipedia.org/wiki/Pretty_Good_Privacy[_Pretty Good Privacy_ (PGP)] verschlüsselt werden => **Ende-zu-Ende**-Verschlüsselung (guter https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Onlinekommunikation/Verschluesselt-kommunizieren/E-Mail-Verschluesselung/E-Mail-Verschluesselung-in-der-Praxis/e-mail-verschluesselung-in-der-praxis.html[Artikel] vom BSI dazu).
-* Mail-Server scannen eingehende Mails üblicherweise nach Malware und filtern Spam-Mails aus (mit Hilfe von Listen mit bekannten Spam-Versendern)
+* Mail-Server scannen eingehende Mails üblicherweise nach Malware und filtern Spam-Mails aus (mit Hilfe von Listen mit bekannten Spam-Versendern).
 
 
 <<<
@@ -1329,42 +1339,45 @@ image::email-architecture.svg[width=900, align="center"]
 * blockieren unerwünschten Verkehr durch Verwerfen der Pakete, ICMP-Nachrichten (z. B. "Port unreachable") oder TCP-Reset-Segmente
 * zwei Arten von Firewalls:
 [.step]
-** Systeme (Hardware und Software), die unterschiedliche (Teil-)Netze unterschiedlicher Vertrauensstufen oder Sicherheitsbedürfnisse (z. B. das interne Firmennetz und das Internet) voneinander abschotten (wie Brandschutzmauern in einem Gebäude)
+** Systeme (Hardware und Software), die (Teil-)Netze unterschiedlicher Vertrauensstufen oder Sicherheitsbedürfnisse (z. B. das interne Firmennetz und das Internet) voneinander abschotten (wie Brandschutzmauern in einem Gebäude)
 ** Software-Komponenten auf Systemen (z. B. Windows Firewall, netfilter / iptables bei Linux), die ein- und ausgehenden Netzwerkverkehr filtern (_Host_ oder _Personal_ Firewall)
-* mögliche Kriterien:
-[.step]
-** IP- oder MAC-Adresse
-** Protokoll (z. B. UDP oder TCP oder auch bestimmte Anwendungsprotokolle)
-** Portnummer
-** beteiligter Prozess (bei Host Firewalls)
 
 
 <<<
 == Firewalls (2)
 [.step]
-* werden nach Funktionsweise unterschieden
+* mögliche Filterkriterien:
+[.step]
+** IP- oder MAC-Adresse
+** Protokoll (z. B. UDP oder TCP oder auch bestimmte Anwendungsprotokolle)
+** Portnummer
+** beteiligter Prozess (bei Host Firewalls)
+* weitere Unterscheidung nach Funktionsweise
 * _Paketfilter_
 [.step]
 ** Einzelne Pakete werden isoliert betrachtet und erlaubt oder verworfen.
 ** Alle Pakete einer Kommunikation müssen explizit erlaubt werden, auch Antworten auf Anfragen, z. B. bei DNS.
-* _Stateful Packet Inspection_
-[.step]
-** Erweiterung des Paketfilters
-** Firewall "merkt" sich den Zustand einer Kommunikation zwischen zwei Endpunkten => nur das erste Paket einer Kommunikation muss explizit erlaubt werden, alle weiteren Pakete der gleichen Kommunikation sind implizit erlaubt, z. B. alle Pakete einer TCP-Verbindung oder die Antworten zu den Anfragen bei DNS oder HTTP.
 
 
 <<<
 == Firewalls (3)
 [.step]
+* _Stateful Packet Inspection_
+[.step]
+** Erweiterung des Paketfilters
+** Firewall "merkt" sich den Zustand einer Kommunikation zwischen zwei Endpunkten => nur das erste Paket einer Kommunikation muss explizit erlaubt werden, alle weiteren Pakete der gleichen Kommunikation sind implizit erlaubt, z. B. alle Pakete einer TCP-Verbindung oder die Antworten zu den Anfragen bei DNS oder HTTP.
 * _Deep Packet Inspection_ / _Content Filter_ / _Application Firewall_
 [.step]
 ** Firewall "versteht" Anwendungsprotokolle wie DNS und HTTP => Daten dieser Protokolle können zum Filtern des Netzwerkverkehrs verwendet werden, z. B. Hostnamen bei DNS, URLs bei HTTP oder auch die Inhalte von Webseiten.
 ** wird zum Schutz von Webanwendungen (dann auch _Web Application Firewall_ (WAF) genannt), zum Blockieren / Drosseln unerwünschten Verkehrs (z. B. Peer-to-Peer File Sharing bei Netzbetreibern) oder auch für Zensur genutzt
-* _Network Address Translation_ (NAT)
+
+
+<<<
+== Firewalls: Network Address Translation (NAT)
 [.step]
-** Sonderfall einer Firewall: Übersetzt IP-Adressen eines Netzes in die IP-Adressen eines anderen Netzes
-** Häufigste Anwendung: _IP Masquerading_ = (Viele) IP-Adressen eines privaten Netzes werden auf eine / wenige IP-Adresse(n) eines öffentlichen Netzes abgebildet (mit Hilfe unterschiedlicher UDP- / TCP-Ports) => Einsparen von öffentlichen IPv4-Adressen.
-** Beispiel: WLAN-Router zuhause: Angeschlossene Geräte (Laptop, Handy usw.) bekommen IP-Adressen im privaten Netz 192.168.0.0/16, der Router kommuniziert mit dem Internet über eine öffentliche IP-Adresse.
+* Sonderfall einer Firewall: Übersetzt IP-Adressen eines Netzes in die IP-Adressen eines anderen Netzes
+* Häufigste Anwendung: _IP Masquerading_ = (Viele) IP-Adressen eines privaten Netzes werden auf eine / wenige IP-Adresse(n) eines öffentlichen Netzes abgebildet (mit Hilfe unterschiedlicher UDP- / TCP-Ports) => Einsparen von öffentlichen IPv4-Adressen.
+* Beispiel: WLAN-Router zuhause: Angeschlossene Geräte (Laptop, Handy usw.) bekommen IP-Adressen im privaten Netz 192.168.0.0/16, der Router kommuniziert mit dem Internet über eine öffentliche IP-Adresse.
 
 
 <<<
@@ -1384,7 +1397,7 @@ image::wrap-up-1.svg[width=900, align="center"]
 --
 [.step]
 * Browser will Host / Domäne in eine IP-Adresse (des entsprechenden Servers) auflösen und fragt das Betriebssystem nach der IP-Adresse.
-* Betriebsssystem will IP-Adresse des DNS-Resolvers (im gleichen Subnetz) auflösen und sendet ARP-Anfrage (in Ethernet verpackt) per Broadcast in das Subnetz.
+* Betriebssystem will IP-Adresse des DNS-Resolvers (im gleichen Subnetz) auflösen und sendet ARP-Anfrage (in Ethernet verpackt) per Broadcast in das Subnetz.
 * DNS-Resolver antwortet mit seiner IP-Adresse.
 --
 |===
@@ -1455,8 +1468,7 @@ image::wrap-up-4.svg[width=900, align="center"]
 * _Computer Networking: A Top-Down Approach_
 * _TCP / IP Illustrated_
 * _HTTP: The Definitive Guide_ und _Learning HTTP/2: A Practical Guide for Beginners_
-* RFCs
-* IEEE-Spezifikationen
+* RFCs / IEEE-Spezifikationen
 
 
 <<<
@@ -1468,13 +1480,12 @@ image::wrap-up-4.svg[width=900, align="center"]
 ** Authentifizierung (Methoden, Protokolle wie LDAP, Kerberos, OIDC, SAML)
 ** Firewalls
 ** Intrusion-Detection-Systeme
-** Angriffsarten ((D)DOS, Spoofing, ...)
+** Angriffsarten ((D)DOS, Spoofing, Cache Poisoning...)
 ** VPNs
 
 
 <<<
 == Mögliche weiterführende Themen (2)
-// TODO: Was gibt es sonst noch?
 [.step]
 * Weitere wichtige Protokolle:
 [.step]
