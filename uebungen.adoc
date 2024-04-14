@@ -7,17 +7,15 @@
 
 | ARP-Cache leeren und anzeigen
 | `ip neigh flush all` und `ip neigh`
-| kein Eintrag für 2. VM vorhanden
+| kein Eintrag für Host vorhanden
 
-| ARP Requests an 2. VM senden
-| `arping -c3 192.168.2.3`
+| ARP Requests an Host senden
+| `arping -c3 192.168.2.1`
 | ARP Requests und Replies, noch kein Eintrag im Cache
 
-| 2. VM anpingen
-| `ping -c3 192.168.2.3`
+| Host anpingen
+| `ping -c3 192.168.2.1`
 | 1x ARP Request / Reply, 3x ICMP Echo Request / Reply (noch nicht erklären), Eintrag im Cache
-
-// TODO: 2. VM mit IPv6 anpingen
 |===
 
 
@@ -34,7 +32,7 @@
 | Interface wechselt den Zustand, Status LOWER_UP bedeutet, dass das Interface physisch verbunden ist
 
 | IP-Adresse eines Interfaces ändern
-| `ip addr del 192.168.2.3/24 dev enp0s3` und `ip addr add 192.168.2.3/24 dev enp0s3`
+| `ip addr del 192.168.2.3/24 dev enp0s3` und `ip addr add 192.168.2.4/24 dev enp0s3`
 | Interface hat neue IP-Adresse und ist mit dieser pingbar
 
 | Routen anzeigen
@@ -42,16 +40,16 @@
 | Liste der Routen mit Default-Route bzw. Route für die IP-Adresse
 
 | Route löschen
-| `ip route del 192.168.56.0/24`, `ip route get 192.168.2.3`
+| `ip route del 192.168.2.0/24`, `ip route get 192.168.2.3`
 | Route ist gelöscht, Route für IP-Adresse ist Default-Route, IP-Adresse ist nicht mehr pingbar
 
 | Route wieder anlegen
-| `ip route add 192.168.56.0/24 dev enp0s3`, `ip route get 192.168.2.3`
+| `ip route add 192.168.2.0/24 dev enp0s9`, `ip route get 192.168.2.3`
 | Route ist wieder vorhanden, Route für IP-Adresse zeigt wieder auf das richtige Interface, IP-Adresse ist wieder pingbar
 |===
 
 
-== ICMP / Routing
+== _Optional_: ICMP / Routing
 |===
 | Aktion | Befehl | Ergebnisse
 
@@ -78,7 +76,7 @@ a|
 |===
 
 
-== `traceroute`
+== _Optional_: `traceroute`
 |===
 | Aktion | Befehl | Ergebnisse
 
@@ -106,9 +104,9 @@ a|
 
 | Iterative Auflösung eines Namens
 a|
-- Anfrage an einen der Root-Server (hier A): `dig +norecurse +all +yaml www.stmd.bayern.de @198.41.0.4 \| yq '.[] \| .message.response_message_data \| pick(["ANSWER_SECTION", "AUTHORITY_SECTION", "ADDITIONAL_SECTION"])'` => keine Antwort, aber Liste mit Namen und IP-Adressen der Name Server für .de
-- Anfrage an einen der Server für .de (hier S): `dig +norecurse +all +yaml www.stmd.bayern.de @195.243.137.26 \| yq '.[] \| .message.response_message_data \| pick(["ANSWER_SECTION", "AUTHORITY_SECTION", "ADDITIONAL_SECTION"])'` => keine Antwort, aber Liste mit Namen und IP-Adressen der Name Server für .bayern.de
-- Anfrage an einen der Server für .bayern.de: `dig +norecurse +all +yaml www.stmd.bayern.de @195.200.70.121 \| yq '.[] \| .message.response_message_data \| pick(["ANSWER_SECTION", "AUTHORITY_SECTION", "ADDITIONAL_SECTION"])'` => Antwort mit CNAME- und A-Record (anscheinend sind die Server von .bayern.de auch für die Subdomänen zuständig (bilden einen _Zone_))
+- Anfrage an einen der Root-Server (hier A): `dig +norecurse +all +yaml www.stmd.bayern.de @198.41.0.4 | yq '.[] | .message.response_message_data | pick(["ANSWER_SECTION", "AUTHORITY_SECTION", "ADDITIONAL_SECTION"])'` => keine Antwort, aber Liste mit Namen und IP-Adressen der Name Server für .de
+- Anfrage an einen der Server für .de (hier S): `dig +norecurse +all +yaml www.stmd.bayern.de @195.243.137.26 | yq '.[] | .message.response_message_data | pick(["ANSWER_SECTION", "AUTHORITY_SECTION", "ADDITIONAL_SECTION"])'` => keine Antwort, aber Liste mit Namen und IP-Adressen der Name Server für .bayern.de
+- Anfrage an einen der Server für .bayern.de: `dig +norecurse +all +yaml www.stmd.bayern.de @195.200.70.121 | yq '.[] | .message.response_message_data | pick(["ANSWER_SECTION", "AUTHORITY_SECTION", "ADDITIONAL_SECTION"])'` => Antwort mit CNAME- und A-Record (anscheinend sind die Server von .bayern.de auch für die Subdomänen zuständig (bilden einen _Zone_))
 | wie links beschrieben, zusätzlich sind die TTLs interessant
 |===
 
@@ -147,8 +145,6 @@ a|
 | Testen, ob eine Verbindung möglich ist, ohne Daten zu übertragen
 | `nc -vz 192.168.2.3 8080`
 | Bestätigung oder Fehlermeldung von `netcat`, Verbindungsauf- und -abbau bzw. RST
-
-// TODO: Timeout + Retransmit, dazu müsste tcp-conn.py als Server erweitert werden
 |===
 
 
@@ -196,8 +192,7 @@ a|
 |===
 
 
-// TODO: Weglassen?
-== Manueller "Web-Server" mit `nc`
+== _Optional_: Manueller "Web-Server" mit `nc`
 |===
 | Aktion | Befehl | Ergebnisse
 
@@ -235,5 +230,5 @@ HTTP/1.1 404 Not found
 // TODO
 
 
-== TLS-Verkehr mit Wireshark entschlüsseln
+== _Optional_: TLS-Verkehr mit Wireshark entschlüsseln
 siehe https://my.f5.com/manage/s/article/K50557518
