@@ -1,6 +1,10 @@
 = Netzwerke: Übungen
 
 
+// TODO: Übungen vereinfachen:
+// - Nur eine VM?
+// - Ohne VMs - direkt auf Windows?
+// - Nur ein Netzwerk - ohne Putty?
 == Arbeiten mit Wireshark, `arping`
 |===
 | Aktion | Befehl | Ergebnisse
@@ -15,7 +19,7 @@
 
 | Host anpingen
 | `ping -c3 192.168.2.1`
-| 1x ARP Request / Reply, 3x ICMP Echo Request / Reply (noch nicht erklären), Eintrag im Cache
+| 1x ARP Request / Reply, 3x ICMP Echo Request / Reply, Eintrag im Cache
 |===
 
 
@@ -25,7 +29,7 @@
 
 | Interfaces anzeigen
 | `ip link` oder `ip addr`, einzelne Interfaces mit `ip link show <interface>` bzw. `ip addr show <interface`
-| Liste der Interfaces mit Namen, MAC- und IP-Adressen, IPv4-Adressen sind dynamisch zugewiesen (über DHCP, ausser beim Loopback-Interface), IPv6-Adressen sind link-lokale Adressen => die unteren 3 Bytes kommen von der MAC-Adresse
+| Liste der Interfaces mit Namen, MAC- und IP-Adressen, IPv4-Adresse des Bridge-Interfaces ist dynamisch zugewiesen (über DHCP), IPv6-Adressen sind link-lokale Adressen => die unteren 3 Bytes kommen von der MAC-Adresse
 
 | Interface deaktivieren / aktivieren
 | `ip link set <interface> down` bzw. `ip link set <interface> up`
@@ -104,18 +108,22 @@ a|
 
 | Iterative Auflösung eines Namens
 a|
-- Anfrage an einen der Root-Server (hier A): `dig +norecurse +all +yaml www.stmd.bayern.de @198.41.0.4 | yq '.[] | .message.response_message_data | pick(["ANSWER_SECTION", "AUTHORITY_SECTION", "ADDITIONAL_SECTION"])'` => keine Antwort, aber Liste mit Namen und IP-Adressen der Name Server für .de
-- Anfrage an einen der Server für .de (hier S): `dig +norecurse +all +yaml www.stmd.bayern.de @195.243.137.26 | yq '.[] | .message.response_message_data | pick(["ANSWER_SECTION", "AUTHORITY_SECTION", "ADDITIONAL_SECTION"])'` => keine Antwort, aber Liste mit Namen und IP-Adressen der Name Server für .bayern.de
-- Anfrage an einen der Server für .bayern.de: `dig +norecurse +all +yaml www.stmd.bayern.de @195.200.70.121 | yq '.[] | .message.response_message_data | pick(["ANSWER_SECTION", "AUTHORITY_SECTION", "ADDITIONAL_SECTION"])'` => Antwort mit CNAME- und A-Record (anscheinend sind die Server von .bayern.de auch für die Subdomänen zuständig (bilden einen _Zone_))
-| wie links beschrieben, zusätzlich sind die TTLs interessant
+- Anfrage an einen der Root-Server (hier A): `dig +norecurse +all +yaml www.stmd.bayern.de @198.41.0.4 \| yq '.[] \| .message.response_message_data \| pick(["ANSWER_SECTION", "AUTHORITY_SECTION", "ADDITIONAL_SECTION"])'`
+- Anfrage an einen der Server für .de (hier S): `dig +norecurse +all +yaml www.stmd.bayern.de @195.243.137.26 \| yq '.[] \| .message.response_message_data \| pick(["ANSWER_SECTION", "AUTHORITY_SECTION", "ADDITIONAL_SECTION"])'`
+- Anfrage an einen der Server für .bayern.de: `dig +norecurse +all +yaml www.stmd.bayern.de @195.200.70.121 \| yq '.[] \| .message.response_message_data \| pick(["ANSWER_SECTION", "AUTHORITY_SECTION", "ADDITIONAL_SECTION"])'`
+a|
+ - keine Antwort, aber Liste mit Namen und IP-Adressen der Name Server für .de
+ - keine Antwort, aber Liste mit Namen und IP-Adressen der Name Server für .bayern.de
+ - Antwort mit CNAME- und A-Record (anscheinend sind die Server von .bayern.de auch für die Subdomänen zuständig (bilden einen _Zone_))
 |===
+
 
 == `netcat` und `ss`
 |===
 | Aktion | Befehl | Ergebnisse
 
 | Verbindungsversuch zu einem geschlossenen Port
-| `nc -v 192.168.2.3 8080`
+| Verkehr im 2. Netz mit Wireshark mitschneiden, `nc -v 192.168.2.3 8080`
 | Fehlermeldung von `netcat`, SYN wird mit RST beantwortet
 
 | `netcat` als Server starten
