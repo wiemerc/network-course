@@ -1,0 +1,23 @@
+= Zeitplan
+
+10 - 17 Uhr => 6 Stunden pro Tag
+
+== Tag 1 - 6
+|===
+| x | Allgemeines, Einrichten der VMs | 1,75
+| x | Netzzugangsschicht | 1
+| x | Internetschicht | 2
+| x | UDP | 0,5
+| x | DNS | 0,75
+|===
+
+== Tag 2 - 6,5
+|===
+| x | DNS | 0,75
+| x | TCP | 1,5
+| x | HTTP | 1,5
+| x | TLS | 1
+| x | E-Mail | 0,5
+| x | Firewalls | 0,5
+| x | Zusammenfassung und Abschluss | 0,75
+|===

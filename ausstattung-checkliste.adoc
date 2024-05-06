@@ -1,0 +1,15 @@
+= Ausstattung an der MVHS?
+
+
+* [x] Präsi auf dem Schulungsrechner oder dem MacBook? Schulungsrechner
+* [x] Wie VMs auf die Schulungsrechner verteilen? Per USB Stick + Laufwerk für Schulungsunterlagen
+* [x] Grösse der Folien?
+* [x] Plakate aufhängen? ja
+* [x] IPv6-Adressen für Host-only-Netze auf Windows? nein
+* [x] IPv6-Adresse vom MVHS-Netz? nein
+* [x] Adminrechte auf den Schulungsrechnern für Wireshark? ja
+* [x] Welcher Browser auf den Schulungsrechnern? Edge, Chrome, Firefox
+* [ ] Browser-Konsole und SSLKEYLOGFILE ausprobieren
+* [x] Klicker ausprobieren
+* [x] VMs / Übungen ausprobieren: Uralte Version 5.2.22 von Virtualbox => kein Host-only-Netzwerk, nur Adapter, Netze für die VMs müssen neu ausgewählt werden, Wireshark kann nur Verkehr an 192.168.2.1 mitschneiden.
+* [x] Linux VMs.ova auf Netzlaufwerk kopieren?
