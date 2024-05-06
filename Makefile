@@ -22,7 +22,7 @@ svg:
 # TODO: Add SVG images generated from PDF images to dependencies
 html: netzwerk-grundlagen-troubleshooting.html
 
-pdf: netzwerk-grundlagen-troubleshooting.pdf
+pdf: netzwerk-grundlagen-troubleshooting.pdf uebungen.pdf
 
 zip: pdf
 	zip -r netzwerk-kurs-`date +%Y%m%d` netzwerk-grundlagen-troubleshooting.pdf
