@@ -1,11 +1,13 @@
-= Netzwerke: Übungen
+= Grundlagen von Computernetzwerken: Übungen
 
 
 // TODO: Übungen vereinfachen:
 // - Nur eine VM?
 // - Ohne VMs - direkt auf Windows?
+// - VMs in der Cloud?
 // - Nur ein Netzwerk - ohne Putty?
 == Arbeiten mit Wireshark, `arping`
+[cols="1,2,2"]
 |===
 | Aktion | Befehl | Ergebnisse
 
@@ -23,7 +25,9 @@
 |===
 
 
+<<<
 == `ip`
+[cols="1,2,2"]
 |===
 | Aktion | Befehl | Ergebnisse
 
@@ -53,7 +57,9 @@
 |===
 
 
+<<<
 == _Optional_: ICMP / Routing
+[cols="1,2,2"]
 |===
 | Aktion | Befehl | Ergebnisse
 
@@ -80,7 +86,9 @@ a|
 |===
 
 
+<<<
 == _Optional_: `traceroute`
+[cols="1,2,2"]
 |===
 | Aktion | Befehl | Ergebnisse
 
@@ -90,7 +98,9 @@ a|
 |===
 
 
+<<<
 == `dig`
+[cols="1,2,2"]
 |===
 | Aktion | Befehl | Ergebnisse
 
@@ -118,7 +128,9 @@ a|
 |===
 
 
+<<<
 == `netcat` und `ss`
+[cols="1,2,2"]
 |===
 | Aktion | Befehl | Ergebnisse
 
@@ -156,7 +168,9 @@ a|
 |===
 
 
+<<<
 == `curl`
+[cols="1,2,2"]
 |===
 | Aktion | Befehl | Ergebnisse
 
@@ -200,7 +214,9 @@ a|
 |===
 
 
+<<<
 == _Optional_: Manueller "Web-Server" mit `nc`
+[cols="1,2,2"]
 |===
 | Aktion | Befehl | Ergebnisse
 
@@ -232,10 +248,6 @@ HTTP/1.1 404 Not found
 ----
 | Browser zeigt Standard-Icon an
 |===
-
-
-== Browser-Konsole
-// TODO
 
 
 == _Optional_: TLS-Verkehr mit Wireshark entschlüsseln
