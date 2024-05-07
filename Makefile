@@ -20,12 +20,12 @@ svg:
 	for f in images/*.pdf; do pdftocairo -svg $$f images/$$(basename $$f .pdf).svg; done
 
 # TODO: Add SVG images generated from PDF images to dependencies
-html: netzwerk-grundlagen-troubleshooting.html
+html: grundlagen-computernetze.html
 
-pdf: netzwerk-grundlagen-troubleshooting.pdf uebungen.pdf
+pdf: grundlagen-computernetze.pdf uebungen.pdf
 
 zip: pdf
-	zip -r netzwerk-grundlagen-troubleshooting-`date +%Y%m%d` netzwerk-grundlagen-troubleshooting.pdf uebungen.pdf traces/
+	zip -r grundlagen-computernetze-`date +%Y%m%d` grundlagen-computernetze.pdf uebungen.pdf traces/
 
 clean:
 	rm -f *.html *.pdf
@@ -39,7 +39,7 @@ clean:
 %.pdf: %.adoc
 	docker exec pdf-builder asciidoctor-pdf -a pdf-page-size=A4 -a pdf-page-layout=landscape -a pdf-theme=default-sans -a source-highlighter=rouge /data/$^
 
-netzwerk-grundlagen-troubleshooting.pdf: netzwerk-grundlagen-troubleshooting.html
+grundlagen-computernetze.pdf: grundlagen-computernetze.html
 	docker exec pdf-builder cp /data/$^ /root/reveal.js/index.html
 	docker exec pdf-builder cp -r /data/images /root/reveal.js/
 	open http://localhost:8000/?print-pdf

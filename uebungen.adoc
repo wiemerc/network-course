@@ -1,4 +1,4 @@
-= Grundlagen von Computernetzwerken: Übungen
+= Grundlagen von Computernetzen: Übungen
 
 
 // TODO: Übungen vereinfachen:
@@ -6,6 +6,7 @@
 // - Ohne VMs - direkt auf Windows?
 // - VMs in der Cloud?
 // - Nur ein Netzwerk - ohne Putty?
+// - Fragen, die die Teilnehmer beantworten sollen, z. B. welche IP-Adressen ihre VMs haben?
 == Arbeiten mit Wireshark, `arping`
 [cols="1,2,2"]
 |===
