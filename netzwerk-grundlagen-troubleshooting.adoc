@@ -1,5 +1,5 @@
-// TODO: Kurs umbenennen in Grundlagen von Computernetzwerken
-= Netzwerke: Grundlagen und Troubleshooting
+// TODO: Kurs umbenennen in Grundlagen von Computernetzen
+= Grundlagen von Computernetzen
 :imagesdir: images
 // To turn off figure numbering
 :figure-caption!:
@@ -10,6 +10,7 @@
 :revealjs_margin: 0
 :revealjs_hash: true
 :revealjs_center: false
+:revealjs_pdfseparatefragments: false
 :source-highlighter: highlight.js
 :highlightjs-theme: https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css
 :icons: font
@@ -18,8 +19,7 @@
 // TODO: Bildunterschriften sind in der Präsi immer noch nicht kleiner, im PDF schon.
 // TODO: Bilder / Screenshots auf Folien mit den Kapitelüberschriften / Übungen
 // TODO: Evtl. Sequenzdiagramme auf Theme lightgray umstellen
-// TODO: Grössere Schrift im PDF
-// TODO: PDF doch aus Folien generieren? Oder PDF mit einem eigenen Theme anpassen?
+// TODO: Grössere Schrift im PDF => eigenes Theme
 <<<
 == Allgemeines
 
@@ -1437,6 +1437,7 @@ image::wrap-up-1.svg[width=900, align="center"]
 |===
 |
 --
+// TODO: Anfragen vom Resolver an die Name Server einzeichnen
 image::wrap-up-2.svg[width=900, align="center"]
 --
 
@@ -1500,7 +1501,6 @@ image::wrap-up-4.svg[width=900, align="center"]
 
 
 <<<
-<<<
 == Mögliche weiterführende Themen (1)
 [.step]
 * Weitere wichtige Protokolle:
@@ -1513,6 +1513,7 @@ image::wrap-up-4.svg[width=900, align="center"]
 * Netzwerkprogrammierung
 
 
+<<<
 == Mögliche weiterführende Themen (2)
 [.step]
 * Sicherheitsaspekte

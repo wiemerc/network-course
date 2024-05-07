@@ -6,7 +6,7 @@ build-container:
 	docker build -t pdf-builder .
 
 start-container:
-	docker run -d --name pdf-builder --rm -v $$PWD:/root pdf-builder
+	docker run -d --name pdf-builder --rm -v $$PWD:/data -p8000:8000 pdf-builder
 
 stop-container:
 	docker kill pdf-builder
@@ -25,7 +25,7 @@ html: netzwerk-grundlagen-troubleshooting.html
 pdf: netzwerk-grundlagen-troubleshooting.pdf uebungen.pdf
 
 zip: pdf
-	zip -r netzwerk-kurs-`date +%Y%m%d` netzwerk-grundlagen-troubleshooting.pdf
+	zip -r netzwerk-grundlagen-troubleshooting-`date +%Y%m%d` netzwerk-grundlagen-troubleshooting.pdf uebungen.pdf traces/
 
 clean:
 	rm -f *.html *.pdf
@@ -37,4 +37,9 @@ clean:
 	npx asciidoctor-revealjs $^
 
 %.pdf: %.adoc
-	docker exec pdf-builder asciidoctor-pdf -a pdf-page-size=A4 -a pdf-page-layout=landscape -a pdf-theme=default-sans -a source-highlighter=rouge $^
+	docker exec pdf-builder asciidoctor-pdf -a pdf-page-size=A4 -a pdf-page-layout=landscape -a pdf-theme=default-sans -a source-highlighter=rouge /data/$^
+
+netzwerk-grundlagen-troubleshooting.pdf: netzwerk-grundlagen-troubleshooting.html
+	docker exec pdf-builder cp /data/$^ /root/reveal.js/index.html
+	docker exec pdf-builder cp -r /data/images /root/reveal.js/
+	open http://localhost:8000/?print-pdf
