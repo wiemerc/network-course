@@ -814,7 +814,7 @@ image::tcp-header.svg[width=700, align="center"]
 // TODO: Extra Folie für MSS?  Diagramm mit TCP-Segment in einem IP-Paket in einem Ethernet-Frame
 [.step]
 * dient zur Synchronisation der Sequenznummern (Austausch der Startwerte) => Segmente mit gesetztem SYN-Flag
-* Zusätzlich werden Grösse des _Empfangsfensters_ und die _Maximum Segment Size_ (MSS) ausgetauscht. MSS = MTU - Grösse der IP- und TCP-Header.
+* Zusätzlich werden Grösse des _Empfangsfensters_ und die _Maximum Segment Size_ (MSS) ausgetauscht. MSS = MTU - Grösse der IP- und TCP-Header => zu übertragende Daten werden vom Betriebssystem in maximal MSS Bytes grosse Segmente aufgeteilt.
 * Betriebssystem speichert beim Verbindungsaufbau Verwaltungsinformationen (Sequenznummern und Zustand) für diese Verbindung (identifiziert durch das Tupel mit den IP-Adressen und Portnummern).
 * Ablauf:
 +
@@ -829,10 +829,12 @@ image::tcp-setup.svg[width=400, align="center"]
 
 
 <<<
-== TCP: Datenübertragung
-// TODO: Sequenzdiagramm: Sender schickt mehrere Segment los und wartet auf Bestätigung, Empfänger bestätigt jedes 2. Segment, Segment geht verloren / Bestätigung kommt zu spät, Segmente mit Sequenznummern beschriften
+== TCP: Datenübertragung (1)
+[cols="a,a", frame=none, grid=none]
+|===
+|
+--
 // @startuml
-// skinparam responseMessageBelowArrow true
 // !theme bluegray
 // !pragma teoz true
 // A ->(50) B: Daten(Sequenznummer = 1, Länge = 1000)
@@ -841,14 +843,36 @@ image::tcp-setup.svg[width=400, align="center"]
 // & A ->(50) B: Daten(Sequenznummer = 2001, Länge = 1000)
 // B ->(50) A: ACK(Sequenznummer = 1, Bestätigungsnummer = 3001)
 // @enduml
+image::tcp-data-transfer-1.svg[width=600, align="center"]
+--
 
+|
+--
 [.step]
-* Zu übertragende Daten werden vom Betriebssystem in maximal MSS Bytes grosse Segmente aufgeteilt und gesendet.
 * Empfangene Segmente müssen vom Empfänger bestätigt werden (möglicherweise auch mehrere auf einmal, normalerweise mindestens jedes zweite Segment oder nach einer bestimmten Zeit) => Segmente mit gesetztem ACK-Flag (können ebenfalls Daten enthalten).
 * Sequenznummer in einem Segment ist die Nummer des ersten Bytes in diesem Segment.
 * Bestätigungsnummer (_Acknowledgement Number_) ist die Nummer des nächsten erwarteten Bytes = Sequenznummer + Anzahl der Bytes => alle vorherigen Bytes wurden empfangen.
+--
+|===
+
+
+<<<
+== TCP: Datenübertragung (2)
+[cols="a,a", frame=none, grid=none]
+|===
+|
+--
+image::tcp-data-transfer-2.svg[width=600, align="center"]
+--
+
+|
+--
+[.step]
 * Bei Ausbleiben der Bestätigung nach einer bestimmten Zeit (mehrere Hundert Millisekunden bis mehrere Sekunden, abhängig von der Latenz bzw. _Round Trip Time_ (RTT) zwischen Sender und Empfänger und vom Betriebssystem) werden das Segment / die Segmente erneut gesendet (_Retransmits_), bis zu 5 (Windows) bzw. 15 (Linux) Mal.
 * Fluss- und Überlaststeuerung: Übertragungsgeschwindigkeit wird an das Netz (verfügbare Bandbreite, Latenz) und den Empfänger angepasst.
+--
+|===
+[.step]
 
 
 <<<
