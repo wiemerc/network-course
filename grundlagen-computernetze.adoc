@@ -1,4 +1,3 @@
-// TODO: Kurs umbenennen in Grundlagen von Computernetzen
 = Grundlagen von Computernetzen
 :imagesdir: images
 // To turn off figure numbering
@@ -19,7 +18,6 @@
 // TODO: Bildunterschriften sind in der Präsi immer noch nicht kleiner, im PDF schon.
 // TODO: Bilder / Screenshots auf Folien mit den Kapitelüberschriften / Übungen
 // TODO: Evtl. Sequenzdiagramme auf Theme lightgray umstellen
-// TODO: Grössere Schrift im PDF => eigenes Theme
 <<<
 == Allgemeines
 
@@ -313,7 +311,7 @@ image::hierarchical-network.svg[width=900, align="center"]
 |
 --
 [.step]
-* Mehrere Switches können miteinander verbunden werden, entweder auf der gleichen Ebene (aus Redundanz-Gründen) oder in einer Baumstruktur (um ein grosses Netzwerk aufzuteilen), bilden eine Broadcast-Domäne.
+* Mehrere Switches können miteinander verbunden werden, entweder auf der gleichen Ebene (aus Redundanz-Gründen) oder in einer Baumstruktur (um ein grosses Netzwerk aufzuteilen), bilden eine Broadcast-Domäne (guter https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Campus/HA_campus_DG/hacampusdg.html#wp1107780[Artikel] dazu).
 * Physische LANs (bestehend aus einem oder mehreren Switches und den angeschlossenen Geräten) können in _virtuelle LANs_ (VLANs) unterteilt werden, häufig um verschiedene Arten von Netzwerkverkehr zu trennen, z. B. produktiven Verkehr und Datensicherung (mit getrennten Netzwerkschnittstellen, die mit dem gleichen Switch verbunden, aber unterschiedlichen VLANs zugeordnet sind).
 --
 |===
@@ -322,9 +320,10 @@ image::hierarchical-network.svg[width=900, align="center"]
 <<<
 == WLAN
 [.step]
-* überträgt Daten drahtlos als Frames zwischen Netzelementen (Nodes), üblicherweise zwischen einem _Access Point_ und einem Gerät wie Laptop oder Handy
+* überträgt Daten drahtlos als Frames zwischen Netzelementen (Nodes), üblicherweise zwischen einem _Access Point_ (entspricht einem Switch bei Ethernet) und einem Gerät wie Laptop oder Handy
 * verwendet für die Adressierung _MAC-Adressen_
 * ermöglicht Übertragungsraten bis zu 46 GBit/s und Reichweiten bis zu mehreren Hundert Metern
+* Daten werden immer verschlüsselt übertragen, früher mit https://en.wikipedia.org/wiki/Wired_Equivalent_Privacy[WEP], heute mit https://en.wikipedia.org/wiki/Wi-Fi_Protected_Access[WPA].
 * Standard https://ieeexplore.ieee.org/document/9363693[IEEE 802.11]
 
 
@@ -337,6 +336,11 @@ image::hierarchical-network.svg[width=900, align="center"]
 * Zuordnung wird in einem Cache gespeichert (standardmässig für 15 - 45 Sekunden)
 * Standard: https://datatracker.ietf.org/doc/html/rfc826[RFC 826]
 * bei IPv6 übernimmt das _Neighbor Discovery Protocol_ (NDP, Teil von ICMPv6) die Aufgabe von ARP
+
+
+<<<
+== Zusammenfassung Netzzugangsschicht
+image::net-link-layer.svg[width=1600, align="center"]
 
 
 <<<
@@ -580,6 +584,11 @@ image::ipv6-header.svg[width=900, align="center"]
 
 
 <<<
+== Zusammenfassung Internetschicht
+image::net-internet-layer.svg[width=1600, align="center"]
+
+
+<<<
 == Übung: `ip`, `ping`, _Optional_: Routing und ICMP
 
 
@@ -754,6 +763,11 @@ image::dns-message.svg[width=900, align="center"]
 
 
 <<<
+== Netzwerk mit DNS
+image::net-dns.svg[width=1600, align="center"]
+
+
+<<<
 == Übung: `dig`
 
 
@@ -878,6 +892,11 @@ image::tcp-teardown.svg[width=400, align="center"]
 ** Empfängerfenster (_Receive Window_) wird durch die Grösse des Puffers für die empfangenen Pakete bestimmt.
 ** Empfänger teilt dem Sender sein Fenster in den Bestätigungen mit (Feld im Header).
 * Gutes Video zu dem Thema: https://www.youtube.com/watch?v=NdvWI6RH1eo
+
+
+<<<
+== Zusammenfassung Transportschicht
+image::net-transport-layer.svg[width=1600, align="center"]
 
 
 <<<
@@ -1406,6 +1425,11 @@ image::email-architecture.svg[width=900, align="center"]
 * Sonderfall einer Firewall: Übersetzt IP-Adressen eines Netzes in die IP-Adressen eines anderen Netzes
 * Häufigste Anwendung: _IP Masquerading_ = (Viele) IP-Adressen eines privaten Netzes werden auf eine / wenige IP-Adresse(n) eines öffentlichen Netzes abgebildet (mit Hilfe unterschiedlicher UDP- / TCP-Ports) => Einsparen von öffentlichen IPv4-Adressen.
 * Beispiel: WLAN-Router zuhause: Angeschlossene Geräte (Laptop, Handy usw.) bekommen IP-Adressen im privaten Netz 192.168.0.0/16, der Router kommuniziert mit dem Internet über eine öffentliche IP-Adresse.
+
+
+<<<
+== Netzwerk mit Firewalls
+image::net-firewalls.svg[width=1600, align="center"]
 
 
 <<<
