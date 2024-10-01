@@ -779,7 +779,12 @@ image::dns-message.svg[width=900, align="center"]
 * siehe auch https://www.oreilly.com/library/view/zero-configuration-networking/0596101007/ch04.html
 
 
-// TODO: Folie zu dynamischem DNS?
+<<<
+== _Optional_: Dynamisches DNS (DDNS oder DynDNS)
+[.step]
+* ist ein Verfahren, mit dem Hosts ihre (sich häufig ändernde) IP-Adresse selbständig dem zuständigen Name Server mitteilen können (im Gegensatz zur manuellen Pflege der Einträge)
+* wird hauptsächlich genutzt, um einen Rechner eines privaten Anwenders zuhause (der vom Netzbetreiber wechselnde IP-Adressen zugewiesen bekommt) dauerhaft unter einem festen Namen erreichbar zu machen
+* verwendet zur Kommunikation mit dem Name Server DNS oder HTTP(S)
 
 
 <<<
