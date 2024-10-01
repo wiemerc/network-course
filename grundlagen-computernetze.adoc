@@ -62,10 +62,24 @@
 * ermöglicht den Austausch von Daten zwischen _Hosts_ oder _Endsystemen_ (z. B. Desktop PC, Laptop, Server, Smartphone)
 * verbindet diese Systeme über _Links_, _Switches_ und _Router_ miteinander
 * stellt Dienste für verteilte Anwendungen bereit, z. B. Web Browser und Web Server
-* arbeitet entweder *paket*- oder leitungsvermittelt
-// TODO: Kurz erklären
+* arbeitet entweder oder leitungs- oder *paket*vermittelt
 * verwendet _Protokolle_ (z. B. Ethernet, IP, TCP), um Daten auszutauschen
 
+
+<<<
+== Leitungs- versus Paketvermittlung
+[.step]
+* Leitungsvermittlung
+[.step]
+** Verbindung ("Leitung") für die Datenübertragung wird zwischen Kommunikationspartnern auf- und wieder abgebaut.
+** Verbindung steht exklusiv und mit garantierter Bandbreite zur Verfügung (auch wenn keine Daten übertragen werden).
+** Beispiel: Klassisches Telefonnetz (analog oder ISDN)
+* Paketvermittlung
+[.step]
+** Daten werden in kleine Einheiten = Pakete aufgeteilt und unabhängig voneinander übertragen.
+** Pakete zwischen den gleichen Kommunikationspartnern können unterschiedliche Wege durch das Netz nehmen => Latenz kann variieren.
+** Alle Hosts teilen sich die verfügbare Bandbreite.
+** Beispiel: Internet
 
 <<<
 == Netzwerkarchitekturen / Netzwerktopologien
