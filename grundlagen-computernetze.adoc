@@ -1578,6 +1578,7 @@ image::wrap-up-4.svg[width=900, align="center"]
 * _TCP / IP Illustrated_
 * _HTTP: The Definitive Guide_ und _Learning HTTP/2: A Practical Guide for Beginners_
 * RFCs / IEEE-Spezifikationen
+* MVSH-Kurs https://www.mvhs.de/kurse/it-digitales/it-sicherheit-datenschutz-460-C-T488700[_Meine Daten im Netz - wie kann ich sie schützen?_]
 
 
 <<<
