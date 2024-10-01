@@ -514,12 +514,18 @@ image::ipv6-header.svg[width=900, align="center"]
 
 <<<
 == IP: Grösse eines Pakets, Maximum Transmission Unit (MTU)
-// TODO: Diagramm mit IP-Paket in einem Ethernet-Frame
+image::ethernet-ip-mtu.svg[width=1200, align="center"]
+
 [.step]
 * Felder _Datagram length_ (IPv4) bzw. _Payload length_ (IPv6) geben die Grösse eines IP-Pakets mit bzw. ohne den Header an => Pakete können maximal 65535 Bytes = 64KB bzw. 64KB + 40 Bytes gross sein.
 * MTU ist die maximale Grösse eines IP-Pakets (einschliesslich des Headers), das über eine Netzwerkschnittstelle in einem Frame übertragen werden kann (bei Ethernet üblicherweise 1500 Bytes).
+
+
+<<<
+== IP: Fragmentierung
+[.step]
 * Bei IPv4 können Pakete grösser als die MTU in mehrere kleinere Pakete aufgeteilt = _fragmentiert_ werden (wenn sie nicht in den Optionen das Flag _Don't Fragment_ gesetzt haben).
-* Betriebssystem kann mit Hilfe von ICMP-Nachrichten die sogenannte _Path MTU_ = kleinste MTU aller Hops auf dem Weg zum Ziel bestimmen.
+* Betriebssystem kann mit Hilfe von ICMP-Nachrichten die sogenannte _Path MTU_ = kleinste MTU aller Teilpfade auf dem Weg zum Ziel bestimmen.
 * Guter Artikel zu dem Thema: https://www.cloudflare.com/learning/network-layer/what-is-mtu/
 
 
@@ -825,10 +831,8 @@ image::tcp-header.svg[width=700, align="center"]
 
 <<<
 == TCP: Verbindungsaufbau (Handshake)
-// TODO: Extra Folie für MSS?  Diagramm mit TCP-Segment in einem IP-Paket in einem Ethernet-Frame
 [.step]
 * dient zur Synchronisation der Sequenznummern (Austausch der Startwerte) => Segmente mit gesetztem SYN-Flag
-* Zusätzlich werden Grösse des _Empfangsfensters_ und die _Maximum Segment Size_ (MSS) ausgetauscht. MSS = MTU - Grösse der IP- und TCP-Header => zu übertragende Daten werden vom Betriebssystem in maximal MSS Bytes grosse Segmente aufgeteilt.
 * Betriebssystem speichert beim Verbindungsaufbau Verwaltungsinformationen (Sequenznummern und Zustand) für diese Verbindung (identifiziert durch das Tupel mit den IP-Adressen und Portnummern).
 * Ablauf:
 +
@@ -840,6 +844,15 @@ image::tcp-header.svg[width=700, align="center"]
 // A -> B: ACK(457 = Startwert + 1)
 // @enduml
 image::tcp-setup.svg[width=400, align="center"]
+
+
+<<<
+== TCP: Maximum Segment Size (MSS)
+[.step]
+* Zusätzlich werden beim Verbindungsaufbau Grösse des _Empfangsfensters_ und die _Maximum Segment Size_ (MSS) ausgetauscht.
+* MSS = MTU - Grösse der IP- und TCP-Header => zu übertragende Daten werden vom Betriebssystem in maximal MSS Bytes grosse Segmente aufgeteilt.
++
+image::ethernet-ip-tcp-mss.svg[width=1000, align="center"]
 
 
 <<<
