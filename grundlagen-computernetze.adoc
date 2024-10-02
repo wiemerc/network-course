@@ -1517,7 +1517,6 @@ image::wrap-up-1.svg[width=900, align="center"]
 |===
 |
 --
-// TODO: Anfragen vom Resolver an die Name Server einzeichnen
 image::wrap-up-2.svg[width=900, align="center"]
 --
 
