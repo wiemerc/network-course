@@ -1,12 +1,11 @@
 = Grundlagen von Computernetzen: Übungen
 
 
-// TODO: Übungen vereinfachen:
-// - Nur eine VM?
-// - Ohne VMs - direkt auf Windows?
-// - VMs in der Cloud?
-// - Nur ein Netzwerk - ohne Putty?
-// - Fragen, die die Teilnehmer beantworten sollen, z. B. welche IP-Adressen ihre VMs haben?
+// TODO: Neuere Version von Virtualbox installieren lassen?
+// TODO: Ist Netz im Schulungsraum 192.168.x.x?
+// TODO: Bridged Interface möglich?
+// TODO: WSL auf Schulungsrechnern als Alternative zur VM verfügbar?
+
 == Arbeiten mit Wireshark, `arping`
 [cols="1,2,2"]
 |===
@@ -17,11 +16,11 @@
 | kein Eintrag für Host vorhanden
 
 | ARP Requests an Host senden
-| `arping -c3 192.168.2.1`
+| `arping -c3 192.168.x.x`
 | ARP Requests und Replies, noch kein Eintrag im Cache
 
 | Host anpingen
-| `ping -c3 192.168.2.1`
+| `ping -c3 192.168.x.x`
 | 1x ARP Request / Reply, 3x ICMP Echo Request / Reply, Eintrag im Cache
 |===
 
@@ -41,7 +40,7 @@
 | Interface wechselt den Zustand, Status LOWER_UP bedeutet, dass das Interface physisch verbunden ist
 
 | IP-Adresse eines Interfaces ändern
-| `ip addr del 192.168.2.3/24 dev enp0s3` und `ip addr add 192.168.2.4/24 dev enp0s3`
+| `ip addr del 192.168.x.x/24 dev enp0s3` und `ip addr add 192.168.x.x/24 dev enp0s3`
 | Interface hat neue IP-Adresse und ist mit dieser pingbar
 
 | Routen anzeigen
@@ -49,17 +48,17 @@
 | Liste der Routen mit Default-Route bzw. Route für die IP-Adresse
 
 | Route löschen
-| `ip route del 192.168.2.0/24`, `ip route get 192.168.2.3`
-| Route ist gelöscht, Route für IP-Adresse ist Default-Route, IP-Adresse ist nicht mehr pingbar
+| `ip route del 192.168.x.x/24`, `ip route get 192.168.x.x`
+| Route ist gelöscht, Route für IP-Adresse ist Default-Route, IP-Adresse ist erst nach einer Redirect-Nachricht pingbar
 
 | Route wieder anlegen
-| `ip route add 192.168.2.0/24 dev enp0s9`, `ip route get 192.168.2.3`
-| Route ist wieder vorhanden, Route für IP-Adresse zeigt wieder auf das richtige Interface, IP-Adresse ist wieder pingbar
+| `ip route add 192.168.x.x/24`, `ip route get 192.168.x.x`
+| Route ist wieder vorhanden, Route für IP-Adresse zeigt wieder auf das richtige Interface, IP-Adresse ist sofort pingbar
 |===
 
 
 <<<
-== _Optional_: ICMP / Routing
+== _Optional_: ICMP / Routing (nur mit zwei VMs und einem Host-Netzwerk möglich)
 [cols="1,2,2"]
 |===
 | Aktion | Befehl | Ergebnisse
@@ -136,11 +135,11 @@ a|
 | Aktion | Befehl | Ergebnisse
 
 | Verbindungsversuch zu einem geschlossenen Port
-| Verkehr im 2. Netz mit Wireshark mitschneiden, `nc -v 192.168.2.3 8080`
+| `nc -v 192.168.x.x 8080`
 | Fehlermeldung von `netcat`, SYN wird mit RST beantwortet
 
 | `netcat` als Server starten
-| `nc -l 192.168.2.3 8080`
+| `nc -l 192.168.x.x 8080`
 | -
 
 | Status mit `ss` überprüfen
@@ -148,7 +147,7 @@ a|
 | Verbindung ist im Zustand `LISTEN`
 
 | mit Server verbinden
-| `nc -v 192.168.2.3 8080`
+| `nc -v 192.168.x.x 8080`
 | Bestätigung von `netcat`, Handshake
 
 | Status mit `ss` überprüfen
@@ -164,7 +163,7 @@ a|
 | `netcat` beendet sich, Verbindungsabbau mit FIN (zweites FIN möglicherweise mit ACK zusammengefasst)
 
 | Testen, ob eine Verbindung möglich ist, ohne Daten zu übertragen
-| `nc -vz 192.168.2.3 8080`
+| `nc -vz 192.168.x.x 8080`
 | Bestätigung oder Fehlermeldung von `netcat`, Verbindungsauf- und -abbau bzw. RST
 |===
 
@@ -176,39 +175,39 @@ a|
 | Aktion | Befehl | Ergebnisse
 
 | httpbin als Container starten
-| auf der 2. VM: `docker run -p 8080:80 kennethreitz/httpbin`
-| httpbin ist unter der URL http://192.168.2.3:8080/ erreichbar
+| auf meiner VM: `docker run -p 8080:80 kennethreitz/httpbin`
+| httpbin ist unter der URL http://192.168.x.x:8080/ erreichbar
 
 | verschiedene Methoden: GET und POST + Daten
-| `curl -v http://192.168.2.3:8080/get` und `curl -v -X POST -d bla=blub http://192.168.2.3:8080/post`
+| `curl -v http://192.168.x.x:8080/get` und `curl -v -X POST -d bla=blub http://192.168.x.x:8080/post`
 | Anfrage wird als JSON zurückgegeben
 
 | Setzen eines Headers
-| `curl -v -H 'User-Agent: my-agent/1.0' http://192.168.2.3:8080/get` und `curl -v -H 'X-My-Header: bla' http://192.168.2.3:8080/get`
+| `curl -v -H 'User-Agent: my-agent/1.0' http://192.168.x.x:8080/get` und `curl -v -H 'X-My-Header: bla' http://192.168.x.x:8080/get`
 | Gesetzte Header werden zurückgegeben
 
 | Anfrage mit Query-String
-| `curl -v 'http://192.168.2.3:8080/get?abc=123&xyz=456'`
+| `curl -v 'http://192.168.x.x:8080/get?abc=123&xyz=456'`
 | Argumente im Query-String (`abc` und `xyz`) werden zurückgegeben
 
 | Anfrage mit Authentifizierung
 a|
-* Benutzer / Passwort fehlen: `curl -v http://192.168.2.3:8080/basic-auth/hansi/hansi123`
-* Benutzer / Passwort falsch: `curl -v -u hansi:hansi12 http://192.168.2.3:8080/basic-auth/hansi/hansi123`
-* Benutzer / Passwort richtig: `curl -v -u hansi:hansi123 http://192.168.2.3:8080/basic-auth/hansi/hansi123`
+* Benutzer / Passwort fehlen: `curl -v http://192.168.x.x:8080/basic-auth/hansi/hansi123`
+* Benutzer / Passwort falsch: `curl -v -u hansi:hansi12 http://192.168.x.x:8080/basic-auth/hansi/hansi123`
+* Benutzer / Passwort richtig: `curl -v -u hansi:hansi123 http://192.168.x.x:8080/basic-auth/hansi/hansi123`
 a|
 * Status-Code 401 (Unauthorized), Header `WWW-Authenticate` enthält den Wert `Basic` => Authentifizierung mit Benutzer / Passwort möglich
 * Status-Code 401 (Unauthorized), Header `WWW-Authenticate` enthält den Wert `Basic` => Authentifizierung mit Benutzer / Passwort möglich
 * Status-Code 200 (OK)
 
 | Weiterleitung zu einer anderen URL
-| `curl -v -L 'http://192.168.2.3:8080/redirect-to?url=http%3A%2F%2F192.168.2.3%3A8080%2Fget&status_code=302'` (die Ziel-URL wird als Parameter URL-codiert angegeben)
+| `curl -v -L 'http://192.168.x.x:8080/redirect-to?url=http%3A%2F%2F192.168.x.x%3A8080%2Fget&status_code=302'` (die Ziel-URL wird als Parameter URL-codiert angegeben)
 | Server antwortet mit Status-Code 302, der Header `Location` enthält die Ziel-URL, `curl` folgt wegen der Option `-L` der Weiterleitung
 
 | Cookies
 a|
-* Server setzt Cookie, Client speichert Cookie in einer Datei: `curl -v -c /tmp/cookies.txt 'http://192.168.2.3:8080/cookies/set?bla=blub'`
-* Client liest Cookie aus einer Datei und sendet es an den Server: `curl -v -b @/tmp/cookies.txt http://192.168.2.3:8080/cookies`
+* Server setzt Cookie, Client speichert Cookie in einer Datei: `curl -v -c /tmp/cookies.txt 'http://192.168.x.x:8080/cookies/set?bla=blub'`
+* Client liest Cookie aus einer Datei und sendet es an den Server: `curl -v -b @/tmp/cookies.txt http://192.168.x.x:8080/cookies`
 a|
 * Server sendet den Header `Set-Cookie: bla=blub; Path=/` (Cookie gilt für `/` und alle Pfade unterhalb)
 * Client sendet den Header `Cookie: bla=blub`
@@ -222,12 +221,12 @@ a|
 | Aktion | Befehl | Ergebnisse
 
 | Server starten
-| auf 1. VM: `nc -lk 192.168.2.2 8080`
+| auf meiner VM: `nc -lk 192.168.x.x 8080`
 | Server hört auf Anfragen
 
 | Anfrage im Browser absetzen
-| URL http://192.168.2.2:8080/ aufrufen
-| Anfrage landet bei `netcat` auf der 1. VM mit allen Headern, die der Browser mitschickt
+| URL http://192.168.x.x:8080/ aufrufen
+| Anfrage landet bei `netcat` auf meiner VM mit allen Headern, die der Browser mitschickt
 
 | 1. Anfrage beantworten
 a| in der Shell, in der `netcat` läuft folgendes eingeben:
