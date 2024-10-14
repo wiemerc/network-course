@@ -16,6 +16,8 @@
         - jq
         - netcat-openbsd
         - python3-pip
+        - tcpdump
+        - tshark
         - vim
       ansible.builtin.package:
         name: '{{ item }}'
