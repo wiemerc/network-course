@@ -18,6 +18,7 @@
 // TODO: Bildunterschriften sind in der Präsi immer noch nicht kleiner, im PDF schon.
 // TODO: Bilder / Screenshots auf Folien mit den Kapitelüberschriften / Übungen
 // TODO: Evtl. Sequenzdiagramme auf Theme lightgray umstellen
+// TODO: Bilder ohne Rahmen
 <<<
 == Allgemeines
 
@@ -370,8 +371,21 @@ image::net-link-layer.svg[width=1600, align="center"]
 
 <<<
 == Übung: Arbeiten mit Wireshark, `arping`
-// TODO: Übersichtsbild mit dem Testnetz, auch als Poster aufhängen
+[cols="a,a", frame=none, grid=none]
+|===
+|
+--
+image::test-network.svg[width=800, align="center"]
+--
 
+|
+--
+[.step]
+* Netz im Kursraum und die Kurs-PCs sind unser Testnetz.
+* Auf den Kurs-PCs läuft eine https://de.wikipedia.org/wiki/Virtuelle_Maschine[Virtuelle Maschine] (VM) mit Linux als Betriebssystem wegen der Tools.
+* Virtuelle Maschine benutzt die Netzwerkschnittstelle des PCs mit, aber mit eigener IP-Adresse.
+--
+|===
 
 <<<
 == Internetschicht
@@ -841,7 +855,7 @@ image::tcp-header.svg[width=700, align="center"]
 * Betriebssystem speichert beim Verbindungsaufbau Verwaltungsinformationen (Sequenznummern und Zustand) für diese Verbindung (identifiziert durch das Tupel mit den IP-Adressen und Portnummern).
 * Ablauf:
 +
-// TODO: Zustände hinzufügen
+// TODO: Zustände hinzufügen?
 // @startuml
 // !theme bluegray
 // A -> B: SYN(123)
