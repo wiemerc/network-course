@@ -2,11 +2,19 @@
 
 
 // TODO: Neuere Version von Virtualbox installieren lassen?
-// TODO: Ist Netz im Schulungsraum 192.168.x.x?
-// TODO: Bridged Interface möglich?
-// TODO: WSL auf Schulungsrechnern als Alternative zur VM verfügbar?
+// TODO: Ist Netz im Schulungsraum 192.168.x.x? ja, 192.168.0.0/22
+// TODO: Bridged Interface möglich? ja
 
-== Arbeiten mit Wireshark, `arping`
+
+== Einrichten der VM
+* Kurs-Verzeichnis (nur mit VM und `uebungen.adoc`) nach `C:\benutzer\kurs\` und auf Netzlaufwerk kopieren
+* Teilnehmer: Kurs-Verzeichnis vom Netzlaufwerk nach `C:\benutzer\kurs\` kopieren
+* VM als Appliance importieren
+* in den Netzwerk-Einstellungen der VM einmal richtiges Interface auswählen
+* _Optional_: Putty installieren
+
+
+== Arbeiten mit Wireshark, `ping`
 [cols="1,2,2"]
 |===
 | Aktion | Befehl | Ergebnisse
@@ -15,13 +23,13 @@
 | `ip neigh flush all` und `ip neigh`
 | kein Eintrag für Host vorhanden
 
-| ARP Requests an Host senden
-| `arping -c3 192.168.x.x`
-| ARP Requests und Replies, noch kein Eintrag im Cache
+| MAC- und IP-Adresse anzeigen
+| `ip addr`
+| MAC- und IP-Adresse
 
 | Host anpingen
 | `ping -c3 192.168.x.x`
-| 1x ARP Request / Reply, 3x ICMP Echo Request / Reply, Eintrag im Cache
+| 1x ARP Request / Reply, 3x ICMP Echo Request / Reply, Requests kommen von der MAC- bzw. IP-Adresse des Interfaces (evtl. zweiter ARP Request mit der MAC-Adresse des Kurs-Rechners), Eintrag im Cache
 |===
 
 
@@ -39,8 +47,8 @@
 | `ip link set <interface> down` bzw. `ip link set <interface> up`
 | Interface wechselt den Zustand, Status LOWER_UP bedeutet, dass das Interface physisch verbunden ist
 
-| IP-Adresse eines Interfaces ändern
-| `ip addr del 192.168.x.x/24 dev enp0s3` und `ip addr add 192.168.x.x/24 dev enp0s3`
+| _Optional_: IP-Adresse eines Interfaces ändern
+| `ip addr del 192.168.x.x/22 dev enp0s3` und `ip addr add 192.168.x.x/22 dev enp0s3`
 | Interface hat neue IP-Adresse und ist mit dieser pingbar
 
 | Routen anzeigen
@@ -48,11 +56,11 @@
 | Liste der Routen mit Default-Route bzw. Route für die IP-Adresse
 
 | Route löschen
-| `ip route del 192.168.x.x/24`, `ip route get 192.168.x.x`
-| Route ist gelöscht, Route für IP-Adresse ist Default-Route, IP-Adresse ist erst nach einer Redirect-Nachricht pingbar
+| `ip route del 192.168.0.0/22`, `ip route get 192.168.x.x`
+| Route ist gelöscht, Route für IP-Adresse ist Default-Route, IP-Adresse ist nicht mehr (MVHS) / erst nach einer Redirect-Nachricht pingbar (zuhause), Ziel-MAC-Adresse ist MAC-Adresse des Default Gateways
 
 | Route wieder anlegen
-| `ip route add 192.168.x.x/24`, `ip route get 192.168.x.x`
+| `ip route add 192.168.0.0/22 dev enp0s3`, `ip route get 192.168.x.x`
 | Route ist wieder vorhanden, Route für IP-Adresse zeigt wieder auf das richtige Interface, IP-Adresse ist sofort pingbar
 |===
 
@@ -109,10 +117,10 @@ a|
 | nur www.heise.de hat eine IPv6-Adresse, unterschiedliche TTLs
 
 | Reverse Lookup
-| `dig -t PTR 4.4.8.8.in-addr.arpa` bzw. `dig -x 8.8.4.4`
+| `dig -x 8.8.4.4` bzw. `dig -t PTR 4.4.8.8.in-addr.arpa`
 | gibt den Namen dns.google zurück
 
-| Service Discovery
+| _Optional_: Service Discovery
 | `dig -t SRV _http._tcp.dns-sd.org`
 | gibt Namen des Hosts zurück, der den Dienst _http_ in der Domäne .dns-sd.org anbietet (= Web Server)
 
@@ -186,7 +194,7 @@ a|
 | `curl -v -H 'User-Agent: my-agent/1.0' http://192.168.x.x:8080/get` und `curl -v -H 'X-My-Header: bla' http://192.168.x.x:8080/get`
 | Gesetzte Header werden zurückgegeben
 
-| Anfrage mit Query-String
+| _Optional_: Anfrage mit Query-String
 | `curl -v 'http://192.168.x.x:8080/get?abc=123&xyz=456'`
 | Argumente im Query-String (`abc` und `xyz`) werden zurückgegeben
 
@@ -200,7 +208,7 @@ a|
 * Status-Code 401 (Unauthorized), Header `WWW-Authenticate` enthält den Wert `Basic` => Authentifizierung mit Benutzer / Passwort möglich
 * Status-Code 200 (OK)
 
-| Weiterleitung zu einer anderen URL
+| _Optional_: Weiterleitung zu einer anderen URL
 | `curl -v -L 'http://192.168.x.x:8080/redirect-to?url=http%3A%2F%2F192.168.x.x%3A8080%2Fget&status_code=302'` (die Ziel-URL wird als Parameter URL-codiert angegeben)
 | Server antwortet mit Status-Code 302, der Header `Location` enthält die Ziel-URL, `curl` folgt wegen der Option `-L` der Weiterleitung
 
