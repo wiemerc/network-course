@@ -19,16 +19,16 @@
 |===
 | Aktion | Befehl | Ergebnisse
 
+| MAC- und IP-Adresse anzeigen
+| `ip addr` bzw. `ipconfig /all` auf Windows
+| MAC- und IP-Adresse
+
 | ARP-Cache leeren und anzeigen
 | `ip neigh flush all` und `ip neigh`
 | kein Eintrag für Host vorhanden
 
-| MAC- und IP-Adresse anzeigen
-| `ip addr`
-| MAC- und IP-Adresse
-
 | Host anpingen
-| `ping -c3 192.168.x.x`
+| Verkehr mit Wireshark mitschneiden und `ping -c3 192.168.x.x`
 | 1x ARP Request / Reply, 3x ICMP Echo Request / Reply, Requests kommen von der MAC- bzw. IP-Adresse des Interfaces (evtl. zweiter ARP Request mit der MAC-Adresse des Kurs-Rechners), Eintrag im Cache
 |===
 

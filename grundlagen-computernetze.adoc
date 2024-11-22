@@ -26,9 +26,9 @@
 <<<
 == Aufbau des Kurses / Vorkenntnisse
 [.step]
-* Grundlagen und Umgang mit Tools für das Troubleshooting
+* Grundlagen und Umgang mit Tools für das Troubleshooting => Einstieg in das Thema
 * Fokus auf lokale Netze (LANs / WLANs) und das Internet
-* Theorie und praktische Übungen mit VMs
+* Theorie und praktische Übungen mit einer VM
 * Voraussetzungen:
 [.step]
 ** Sicherer Umgang mit einem Windows-PC
@@ -52,8 +52,8 @@
 [.step]
 * Ausbildung zum Kommunikationselektroniker und Nachrichtentechnik-Studium
 * IT-Allrounder mit 30 Jahren Berufserfahrung
-* arbeite bei der Allianz Technology im Bereich Monitoring / Log Management
 * sehr viel Erfahrung im Netzwerkbereich, unter anderem langjährige Tätigkeit im Netzbetrieb bei Telefonica
+* arbeite bei der Allianz Technology im Bereich Cloud-Infrastruktur
 // TODO: Andere Kurse erwähnen?
 
 
@@ -63,7 +63,7 @@
 * ermöglicht den Austausch von Daten zwischen _Hosts_ oder _Endsystemen_ (z. B. Desktop PC, Laptop, Server, Smartphone)
 * verbindet diese Systeme über _Links_, _Switches_ und _Router_ miteinander
 * stellt Dienste für verteilte Anwendungen bereit, z. B. Web Browser und Web Server
-* arbeitet entweder oder leitungs- oder *paket*vermittelt
+* arbeitet entweder oder leitungs- oder **paket**vermittelt
 * verwendet _Protokolle_ (z. B. Ethernet, IP, TCP), um Daten auszutauschen
 
 
@@ -72,14 +72,14 @@
 [.step]
 * Leitungsvermittlung
 [.step]
-** Verbindung ("Leitung") für die Datenübertragung wird zwischen Kommunikationspartnern auf- und wieder abgebaut.
+** Verbindung (elektrisch, optisch oder durch elektromagnetische Wellen) = "Leitung" zwischen Kommunikationspartnern wird für die Datenübertragung auf- und wieder abgebaut.
 ** Verbindung steht exklusiv und mit garantierter Bandbreite zur Verfügung (auch wenn keine Daten übertragen werden).
 ** Beispiel: Klassisches Telefonnetz (analog oder ISDN)
 * Paketvermittlung
 [.step]
 ** Daten werden in kleine Einheiten = Pakete aufgeteilt und unabhängig voneinander übertragen.
-** Pakete zwischen den gleichen Kommunikationspartnern können unterschiedliche Wege durch das Netz nehmen => Latenz kann variieren.
-** Alle Hosts teilen sich die verfügbare Bandbreite.
+** Pakete zwischen den gleichen Kommunikationspartnern können unterschiedliche Wege durch das Netz nehmen => möglicherweise unterschiedliche Laufzeit, Pakete können sich "überholen".
+** Alle Hosts / Netzelemente teilen sich die verfügbare Bandbreite.
 ** Beispiel: Internet
 
 <<<
@@ -102,14 +102,17 @@
 == Was ist das Internet?
 [cols="a,a", frame=none, grid=none]
 |===
-| image::overview-internet.svg[width=400, align="left"]
+|
+--
+image::overview-internet.svg[width=400, align="left"]
 [.small]#Quelle: _Computer Networking: A Top-Down Approach_#
+--
 
 |
 --
 [.step]
 * ist ein Netz von gleichberechtigten Netzen
-* keine zentrale Komponenten, (fast) keine zentrale Verwaltung
+* (fast) keine zentrale Komponenten, (fast) keine zentrale Verwaltung
 * ist teilweise sternförmig, teilweise teilvermascht aufgebaut
 * ist paketvermittelt und verwendet die Protokolle IP, UDP und TCP
 --
@@ -146,6 +149,7 @@ image::coffee-order-protocol.svg[width=600, align="center"]
 [.step]
 * Um die Komplexität beherrschbar zu machen werden Netze üblicherweise in Schichten beschrieben und entwickelt, Protokolle sind bestimmten Schichten zugeordnet.
 * Jede Schicht hat eine bestimmte Aufgabe, stellt der darüberliegenden Schicht Dienste zur Verfügung und nutzt Dienste der darunterliegenden Schicht => kann unabhängig von den anderen Schichten betrachtet werden.
+* unterschiedliche Einheiten der Daten (Bits, Frames, Pakete...) und unterschiedliche beteiligte Systeme
 * Protokolle in verschiedenen Schichten bilden zusammen einen _Protokollstapel_ (_Protocol Stack_).
 * Zwei gängige Modelle: OSI (7 Schichten) und TCP/IP (4 Schichten)
 * Nicht alle Übertragungstechniken / Protokolle übernehmen alle Aufgaben, die in den Modellen vorgesehen sind.
@@ -156,33 +160,34 @@ image::coffee-order-protocol.svg[width=600, align="center"]
 |===
 | Schicht | Beispiele für Übertragungstechniken / Protokolle
 
-| Netzzugangsschicht | Ethernet, WLAN, Mobilfunk
-| Internetschicht | IP, ICMP, IGMP
-| Transportschicht | UDP, TCP, TLS
 | Anwendungsschicht | HTTP, DNS
+| Transportschicht | UDP, TCP, TLS
+| Internetschicht | IP, ICMP, IGMP
+| Netzzugangsschicht | Ethernet, WLAN, Mobilfunk
 |===
 
 
 <<<
 == Schichtenmodell: Netzzugangsschicht (Link Layer)
 [.step]
-* überträgt Daten zwischen _physisch_ verbundenen _Nodes_ (Netzelementen) (z. B. PC und Ethernet-Switch, Laptop und WLAN-Router oder Smartphone und Mobilfunk-Basisstation)
+* überträgt Daten zwischen **physisch** verbundenen _Nodes_ (Netzelementen) (z. B. PC und Ethernet-Switch, Laptop und WLAN-Router oder Smartphone und Mobilfunk-Basisstation), denen **Hardware**-Adressen zugeordnet sind
 * besteht aus _Bitübertragungsschicht_ (1) und _Sicherungsschicht_ (2) im OSI-Modell
-* grösstenteils in Hardware implementiert (Netzwerkkarte, Switch)
+* grösstenteils in Hardware / Firmware implementiert (Netzwerkkarte, Switch)
 * Aufgaben:
 [.step]
 ** Übertragen von einzelnen _Bits_
-** Fehlererkennung und -korrektur (z. B. durch Prüfsummen oder CRC)
+** _Optional_: Fehlererkennung und -korrektur (z. B. durch Prüfsummen)
 ** Aufteilen des Bitstroms in _Frames_ (Rahmen)
 ** Steuerung des Zugriffs auf das Übertragungsmedium (bei drahtlosen Netzen und Bustopologien)
-** Flusssteuerung
+** _Optional_: Flusssteuerung
 
 
 <<<
 == Schichtenmodell: Internetschicht (Internet Layer)
 [.step]
-* überträgt Daten zwischen zwei _Hosts_ (Endsystemen),  denen Adressen zugeordnet sind
+* überträgt Daten zwischen zwei _Hosts_ (Endsystemen),  denen **Netzwerk**-Adressen zugeordnet sind
 * entspricht der _Vermittlungsschicht_ (3) im OSI-Modell
+* im Betriebssystem implementiert
 * Aufgaben:
 [.step]
 ** Übertragen einzelner _Pakete_
@@ -192,12 +197,24 @@ image::coffee-order-protocol.svg[width=600, align="center"]
 
 <<<
 == Schichtenmodell: Transportschicht (Transport Layer)
+[.step]
+* überträgt Daten zwischen zwei _Anwendungen_, z. B. zwischen Web Browser und Web Server
+* entspricht der Transportschicht im OSI-Modell
+* im Betriebssystem implementiert
+* Aufgaben:
+[.step]
+** Übertragen einzelner _Segmente_ (TCP) oder _Datagramme_ (UDP)
+** Multi- und Demultiplexen der Daten von verschiedenen Anwendungen
+
+
+<<<
+== Schichtenmodell: Transportschicht - Aufgaben bei verbindungsorientierten Protokollen wie TCP
 [cols="a,a", frame=none, grid=none]
 |===
 |
 --
 [.step]
-* überträgt Daten zwischen zwei _logisch_ verbundenen _Anwendungen_, z. B. zwischen Web Browser und Web Server
+* Auf- und Abbau einer logischen Verbindung
 +
 image::logical-conn.svg[width=400, align="center"]
 [.small]#Quelle: _Computer Networking: A Top-Down Approach_#
@@ -206,14 +223,9 @@ image::logical-conn.svg[width=400, align="center"]
 |
 --
 [.step]
-* Aufgaben:
-[.step]
-** Auf- und Abbau der logischen Verbindung
-** Netzwerksicht: Übertragen einzelner _Segmente_ (TCP) oder _Datagramme_ (UDP)
-** Anwendungssicht: Gesicherte Übertragung eines Datenstroms (durch Bestätigung empfangener Daten und ggf. erneutes Versenden)
-** Aufteilen des Datenstroms in Segmente
-** Flusssteuerung
-** Multi- und Demultiplexen der Daten von verschiedenen Anwendungen
+* Übertragung eines Datenstroms (Anwendungssicht), Aufteilen des Datenstroms in Segmente (Netzwerksicht)
+* _Optional_: Gesicherte Übertragung (durch Bestätigung empfangener Daten und ggf. erneutes Versenden)
+* _Optional_: Flusssteuerung
 --
 |===
 
@@ -222,13 +234,14 @@ image::logical-conn.svg[width=400, align="center"]
 == Schichtenmodell: Anwendungsschicht (Application Layer)
 [.step]
 * überträgt _anwendungsspezifische_ Daten zwischen zwei Anwendungen (z. B. Webseiten zwischen einen Web Server und einem Web Browser)
-* besteht aus Sitzungs-, Darstellungs- und Anwendungsschicht im OSI-Modell (Schichten 5 bis 7)
+* besteht aus _Sitzungs-_, _Darstellungs-_ und Anwendungsschicht im OSI-Modell (Schichten 5 bis 7)
+* teilweise im Betriebssystem, teilweise in den Anwendungen implementiert
 * Aufgaben:
 [.step]
 ** Bereitstellen einer _Programmierschnittstelle_ (API) für Anwendungen (z. B. die Socket API)
-** Anwendungsspezifische Codierung und Decodierung der zu übertragenden Daten
-** Verschlüsselung
-** Authentifizierung (z. B. von Client und Server)
+** Anwendungsspezifische Codierung und Decodierung der zu übertragenden Daten (z. B. HTTP)
+** _Optional_: Verschlüsselung (z. B. TLS)
+** _Optional_: Authentifizierung (z. B. Bestätigung der Identität des Servers bei TLS)
 
 
 <<<
@@ -242,6 +255,7 @@ image::logical-conn.svg[width=400, align="center"]
 ** Bandbreite ist von der Anzahl der Spuren (= Kanäle) und der Länge der LKWs (= Dauer eines Bits) abhängig.
 * _Durchsatz_ = die zu einem bestimmten Zeitpunkt tatsächlich genutzte Bandbreite
 * Analogie: Tatsächliche Anzahl der LKWs, die die Brücke pro Zeiteinheit passieren
+* Grosse Bandbreite ist wichtig, um grosse Datenmengen schnell übertragen zu können, z. B. bei Downloads.
 
 
 <<<
@@ -249,10 +263,11 @@ image::logical-conn.svg[width=400, align="center"]
 [.step]
 * _Latenz_ = Zeit, die eine Dateneinheit (Bit, Frame, Paket) braucht, um zwischen zwei Netzelementen übertragen zu werden, gemessen z. B. in Milli- oder Mikrosekunden
 * Analogie: Zeit, die ein LKW für den Weg zwischen zwei Städten braucht, abhängig von der Entfernung, seiner Geschwindigkeit und der Dauer notwendiger Zwischenstopps, z. B. an Tankstellen oder Mautstationen (= Netzelemente auf dem Weg, z. B. Switches oder Router)
+* Niedrige Latenz ist wichtig für interaktive Anwendungen, z. B. Spiele.
 
 
 <<<
-== Übung: Einrichten der VMs
+== Übung: Einrichten der VM
 
 
 <<<
@@ -309,8 +324,8 @@ image::ethernet-frame.svg[width=900, align="center"]
 * Ethernet war ursprünglich eine Bustopologie (Netzelemente hingen "aufgereiht" an einem Kabel), heute existiert praktisch nur noch _Switched Ethernet_.
 * Netzelemente sind Punkt zu Punkt mit einem Switch verbunden, ein _Switch Port_ pro Netzelement => Sterntopologie.
 * Switches leiten Frames von dem Switch Port des Absenders an den Switch Port des Empfängers (Unicast-Adresse) bzw. an alle anderen Switch Ports (Broadcast-Adresse) weiter.
-* Alle an einen Switch angeschlossenen Netzelemente bilden eine _Broadcast-Domäne_.
 * Switches "lernen" die MAC-Adressen der angeschlossenen Netzelemente durch Beobachten des Verkehrs, keine manuelle Konfiguration notwendig.
+* Alle an einen Switch angeschlossenen Netzelemente bilden eine _Broadcast-Domäne_.
 
 
 <<<
@@ -345,7 +360,7 @@ image::hierarchical-network.svg[width=900, align="center"]
 <<<
 == Address Resolution Protocol (ARP)
 [.step]
-* ermittelt Schicht-2-Adressen (üblicherweise MAC-Adressen) zu Schicht-3-Adressen (üblicherweise IP-Adressen) innerhalb eines Subnetzes (einer Broadcast-Domäne) => Bindeglied zwischen Ethernet / WLAN und IP
+* Bindeglied zwischen Ethernet / WLAN auf der einen und IP auf der anderen Seite => ermittelt Hardware-Adressen (üblicherweise MAC-Adressen) zu Netzwerk-Adressen (üblicherweise IP-Adressen) innerhalb eines Subnetzes (einer Broadcast-Domäne)
 * wird benötigt, um IP-Pakete in Ethernet- / WLAN-Frames verpackt an einen Empfänger senden zu können
 * sendet Anfragen per Ethernet- / WLAN-Broadcast an alle Netzelemente innerhalb eines Subnetzes, Netzelement mit der gesuchten IP-Adresse antwortet mit seiner MAC-Adresse (per Unicast)
 * Zuordnung wird in einem Cache gespeichert (standardmässig für 15 - 45 Sekunden)
@@ -370,12 +385,12 @@ image::net-link-layer.svg[width=1600, align="center"]
 
 
 <<<
-== Übung: Arbeiten mit Wireshark, `arping`
+== Übung: Arbeiten mit Wireshark, `ping`
 [cols="a,a", frame=none, grid=none]
 |===
 |
 --
-image::test-network.svg[width=800, align="center"]
+image::test-network.svg[width=800, align="center", frame="none"]
 --
 
 |
@@ -394,7 +409,7 @@ image::test-network.svg[width=800, align="center"]
 <<<
 == Internet Protocol (IP)
 [.step]
-* überträgt Daten als Pakete zwischen den Endpunkten (Systemen) einer Kommunikation (z. B. Laptop und Server) mit Hilfe von _Routern_
+* überträgt Daten als Pakete zwischen den *Endpunkten* (Systemen) einer Kommunikation (z. B. Laptop und Server), auch _Hosts_ genannt, mit Hilfe von _Routern_
 * verwendet für die Adressierung _IP-Adressen_
 * wird sowohl in LANs als auch in WANs (DSL, Netzbetreiber) und für alle Arten von Daten (auch Audio und Video) eingesetzt => heute *das* universelle Schicht-3-Protokoll
 * zwei verschiedene Versionen, die parallel verwendet werden: https://datatracker.ietf.org/doc/html/rfc791[IPv4] und https://datatracker.ietf.org/doc/html/rfc8200[IPv6]
@@ -503,8 +518,8 @@ image::ipv4-header.svg[width=800, align="center"]
 [.step]
 * _Time-to-live_ (TTL): "Lebensdauer" des Pakets, maximale Anzahl der _Hops_ = Netzelemente / Systeme (z. B. Router) auf dem Weg zum Ziel
 [.step]
-** wird von jedem Router auf dem Weg zum Ziel um 1 erniedrigt
-** ist der Wert 0 wird das Paket verworfen
+** wird von jedem Hop auf dem Weg zum Ziel um 1 erniedrigt
+** ist der Wert 0 wird das Paket verworfen (mit einer ICMP-Fehlermeldung)
 ** sorgt dafür, dass Pakete bei fehlerhaftem Routing (Kreisrouting) nicht endlos im Netz zirkulieren
 * _Type of service_ (TOS): besteht aus zwei Teilen
 [.step]
@@ -527,16 +542,16 @@ image::ipv6-header.svg[width=900, align="center"]
 
 
 <<<
-== IP: Grösse eines Pakets, Maximum Transmission Unit (MTU)
+== IP: Maximale Grösse eines Pakets, Maximum Transmission Unit (MTU)
 image::ethernet-ip-mtu.svg[width=1200, align="center"]
 
 [.step]
-* Felder _Datagram length_ (IPv4) bzw. _Payload length_ (IPv6) geben die Grösse eines IP-Pakets mit bzw. ohne den Header an => Pakete können maximal 65535 Bytes = 64KB bzw. 64KB + 40 Bytes gross sein.
-* MTU ist die maximale Grösse eines IP-Pakets (einschliesslich des Headers), das über eine Netzwerkschnittstelle in einem Frame übertragen werden kann (bei Ethernet üblicherweise 1500 Bytes).
+* Theoretisch: Felder _Datagram length_ (IPv4) bzw. _Payload length_ (IPv6) geben die Grösse eines IP-Pakets mit bzw. ohne den Header an => Pakete können maximal 65535 Bytes = 64KB bzw. 64KB + 40 Bytes gross sein.
+* Praktisch: MTU ist die maximale Grösse eines IP-Pakets (einschliesslich des Headers), das über eine Netzwerkschnittstelle in einem Frame übertragen werden kann (bei Ethernet üblicherweise 1500 Bytes).
 
 
 <<<
-== IP: Fragmentierung
+== _Optional_: IP: Fragmentierung
 [.step]
 * Bei IPv4 können Pakete grösser als die MTU in mehrere kleinere Pakete aufgeteilt = _fragmentiert_ werden (wenn sie nicht in den Optionen das Flag _Don't Fragment_ gesetzt haben).
 * Betriebssystem kann mit Hilfe von ICMP-Nachrichten die sogenannte _Path MTU_ = kleinste MTU aller Teilpfade auf dem Weg zum Ziel bestimmen.
@@ -561,7 +576,7 @@ image::ethernet-ip-mtu.svg[width=1200, align="center"]
 [.step]
 * dient zur Übertragung von Verwaltungsinformationen und Fehlermeldungen
 * Nachrichten werden durch _Type_ und _Code_ am Anfang der Nachricht unterschieden, der Rest der Nachricht ist davon abhängig.
-* Fehlermeldungen werden an den Absender des zugehörigen IP-Pakets (das den Fehler verursacht hat) gesendet und enthalten dessen IP-Header und die ersten 8 Bytes des UDP- oder TCP-Headers.
+* Fehlermeldungen werden an den Absender des zugehörigen IP-Pakets (das den Fehler verursacht hat) gesendet (und enthalten dessen IP-Header und die ersten 8 Bytes des UDP- oder TCP-Headers).
 
 
 <<<
@@ -637,7 +652,7 @@ image::net-internet-layer.svg[width=1600, align="center"]
 <<<
 == UDP
 [.step]
-* ermöglicht einen ungesicherten Austausch von Nachrichten oder _Datagrammen_ zwischen Anwendungen auf (normalerweise) verschiedenen Hosts
+* ermöglicht einen ungesicherten Austausch von Nachrichten oder _Datagrammen_ zwischen *Anwendungen* auf (normalerweise) verschiedenen Hosts
 * keine Bestätigung empfangener Nachrichten oder wiederholte Übertragung (_Fire and forget_), fehlerhaft übertragene Daten werden normalerweise durch eine Prüfsumme erkannt 
 * Anwendungen werden durch _Portnummern_ eindeutig identifiziert => mehrere Anwendungen auf einem Host können gleichzeitig UDP nutzen.
 * sinnvoll wenn der Verlust einzelner Nachrichten / Datagramme nicht kritisch ist, die sichere Übertragung durch ein darüber liegendes Protokoll sichergestellt wird oder für Multicast (weil keine Verbindung aufgebaut werden muss)
@@ -681,10 +696,11 @@ image::udp-header.svg[width=600, align="center"]
 == DNS (1)
 [.step]
 * ist eine über das Internet verteilte Datenbank mit der Zuordnung von Hostnamen / Domänen zu IP-Adressen (_Namensauflösung_) und anderen Informationen
-* besteht aus Clients = Software-Bibliothek auf jedem Host und (verschiedenen Arten von) Servern
-* Namen sind _hierarchisch_ aufgebaut mit
+* Domäne = Bereich im Internet, z. B. Internet in einem Land, Netz einer Firma / Organisation
+* besteht aus Clients = Software-Bibliothek auf jedem Host (Teil des Betriebssystems) und (verschiedenen Arten von) Servern
+* Namen sind _hierarchisch_ (mehrere Ebenen, Baumstruktur) aufgebaut mit
 [.step]
-** einer (namenlosen) _Root_-Domäne
+** einer (namenlosen) _Root_-Domäne (das ganze Internet)
 ** _Top-Level_-Domänen (TLDs) wie .de oder .com
 ** einer Domäne pro Firma / Organisation wie z. B. bayern.de
 ** ggf. weiteren Subdomänen wie z. B. stmd.bayern.de
@@ -693,6 +709,7 @@ image::udp-header.svg[width=600, align="center"]
 
 <<<
 == DNS (2)
+[.step]
 * Für jede Domäne sind ein oder mehrere _Name Server_ verantwortlich, um Anfragen zu beantworten, die sogenannten _massgeblichen_ oder _authoritative_ Server.
 * Zusätzlich besitzen Firmen / Organisationen / Internet Service Provider Name Server, die sogenannten _Resolver_, die Anfragen für die Clients ausführen.
 * Standard: https://datatracker.ietf.org/doc/html/rfc1035[RFC 1035]
@@ -704,7 +721,7 @@ image::udp-header.svg[width=600, align="center"]
 [.step]
 * Namen müssen mit allen Domänen in *aufsteigender* Reihenfolge angegeben werden, sogenannte _vollqualifizierte_ Namen (_Fully Qualified Domain Names_ (FQDNs)), z. B. www.stmd.bayern.de.
 * Name Server müssen nacheinander in *absteigender* Reihenfolge angefragt werden, beginnend bei einem Root-Server (13 IP-Adressen, mehrere Hundert Server).
-* Alle Name Server bis auf den letzten antworten (wenn sie den Namen kennen) mit den Namen und IP-Adressen der Name Server, die für die entsprechende Domäne zuständig sind, der letzte antwortet mit der / den IP-Adresse(n) des Hosts / der Domäne.
+* Alle Name Server bis auf den letzten antworten (wenn sie den Namen kennen) mit den Namen und IP-Adressen der Name Server, die für die entsprechende Domäne zuständig sind, der letzte antwortet mit der / den IP-Adresse(n) des Hosts / der Domäne => siehe nächste Folie.
 * Ein Client oder Resolver kann entweder die notwendigen Anfragen alle selber stellen (_iterativ_) oder den angefragten Server "beauftragen", die weiteren Anfragen für ihn durchzuführen (_rekursiv_), Clients arbeiten normalerweise rekursiv, Resolver iterativ.
 * Sowohl Clients (im Betriebssystem und / oder in Anwendungen wie Browsern) als auch Server haben einen Cache, um die Anzahl der Anfragen zu reduzieren. Lebensdauer (TTL, üblicherweise Stunden oder Tage) in den Antworten gibt an, wie lange Antworten im Cache verbleiben.
 
@@ -852,7 +869,7 @@ image::tcp-header.svg[width=700, align="center"]
 == TCP: Verbindungsaufbau (Handshake)
 [.step]
 * dient zur Synchronisation der Sequenznummern (Austausch der Startwerte) => Segmente mit gesetztem SYN-Flag
-* Betriebssystem speichert beim Verbindungsaufbau Verwaltungsinformationen (Sequenznummern und Zustand) für diese Verbindung (identifiziert durch das Tupel mit den IP-Adressen und Portnummern).
+* Betriebssystem speichert beim Verbindungsaufbau Verwaltungsinformationen (Sequenznummern und Zustand) für diese Verbindung (identifiziert durch das Tupel mit den IP-Adressen und Portnummern) => Verbindungen belegen Speicher, maximale Anzahl offener Verbindungen
 * Ablauf:
 +
 // TODO: Zustände hinzufügen?
@@ -974,7 +991,7 @@ image::net-transport-layer.svg[width=1600, align="center"]
 [.step]
 * Kommandozeilentool zum Testen von und Fehlersuche in Netzwerken
 * kann sich mit beliebigen UDP- und TCP-Ports verbinden und kann als Server gestartet werden
-* liest Daten von der Standardeingabe und sendet sie über UDP oder TCP und schreibt empfangene Daten auf die Standardausgabe
+* liest Daten von der Standardeingabe (Terminal) und sendet sie über UDP oder TCP und schreibt empfangene Daten auf die Standardausgabe (Terminal)
 * nützlich unter anderem zum Testen, ob eine Verbindung zu einem bestimmten Port möglich ist (oder z. B. von einer Firewall blockiert wird)
 
 
@@ -989,7 +1006,7 @@ image::net-transport-layer.svg[width=1600, align="center"]
 <<<
 == Hypertext Transfer Protocol (HTTP)
 [.step]
-* ist das Transportprotokoll für Webseiten, -anwendungen und -dienste und die Basis für das Web
+* ist **das** Transportprotokoll für Webseiten, -anwendungen und -dienste und die Basis für das Web
 * kann sowohl Text als auch beliebige binäre Daten (Audio, Video, Programme...) übertragen
 * basiert auf TCP (unverschlüsselt) oder TLS bzw. QUIC (verschlüsselt, wird dann als HTTPS bezeichnet)
 * zur Zeit (April 2024) zwei verbreitete Version: 1.1 (https://datatracker.ietf.org/doc/html/rfc9112[RFC 9112]) und 2 (https://datatracker.ietf.org/doc/html/rfc9113[RFC 9113])
@@ -1049,9 +1066,9 @@ image::url-syntax.svg[width=1800, align="center"]
 * optional Benutzer und Passwort für die Authentifizierung (Alternative: `Authorization`-Header)
 * Host = Domäne oder Server, kann ein Name oder eine IP-Adresse sein
 * optional eine Portnummer (Standard: HTTP = 80, HTTPS = 443)
-* Pfad zu der Ressource
+* Pfad zu der Ressource, beginnt mit einem Schrägstrich
 * optional ein _Fragment_ = Abschnitt einer Webseite
-* optional ein _Query String_ = Liste von Parametern als Schlüssel-Wert-Paare
+* optional ein _Query String_ = Liste von Parametern als Schlüssel-Wert-Paare, beginnt mit einem Fragezeichen, Parameter werden durch & getrennt
 
 
 <<<
@@ -1081,7 +1098,7 @@ image::url-syntax.svg[width=1800, align="center"]
 | Name | Verwendung
 
 | `User-Agent` | String, der den Typ des Clients, also z. B. den Browser identifiziert, z. B. `Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0`
-| `Content-Type` | Typ des Inhalts einer Anfrage oder Antwort (https://en.wikipedia.org/wiki/Media_type[_MIME Type_]), z. B. `text/html` bei einer Webseite oder `application/json` bei einer REST-Schnittstelle
+| `Content-Type` | Typ des Inhalts einer Anfrage oder Antwort (https://en.wikipedia.org/wiki/Media_type[_MIME Type_]), z. B. `text/html` bei einer Webseite oder `image/jpeg` bei einem Bild
 | `Accept` | Typ(en) des Inhalts, den / die der Client akzeptiert, siehe auch Content-Type
 |===
 
@@ -1156,7 +1173,7 @@ Vollständige Liste: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
 == HTTP: Cookies
 [.step]
 * sind zusätzliche Daten (nur Text), die zwischen Client und Server ausgetauscht und auf Client-Seite gespeichert werden
-* werden benutzt, um einen Client eindeutig zu identifizieren, z. B. beim Einloggen in eine Webanwendung, oder Informationen zu einem Client zu speichern, z. B. für Warenkörbe von Webshops (was beim zustandslosen HTTP sonst nicht möglich wäre)
+* werden benutzt, um einen Client eindeutig zu identifizieren, z. B. beim Einloggen in eine Webanwendung, oder Informationen zu einem Client zu speichern, z. B. Einstellungen wie die Sprache (was beim zustandslosen HTTP sonst nicht möglich wäre)
 * werden beim ersten Aufruf einer Webseite vom Server an den Client und anschliessend bei allen Aufrufen von Seiten *in der gleichen Domäne* vom Client an den Server gesendet
 * Daten werden mit Hilfe der Header `Cookie` (Client -> Server) und `Set-Cookie` (Server -> Client) ausgetauscht und üblicherweise von einem Browser dauerhaft gespeichert.
 * können ein Ablaufdatum und weitere Attribute besitzen
@@ -1169,6 +1186,7 @@ Vollständige Liste: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
 // Kunde -> Browser: ruft Webseite des Webshops auf
 // Browser -> Server: GET / HTTP/1.1\n...
 // Server -> Browser: HTTP/1.1 200 OK\n...\n**Set-Cookie: Session-Id=abc123**
+// Browser -> Browser: Cookie wird abgespeichert
 // Kunde -> Browser: ruft verschiedene Seiten auf
 // Browser -> Server: GET /... HTTP/1.1\n...\n**Cookie: Session-Id=abc123**
 // Server -> Browser: HTTP/1.1 200 OK\n...
@@ -1212,18 +1230,18 @@ image::cookies-example.svg[width=1200, align="center"]
 
 
 <<<
-== Übung: `curl`, Browser-Konsole
+== Übung: `curl`, Browser-Tools
 
 
 <<<
 == HTTP: Proxies (1)
 [.step]
-* sind Systeme im Netz einer Firma / Organisation oder eines Internetanbieters, die
+* sind Systeme im Netz einer Firma / Organisation oder eines Internetanbieters / Netzbetreibers, die
 [.step]
 ** häufig aufgerufene Ressourcen zwischenspeichern (Caching)
 ** den Zugriff filtern (erlaubte / verbotene URLs, Virenscanner...)
 ** alle Zugriffe loggen
-* senden stellvertretend für den Client Anfragen an den Server (HTTP, wenn sich die angefragte Seite nicht im Cache befindet) und senden die Antwort an den Client oder bauen eine TCP-Verbindung zu dem Server auf (HTTPS, mit der CONNECT-Methode), die der Client dann nutzt
+* senden stellvertretend für den Client Anfragen an den Server (HTTP, wenn sich die angefragte Ressource nicht im Cache befindet) und senden die Antwort an den Client oder bauen eine TCP-Verbindung zu dem Server auf (HTTPS, mit der CONNECT-Methode), die der Client dann nutzt
 
 
 <<<
@@ -1270,7 +1288,7 @@ image::https-conn-via-proxy.svg[width=400, align="left"]
 [.step]
 * müssen entweder auf den Clients konfiguriert werden oder der gesamte HTTP(S)-Verkehr wird auf IP-Ebene an einen _transparenten_ Proxy weitergeleitet
 * Wenn die Clients von einer Firma / Organisation verwaltet werden kann ein Proxy auch HTTPS-Verbindungen "aufbrechen" (mit Hilfe eines eigenen Root-Zertifikats) und die Daten sehen.
-* Erweiterung (als Dienstleistung für Content-Anbieter): _Content Delivery Networks_ (CDNs), z. B. Akamai oder Cloudflare
+* Proxies als Caches im Internet (als Dienstleistung für Firmen / Organisationen): _Content Delivery Networks_ (CDNs), z. B. Akamai oder Cloudflare
 
 
 <<<
@@ -1377,7 +1395,7 @@ image::asymmetric-encryption.svg[width=500, align="left"]
 <<<
 == TLS: Handshake
 [.step]
-* baut eine neue TLS-Verbindung auf (wie der Handshake bei TCP)
+* baut eine neue TLS-Verbindung **Ende zu Ende** (zwischen den Anwendungen) auf (wie der Handshake bei TCP)
 * Ziel: Austausch der Schlüssel für die symmetrische Verschlüsselung und die Berechnung der MACs
 * Schritte beim Handshake:
 [.step]
