@@ -245,6 +245,12 @@ image::logical-conn.svg[width=400, align="center"]
 
 
 <<<
+== Schichtenmodell: Welche Schichten sind auf welchen Netzelementen beteiligt?
+image::network-elements-layers.svg[width=1200, align="center"]
+[.small]#Quelle: _Computer Networking: A Top-Down Approach_#
+
+
+<<<
 == Bandbreite, Durchsatz, Latenz (1)
 [.step]
 * Bandbreite = maximal mögliche Datenmenge, die pro Zeiteinheit übertragen werden kann, gemessen z. B. in MBit/s
@@ -634,6 +640,7 @@ image::ethernet-ip-mtu.svg[width=1200, align="center"]
 
 <<<
 == Zusammenfassung Internetschicht
+// TODO: Verbindungen auf Netzzugangsschicht zwischen den Routern einzeichnen
 image::net-internet-layer.svg[width=1600, align="center"]
 
 
@@ -835,7 +842,7 @@ image::net-dns.svg[width=1600, align="center"]
 == TCP
 [.step]
 * stellt eine _logische_ Verbindung zwischen Anwendungen auf (normalerweise) verschiedenen Hosts her und ermöglicht eine sichere Datenübertragung über ein (möglicherweise) unsicheres Netz
-* Daten werden aus Sicht der Anwendungen als _Bytestrom_, aus Sicht des Netzes als einzelne _Segmente_ übertragen, Datenübertragung in beiden Richtungen möglich (vollduplex).
+* Daten werden aus Sicht der Anwendungen als _Bytestrom_, aus Sicht des Netzes als einzelne _Segmente_ übertragen, Datenübertragung in beiden Richtungen möglich (_vollduplex_).
 * nutzt Prüfsummen, _Sequenznummern_, Bestätigungen, Timeouts und wiederholte Übertragung (_Retransmits_), um die sichere Datenübertragung zu gewährleisten
 * Anwendungen werden durch _Portnummern_ eindeutig identifiziert => mehrere Verbindungen von / zu einem Host gleichzeitig möglich.
 * TCP-Verbindungen werden im Netz durch das _Tupel_ Quell-IP-Adresse, Quellport, Ziel-IP-Adresse und Zielport eindeutig identifiziert.
@@ -914,7 +921,7 @@ image::tcp-data-transfer-1.svg[width=600, align="center"]
 [.step]
 * Empfangene Segmente müssen vom Empfänger bestätigt werden (möglicherweise auch mehrere auf einmal, normalerweise mindestens jedes zweite Segment oder nach einer bestimmten Zeit) => Segmente mit gesetztem ACK-Flag (können ebenfalls Daten enthalten).
 * Sequenznummer in einem Segment ist die Nummer des ersten Bytes in diesem Segment.
-* Bestätigungsnummer (_Acknowledgement Number_) ist die Nummer des nächsten erwarteten Bytes = Sequenznummer + Anzahl der Bytes => alle vorherigen Bytes wurden empfangen.
+* Bestätigungsnummer (_Acknowledgement Number_) ist die Nummer des nächsten erwarteten Bytes = Sequenznummer des letzten empfangenen Segments + Anzahl der Bytes => alle vorherigen Bytes wurden empfangen.
 --
 |===
 
@@ -1172,8 +1179,8 @@ Vollständige Liste: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
 <<<
 == HTTP: Cookies
 [.step]
-* sind zusätzliche Daten (nur Text), die zwischen Client und Server ausgetauscht und auf Client-Seite gespeichert werden
-* werden benutzt, um einen Client eindeutig zu identifizieren, z. B. beim Einloggen in eine Webanwendung, oder Informationen zu einem Client zu speichern, z. B. Einstellungen wie die Sprache (was beim zustandslosen HTTP sonst nicht möglich wäre)
+* sind zusätzliche Daten (nur Text), die zwischen Client und Server ausgetauscht und auf **Client**-Seite gespeichert werden
+* werden benutzt, um einen Client eindeutig zu identifizieren, z. B. in eine Webanwendung, oder Informationen zu einem Client zu speichern, z. B. Einstellungen wie die Sprache (was beim zustandslosen HTTP sonst nicht möglich wäre)
 * werden beim ersten Aufruf einer Webseite vom Server an den Client und anschliessend bei allen Aufrufen von Seiten *in der gleichen Domäne* vom Client an den Server gesendet
 * Daten werden mit Hilfe der Header `Cookie` (Client -> Server) und `Set-Cookie` (Server -> Client) ausgetauscht und üblicherweise von einem Browser dauerhaft gespeichert.
 * können ein Ablaufdatum und weitere Attribute besitzen
@@ -1205,7 +1212,7 @@ image::cookies-example.svg[width=1200, align="center"]
 * Funktionsweise:
 [.step]
 ** In der eigentlich aufgerufenen Webseite befinden sich Links zu Ressourcen (z. B. Bilder) von Social-Media-Unternehmen (z. B. Facebook) oder Tracking-Anbietern.
-** Beim Laden der Seite werden diese vom Browser ebenfalls geladen. Dabei sendet der Browser jeweils das entsprechende Tracking-Cookie mit (das er z. B. durch das Einloggen in Facebook bekommen hat).
+** Beim Laden der Seite werden diese vom Browser ebenfalls geladen. Dabei sendet der Browser jeweils das entsprechende Tracking-Cookie mit (das er z. B. durch das Einloggen in Facebook bzw. durch den ersten Aufruf der Ressourcen bekommen hat).
 ** Social-Media-Unternehmen / Tracking-Anbieter kann den Benutzer durch das Cookie identifizieren und kennt (durch den `Referer`-Header) die ursprünglich aufgerufene Seite.
 * können von Browsern blockiert werden (teilweise standardmässig)
 * Gutes Video zu dem Thema: https://www.youtube.com/watch?v=QWw7Wd2gUJk
@@ -1241,7 +1248,10 @@ image::cookies-example.svg[width=1200, align="center"]
 ** häufig aufgerufene Ressourcen zwischenspeichern (Caching)
 ** den Zugriff filtern (erlaubte / verbotene URLs, Virenscanner...)
 ** alle Zugriffe loggen
-* senden stellvertretend für den Client Anfragen an den Server (HTTP, wenn sich die angefragte Ressource nicht im Cache befindet) und senden die Antwort an den Client oder bauen eine TCP-Verbindung zu dem Server auf (HTTPS, mit der CONNECT-Methode), die der Client dann nutzt
+* Funktionsweise:
+[.step]
+** HTTP: senden stellvertretend für den Client Anfragen an den Server (wenn sich die angefragte Ressource nicht im Cache befindet) und senden die Antwort an den Client
+** HTTPS: bauen eine TCP-Verbindung zu dem Server auf (einen _Tunnel_, mit der CONNECT-Methode), die der Client dann nutzt
 
 
 <<<
@@ -1287,7 +1297,8 @@ image::https-conn-via-proxy.svg[width=400, align="left"]
 == HTTP: Proxies (3)
 [.step]
 * müssen entweder auf den Clients konfiguriert werden oder der gesamte HTTP(S)-Verkehr wird auf IP-Ebene an einen _transparenten_ Proxy weitergeleitet
-* Wenn die Clients von einer Firma / Organisation verwaltet werden kann ein Proxy auch HTTPS-Verbindungen "aufbrechen" (mit Hilfe eines eigenen Root-Zertifikats) und die Daten sehen.
+* Bei HTTPS kann der Proxy im Normalfall die Daten, die zwischen Client und Server ausgetauscht werden, nicht sehen.
+* Wenn die Clients von einer Firma / Organisation verwaltet werden kann ein Proxy auch HTTPS-Verbindungen terminieren oder "aufbrechen" (mit Hilfe eines eigenen Root-Zertifikats) und die Daten doch sehen.
 * Proxies als Caches im Internet (als Dienstleistung für Firmen / Organisationen): _Content Delivery Networks_ (CDNs), z. B. Akamai oder Cloudflare
 
 
@@ -1387,8 +1398,9 @@ image::asymmetric-encryption.svg[width=500, align="left"]
 * CAs bestätigen,
 [.step]
 ** dass der Besitzer des öffentlichen Schlüssels auch den privaten Schlüssel besitzt,
-** er oder sie der Administrator für die Domäne / Webseite ist, für die das Zertifikat ausgestellt werden soll (er oder sie Änderungen vornehmen kann) => _Domain-Validated_-Zertifikat (kann auch automatisiert erfolgen, siehe z. B. https://letsencrypt.org/de/how-it-works/),
-** *optional* die tatsächliche Identität des Antragstellers (in der echten Welt, z. B. durch einen Ausweis) => _Individual-Validated_-, _Organization-Validated_- oder _Extended-Validation_-Zertifikat, siehe auch https://de.wikipedia.org/wiki/Zertifizierungsstelle_(Digitale_Zertifikate).
+** er oder sie der Administrator für die Domäne / Website ist, für die das Zertifikat ausgestellt werden soll (er oder sie Änderungen vornehmen kann) => _Domain-Validated_-Zertifikat (kann auch automatisiert erfolgen, siehe z. B. https://letsencrypt.org/de/how-it-works/),
+** *optional* die Identität des Antragstellers (durch einen Ausweis) => _Individual-Validated_-Zertifikat
+** *optional* die Identität der Firma / Organisation =>  _Organization-Validated_- oder _Extended-Validation_-Zertifikat, siehe auch https://de.wikipedia.org/wiki/Zertifizierungsstelle_(Digitale_Zertifikate)[].
 * Zusammenschluss von Browser-Herstellern und CAs (https://de.wikipedia.org/wiki/CA/Browser_Forum[_CA/Browser Forum_]) einigen sich auf Liste von vertrauenswürdigen CAs, Browser und Betriebssysteme werden mit deren Zertifikaten ausgeliefert.
 
 
@@ -1406,7 +1418,7 @@ image::asymmetric-encryption.svg[width=500, align="left"]
  
  
 <<<
-== _Optional_: Übung: Browser-Konsole / TLS-Verkehr mit Wireshark entschlüsseln
+== _Optional_: Übung: TLS-Verkehr mit Wireshark entschlüsseln
 Gutes Video dazu: https://www.youtube.com/watch?v=GMNOT1aZmD8
 
 
@@ -1433,8 +1445,8 @@ Gutes Video dazu: https://www.youtube.com/watch?v=GMNOT1aZmD8
 * zwei verschiedenen (textbasierte) Protokolle: _Simple Mail Transfer Protocol_ (https://datatracker.ietf.org/doc/html/rfc2476[SMTP]) zum Versenden, _Internet Message Access Protocol_ (https://datatracker.ietf.org/doc/html/rfc9051[IMAP]) zum Abrufen der Mails vom Server
 * Mails
 [.step]
-** werden heute meistens über TLS transportiert (ursprünglich über TCP), die Protokolle werden dann auch als SMTP**S** bzw. IMAP**S** bezeichnet => **Transport**verschlüsselung.
 ** werden heute üblicherweise im https://de.wikipedia.org/wiki/Multipurpose_Internet_Mail_Extensions[_MIME_]-Format übertragen => Mails können aus mehreren Teilen bestehen (z. B. Text + Anhänge) und binäre Daten wie Bilder, Videos, Programme usw. enthalten.
+** werden heute meistens über TLS transportiert (ursprünglich über TCP), die Protokolle werden dann auch als SMTP**S** bzw. IMAP**S** bezeichnet => **Transport**verschlüsselung.
 ** können mit https://de.wikipedia.org/wiki/S/MIME[_S/MIME_] oder https://de.wikipedia.org/wiki/Pretty_Good_Privacy[_Pretty Good Privacy_ (PGP)] verschlüsselt werden => **Ende-zu-Ende**-Verschlüsselung (guter https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Onlinekommunikation/Verschluesselt-kommunizieren/E-Mail-Verschluesselung/E-Mail-Verschluesselung-in-der-Praxis/e-mail-verschluesselung-in-der-praxis.html[Artikel] vom BSI dazu).
 * Mail-Server scannen eingehende Mails üblicherweise nach Malware und filtern Spam-Mails aus (mit Hilfe von Listen mit bekannten Spam-Versendern).
 
@@ -1609,7 +1621,7 @@ image::wrap-up-4.svg[width=900, align="center"]
 * _TCP / IP Illustrated_
 * _HTTP: The Definitive Guide_ und _Learning HTTP/2: A Practical Guide for Beginners_
 * RFCs / IEEE-Spezifikationen
-* MVSH-Kurs https://www.mvhs.de/kurse/it-digitales/it-sicherheit-datenschutz-460-C-T488700[_Meine Daten im Netz - wie kann ich sie schützen?_]
+* MVHS-Kurs https://www.mvhs.de/kurse/it-digitales/it-sicherheit-datenschutz-460-C-T488700[_Meine Daten im Netz - wie kann ich sie schützen?_]
 
 
 <<<
