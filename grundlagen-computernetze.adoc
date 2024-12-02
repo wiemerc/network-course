@@ -442,6 +442,7 @@ image::test-network.svg[width=800, align="center", frame="none"]
 * Vorhandene Adressen werden (von der ICANN) in Blöcke aufgeteilt und an Firmen / Organisationen für deren Netze vergeben.
 * Firmen / Organisationen teilen die Netze meist weiter in _Subnetze_ auf, wobei ein Subnetz normalerweise einer Ethernet-Broadcast-Domäne entspricht.
 * Netze / Subnetze werden durch Router miteinander verbunden und Pakete aus dem einen (Sub-)Netz in das andere weitergeleitet (_Forwarding_).
+* Netze von Netzbetreibern / Internetanbietern und grossen Firmen werden an https://de.wikipedia.org/wiki/Internet-Knoten[Internet-Knoten] zusammengeschaltet (das sogenannte _Peering_).
 
 
 <<<
