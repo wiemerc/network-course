@@ -1533,6 +1533,99 @@ image::net-firewalls.svg[width=1600, align="center"]
 
 
 <<<
+== _Optional_: Virtual Private Networks (VPNs)
+[.step]
+* sind virtuelle Netze einer Firma / Organisation oder eines VPN-Anbieters auf Basis des Internets => nutzen keine eigenen Netzelemente und Verbindungen sondern das Internet als Transportmedium
+* bieten einen sicheren _Tunnel_ durch ein unsicheres Netz (das Internet) => Authentifizierung, Verschlüsselung und Integrität
+* verwenden als Protokoll entweder https://en.wikipedia.org/wiki/Internet_Protocol_Security[_IPsec_], https://en.wikipedia.org/wiki/WireGuard[_WireGuard_], https://en.wikipedia.org/wiki/OpenVPN[_OpenVPN_] oder TLS
+* auf der Client-Seite entweder in einem eigenen VPN-Client (IPsec / WireGuard / OpenVPN, üblicherweise wird der komplette Verkehr getunnelt) oder in einer Browser-Erweiterung (TLS, teilweise wird nur HTTP(S) getunnelt) implementiert
+
+
+<<<
+== _Optional_: VPNs - Anwendungsfälle
+[cols="a,a", frame=none, grid=none]
+|===
+|
+--
+Verbinden von Mitarbeitern (oder Standorten) mit dem Netz einer Firma / Organisation
+
+image::classic-vpn.svg[width=800, align="center"]
+
+Das VPN stellt eine sichere "Leitung" zur Verfügung.
+--
+ 
+|
+--
+VPN als Dienstleistung für Verbraucher
+
+image::vpn-service.svg[width=800, align="center"]
+
+Das VPN arbeitet so ähnlich wie ein Proxy.
+--
+|===
+
+
+<<<
+== _Optional_: VPN-Dienste - Was bieten sie? (1)
+[.step]
+* Verschleiern der IP-Adresse (Gegenstelle der Kommunikation sieht eine IP-Adresse des VPN-Anbieters und nicht die IP-Adresse des Endgeräts) =>
+[.step]
+** Beschränkung von Inhalten auf bestimmte Länder (das sogenannte _Geoblocking_, z. B. bei Streaming-Anbietern) kann umgangen werden (Benutzer kann einen Server des VPN-Anbieters im passenden Land auswählen).
+** Zensur kann umgangen werden (aber in Ländern, die das Internet zensieren, sind VPNs häufig verboten).
+** Identifikation des Benutzers wird erschwert (ist aber immer noch möglich, z. B. mit Tracking Cookies oder https://de.wikipedia.org/wiki/Fingerprinting_(Trackingtechnik)[Browser Fingerprinting]).
+** Angriffe, die die IP-Adresse des Endgeräts benötigen, werden erschwert.
+
+
+<<<
+== _Optional_: VPN-Dienste - Was bieten sie ? (2)
+[.step]
+* Verschlüsseln des Verkehrs vom Endgerät (Laptop, Handy...) bis zum Server des VPN-Anbieters =>
+[.step]
+** Verkehr kann nicht mitgelesen werden, ist heutzutage aber hauptsächlich nur noch bei DNS eine Verbesserung weil der restliche Verkehr meistens sowieso schon mit HTTPS / TLS verschlüsselt ist.
+** Der Internet- / Mobilfunk- / WLAN-Anbieter kann nicht mehr sehen / loggen, welche Webseiten der Benutzer besucht hat, aber dafür der VPN-Anbieter.
+* VPNs schützen **nicht** vor Schadsoftware (Viren, Trojaner) und Angriffen, die mit den übertragenen Daten durchgeführt werden (z. B. speziell präparierte Webseiten oder E-Mails).
+
+
+<<<
+== _Optional_: Alternative zu VPNs - Tor (1)
+[.step]
+* ist ein Netzwerk von Proxies zur (relativ) anonymen Nutzung des Internets
+* verwendet das sogenannte https://de.wikipedia.org/wiki/Onion-Routing[_Onion-Routing_] => Verbindung zwischen Client und Server wird über drei zufällig ausgewählte, hintereinander geschaltete Proxies (sogenannte _Nodes_ oder _Relays_) aufgebaut, mit dreifacher Verschlüsselung (mit TLS).
+* dezentrales System => Relays werden von verschiedenen Einzelpersonen, Organisationen und Firmen betrieben.
+* wird meistens mit dem https://tb-manual.torproject.org/about/[Tor-Browser] (ein modifizierter Firefox) genutzt
+* Gutes Video dazu: https://www.youtube.com/watch?v=QRYzre4bf7I
+
+
+<<<
+== _Optional_: Alternative zu VPNs - Tor (2)
+[cols="a,a", frame=none, grid=none]
+|===
+|
+--
+image::tor-overview.svg[width=1200, align="center"]
+--
+
+|
+--
+[.step]
+* 1. Node = _(Entry) Guard Node_: sieht die IP-Adresse des Clients, aber **nicht** die IP-Adresse des Servers und **nicht** die Originaldaten
+* 2. Node = _Middle Node_: kennt nur die Guard und die Exit Node
+* 3. Node = _Exit Node_: sieht die Originaldaten und die IP-Adresse des Servers, aber **nicht** die IP-Adresse des Clients
+--
+|===
+
+
+<<<
+== _Optional_: Tor - _Onion / Hidden Services_
+[.step]
+* sind Web Server im Tor-Netzwerk, die nur über Tor erreichbar sind
+* werden nicht über DNS-Namen oder IP-Adressen angesprochen sondern über Tor-spezifische Adressen, sogenannte _Onion Addresses_ (z. B. http://udhauo3m3fh7v6yfiuornjzxn3fh6vlp4ooo3wogvghcnv5xik6mnayd.onion) => Web Server bleiben ebenfalls anonym
+* bilden einen Teil des https://en.wikipedia.org/wiki/Dark_web[_Dark Web_]
+* lassen sich finden über Verzeichnisse (z. B. https://de.wikipedia.org/wiki/Liste_von_bekannten_Onion_Services_im_Tor-Netzwerk[hier] oder speziellen Suchmaschinen wie https://ahmia.fi/[Ahmia])
+* Gutes Video dazu: https://www.youtube.com/watch?v=lVcbq_a5N9I
+
+
+<<<
 == Abschluss
 
 
