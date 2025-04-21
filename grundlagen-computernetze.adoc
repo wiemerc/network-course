@@ -29,6 +29,7 @@
 * Grundlagen und Umgang mit Tools für das Troubleshooting => Einstieg in das Thema
 * Fokus auf lokale Netze (LANs / WLANs) und das Internet
 * Theorie und praktische Übungen mit einer VM
+* Unterlagen decken mehr Inhalte ab als der Kurs.
 * Voraussetzungen:
 [.step]
 ** Sicherer Umgang mit einem Windows-PC
@@ -42,7 +43,7 @@
 * Begriffe, Schichtenmodell und Netzwerkarchitekturen
 * Funktionsweise der Protokolle Ethernet, IP, UDP, TCP, DNS, HTTP und TLS
 * Routing und Switching
-* Firewalls
+* Sicherheitsaspekte wie Firewalls und VPNs
 * E-Mail
 * Troubleshooting mit Tools wie `ping`, `traceroute`, Wireshark, `curl` und `dig`
 
@@ -246,7 +247,7 @@ image::logical-conn.svg[width=400, align="center"]
 
 <<<
 == Schichtenmodell: Welche Schichten sind auf welchen Netzelementen beteiligt?
-image::network-elements-layers.svg[width=1200, align="center"]
+image::network-elements-layers.svg[width=1000, align="center"]
 [.small]#Quelle: _Computer Networking: A Top-Down Approach_#
 
 
@@ -369,7 +370,7 @@ image::hierarchical-network.svg[width=900, align="center"]
 * Bindeglied zwischen Ethernet / WLAN auf der einen und IP auf der anderen Seite => ermittelt Hardware-Adressen (üblicherweise MAC-Adressen) zu Netzwerk-Adressen (üblicherweise IP-Adressen) innerhalb eines Subnetzes (einer Broadcast-Domäne)
 * wird benötigt, um IP-Pakete in Ethernet- / WLAN-Frames verpackt an einen Empfänger senden zu können
 * sendet Anfragen per Ethernet- / WLAN-Broadcast an alle Netzelemente innerhalb eines Subnetzes, Netzelement mit der gesuchten IP-Adresse antwortet mit seiner MAC-Adresse (per Unicast)
-* Zuordnung wird in einem Cache gespeichert (standardmässig für 15 - 45 Sekunden)
+* Zuordnung wird in einem Cache gespeichert (standardmässig für 15 - 45 Sekunden, kann auch für Angriffe genutzt werden, das sogenannte https://www.linux-magazin.de/ausgaben/2004/06/interner-zugriff/[_ARP Spoofing_]).
 * Standard: https://datatracker.ietf.org/doc/html/rfc826[RFC 826]
 * bei IPv6 übernimmt das _Neighbor Discovery Protocol_ (NDP, Teil von ICMPv6) die Aufgabe von ARP
 
@@ -731,7 +732,7 @@ image::udp-header.svg[width=600, align="center"]
 * Name Server müssen nacheinander in *absteigender* Reihenfolge angefragt werden, beginnend bei einem Root-Server (13 IP-Adressen, mehrere Hundert Server).
 * Alle Name Server bis auf den letzten antworten (wenn sie den Namen kennen) mit den Namen und IP-Adressen der Name Server, die für die entsprechende Domäne zuständig sind, der letzte antwortet mit der / den IP-Adresse(n) des Hosts / der Domäne => siehe nächste Folie.
 * Ein Client oder Resolver kann entweder die notwendigen Anfragen alle selber stellen (_iterativ_) oder den angefragten Server "beauftragen", die weiteren Anfragen für ihn durchzuführen (_rekursiv_), Clients arbeiten normalerweise rekursiv, Resolver iterativ.
-* Sowohl Clients (im Betriebssystem und / oder in Anwendungen wie Browsern) als auch Server haben einen Cache, um die Anzahl der Anfragen zu reduzieren. Lebensdauer (TTL, üblicherweise Stunden oder Tage) in den Antworten gibt an, wie lange Antworten im Cache verbleiben.
+* Sowohl Clients (im Betriebssystem und / oder in Anwendungen wie Browsern) als auch Server haben einen Cache, um die Anzahl der Anfragen zu reduzieren (kann auch für Angriffe genutzt werden, das sogenannte https://www.cloudflare.com/de-de/learning/dns/dns-cache-poisoning/[_DNS Spoofing_]). Lebensdauer (TTL, üblicherweise Stunden oder Tage) in den Antworten gibt an, wie lange Antworten im Cache verbleiben.
 
 
 <<<
@@ -940,10 +941,22 @@ image::tcp-data-transfer-2.svg[width=600, align="center"]
 --
 [.step]
 * Bei Ausbleiben der Bestätigung nach einer bestimmten Zeit (mehrere Hundert Millisekunden bis mehrere Sekunden, abhängig von der Latenz bzw. _Round Trip Time_ (RTT) zwischen Sender und Empfänger und vom Betriebssystem) werden das Segment / die Segmente erneut gesendet (_Retransmits_), bis zu 5 (Windows) bzw. 15 (Linux) Mal.
-* Fluss- und Überlaststeuerung: Übertragungsgeschwindigkeit wird an das Netz (verfügbare Bandbreite, Latenz) und den Empfänger angepasst.
 --
 |===
+
+
+<<<
+== TCP: Fluss- und Überlaststeuerung - Sender- und Empfängerfenster
 [.step]
+* regelt die Geschwindigkeit der Datenübertragung
+* ist notwendig weil Sender schneller als Empfänger oder die Übertragungsstrecke überlastet sein können
+* TCP verwendet das _Sliding-Window_-Verfahren.
+[.step]
+** Sender und Empfänger besitzen jeweils ein Fenster = Anzahl der Bytes, die der Sender senden darf, bevor er auf die Bestätigung warten muss, der kleinere Wert ist die Grenze.
+** Senderfenster (_Congestion Window_) wird vom Sender an die verfügbare Bandbreite und Latenz der Übertragungsstrecke angepasst, wird am Anfang einer Datenübertragung langsam erhöht (_Slow-Start_-Algorithmus).
+** Empfängerfenster (_Receive Window_) wird durch die Grösse des Puffers für die empfangenen Pakete bestimmt.
+** Empfänger teilt dem Sender sein Fenster in den Bestätigungen mit (Feld im Header).
+* Gutes Video zu dem Thema: https://www.youtube.com/watch?v=NdvWI6RH1eo
 
 
 <<<
@@ -973,20 +986,6 @@ image::tcp-teardown.svg[width=400, align="center"]
 ** Antwort auf ein ungültiges Segment (z. B. falsche Sequenznummer)
 ** Server (oder Firewall, Load Balancer...) hat keine Ressourcen, die Verbindung anzunehmen.
 ** Normaler Verbindungsabbau von schlecht programmierter Server-Software
-
-
-<<<
-== _Optional_: TCP: Fluss- und Überlaststeuerung - Sender- und Empfängerfenster
-[.step]
-* regelt die Geschwindigkeit der Datenübertragung
-* ist notwendig weil Sender schneller als Empfänger oder die Übertragungsstrecke überlastet sein können
-* TCP verwendet das _Sliding-Window_-Verfahren.
-[.step]
-** Sender und Empfänger besitzen jeweils ein Fenster = Anzahl der Bytes, die der Sender senden darf, bevor er auf die Bestätigung warten muss, der kleinere Wert ist die Grenze.
-** Senderfenster (_Congestion Window_) wird vom Sender an die verfügbare Bandbreite und Latenz der Übertragungsstrecke angepasst, wird am Anfang einer Datenübertragung langsam erhöht (_Slow-Start_-Algorithmus).
-** Empfängerfenster (_Receive Window_) wird durch die Grösse des Puffers für die empfangenen Pakete bestimmt.
-** Empfänger teilt dem Sender sein Fenster in den Bestätigungen mit (Feld im Header).
-* Gutes Video zu dem Thema: https://www.youtube.com/watch?v=NdvWI6RH1eo
 
 
 <<<
