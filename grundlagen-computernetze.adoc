@@ -13,6 +13,7 @@
 :source-highlighter: highlight.js
 :highlightjs-theme: https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css
 :icons: font
+:stem:
 
 
 // TODO: Bildunterschriften sind in der Präsi immer noch nicht kleiner, im PDF schon.
@@ -271,6 +272,33 @@ image::network-elements-layers.svg[width=1000, align="center"]
 * _Latenz_ = Zeit, die eine Dateneinheit (Bit, Frame, Paket) braucht, um zwischen zwei Netzelementen übertragen zu werden, gemessen z. B. in Milli- oder Mikrosekunden
 * Analogie: Zeit, die ein LKW für den Weg zwischen zwei Städten braucht, abhängig von der Entfernung, seiner Geschwindigkeit und der Dauer notwendiger Zwischenstopps, z. B. an Tankstellen oder Mautstationen (= Netzelemente auf dem Weg, z. B. Switches oder Router)
 * Niedrige Latenz ist wichtig für interaktive Anwendungen, z. B. Spiele.
+
+
+<<<
+== Binäre und hexadezimale Zahlen
+[.step]
+* Binärzahlen
+[.step]
+** Basis 2 => 2 mögliche Werte pro Stelle, 0 oder 1
+** Jede Stelle entspricht einem Bit => Darstellung entspricht der Übertragung und Speicherung von Daten in Computern und Netzen.
+** Beispiel: 0100 1010 = stem:[0 * 2^7 + 1 * 2^6 + 0 * 2^5 + 0 * 2^4 + 1 * 2^3 + 0 * 2^2 + 1 * 2^1 + 0 * 2^0 = 74]
+* Hexadezimalzahlen
+[.step]
+** Basis 16 => 16 mögliche Werte pro Stelle, die Ziffern 0 - 9 und die Buchstaben A - F (klein oder gross geschrieben)
+** A = 10, B = 11, ..., F = 15
+** Jede Stelle entspricht 4 Bits => einfache Umrechnung zwischen binären und hexadezimalen Zahlen.
+** Beispiel: 4A = stem:[4 * 16^1 + 10 * 16^0 = 74]
+
+
+<<<
+== Masseinheiten: Bits, Bytes, Octets, Kilo, Mega, Giga
+[.step]
+* 1 Byte = 1 Octet = 8 Bits
+* Präfixe für grosse Zahlen:
+[.step]
+** bei Bits: k (Kilo), M (Mega), G (Giga) => jeweils Faktor stem:[10^3 = 1000], z. B. 10MBits/s
+** bei Bytes Ki (Kibi), Mi (Mebi), Gi (Gibi) => jeweils Faktor stem:[2^10 = 1024], z. B. 3GiB
+** siehe auch https://de.wikipedia.org/wiki/Byte#Pr%C3%A4fixe_f%C3%BCr_gro%C3%9Fe_Anzahlen_von_Byte[Wikipedia-Artikel]
 
 
 <<<
