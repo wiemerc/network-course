@@ -27,6 +27,9 @@ pdf: grundlagen-computernetze.pdf uebungen.pdf
 zip: pdf
 	zip -r grundlagen-computernetze-`date +%Y%m%d` grundlagen-computernetze.pdf uebungen.pdf traces/
 
+usb: html
+	cp -r images traces grundlagen-computernetze.adoc grundlagen-computernetze.html uebungen.adoc /Volumes/CONSTI/Kurse/grundlagen-computernetze/
+
 clean:
 	rm -f *.html *.pdf
 
