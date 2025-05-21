@@ -2,22 +2,22 @@
 
 
 // TODO: Neuere Version von Virtualbox installieren lassen?
-// TODO: Ist Netz im Schulungsraum 192.168.x.x? ja, 192.168.0.0/22
-// TODO: Bridged Interface möglich? ja
+// TODO: Oder doch WSL verwenden?
 
 
 == Einrichten der VM
-* Kurs-Verzeichnis (nur mit VM und `uebungen.adoc`) nach `C:\benutzer\kurs\` und auf Netzlaufwerk kopieren
+* Kurs-Verzeichnis (nur mit VM und `uebungen.adoc`) nach `C:\benutzer\kurs\` und auf Netzlaufwerk kopieren oder von Tresorit herunterladen
 * Teilnehmer: Kurs-Verzeichnis vom Netzlaufwerk nach `C:\benutzer\kurs\` kopieren
 * VM als Appliance importieren
 * in den Netzwerk-Einstellungen der VM einmal richtiges Interface auswählen
 * _Optional_: Putty installieren
 
 
+<<<
 == Arbeiten mit Wireshark, `ping`
 [cols="1,2,2"]
 |===
-| Aktion | Befehl | Ergebnisse
+| Aktion | Befehle | Ergebnisse
 
 | MAC- und IP-Adresse anzeigen
 | `ip addr` bzw. `ipconfig /all` auf Windows
@@ -37,7 +37,7 @@
 == `ip`
 [cols="1,2,2"]
 |===
-| Aktion | Befehl | Ergebnisse
+| Aktion | Befehle | Ergebnisse
 
 | Interfaces anzeigen
 | `ip link` oder `ip addr`, einzelne Interfaces mit `ip link show <interface>` bzw. `ip addr show <interface`
@@ -69,7 +69,7 @@
 == _Optional_: ICMP / Routing (nur mit zwei VMs und einem Host-Netzwerk möglich)
 [cols="1,2,2"]
 |===
-| Aktion | Befehl | Ergebnisse
+| Aktion | Befehle | Ergebnisse
 
 | _Host unreachable_ nachstellen
 a|
@@ -98,10 +98,10 @@ a|
 == _Optional_: `traceroute`
 [cols="1,2,2"]
 |===
-| Aktion | Befehl | Ergebnisse
+| Aktion | Befehle | Ergebnisse
 
 | Route zu wireshark.org und zu www.govt.nz
-| `traceroute -q1 wireshark.org` und `traceroute -q1 www.govt.nz` (VMs müssen Internet-Verbindung haben)
+| Verkehr mit Wireshark mitschneiden und `traceroute -q1 wireshark.org` und `traceroute -q1 www.govt.nz` (VMs müssen Internet-Verbindung haben)
 | UDP-Pakte zu aufsteigenden Ports, aufsteigende TTL, werden mit ICMP Time Exceeded bzw. mit Destination Unreachable beantwortet
 |===
 
@@ -110,7 +110,7 @@ a|
 == `dig`
 [cols="1,2,2"]
 |===
-| Aktion | Befehl | Ergebnisse
+| Aktion | Befehle | Ergebnisse
 
 | IP-Adressen, Mail-Server nachschlagen
 | `dig www.mvhs.de`, `dig -t AAAA www.heise.de`, `dig -t MX mvhs.de`
@@ -137,29 +137,29 @@ a|
 
 
 <<<
-== `netcat` und `ss`
+== `netcat` und `netstat`
 [cols="1,2,2"]
 |===
-| Aktion | Befehl | Ergebnisse
+| Aktion | Befehle | Ergebnisse
 
 | Verbindungsversuch zu einem geschlossenen Port
-| `nc -v 192.168.x.x 8080`
+| Verkehr mit Wireshark mitschneiden und `nc -v 192.168.x.x 8080`
 | Fehlermeldung von `netcat`, SYN wird mit RST beantwortet
 
 | `netcat` als Server starten
 | `nc -l 192.168.x.x 8080`
 | -
 
-| Status mit `ss` überprüfen
-| `ss -tapn \| grep :8080` oder `ss -tapn sport = 8080`
+| Status mit `netstat` überprüfen
+| `netstat -tapn \| grep :8080` (Alternative: `ss -tapn sport = 8080`)
 | Verbindung ist im Zustand `LISTEN`
 
-| mit Server verbinden
-| `nc -v 192.168.x.x 8080`
+| mit Server verbinden (einer der Teilnehmer)
+| Verkehr mit Wireshark mitschneiden und `nc -v 192.168.x.x 8080`
 | Bestätigung von `netcat`, Handshake
 
-| Status mit `ss` überprüfen
-| `ss -tapn \| grep :8080` oder `ss -tapn sport = 8080`
+| Status mit `netstat` überprüfen
+| `netstat -tapn \| grep :8080`
 | Verbindung ist im Zustand `ESTAB`
 
 | Daten übertragen
@@ -180,10 +180,10 @@ a|
 == `curl`
 [cols="1,2,2"]
 |===
-| Aktion | Befehl | Ergebnisse
+| Aktion | Befehle | Ergebnisse
 
 | httpbin als Container starten
-| auf meiner VM: `docker run -p 8080:80 kennethreitz/httpbin`
+| Verkehr mit Wireshark mitschneiden und auf meiner VM: `docker run -p 8080:80 kennethreitz/httpbin`
 | httpbin ist unter der URL http://192.168.x.x:8080/ erreichbar
 
 | verschiedene Methoden: GET und POST + Daten
@@ -226,7 +226,7 @@ a|
 == _Optional_: Manueller "Web-Server" mit `nc`
 [cols="1,2,2"]
 |===
-| Aktion | Befehl | Ergebnisse
+| Aktion | Befehle | Ergebnisse
 
 | Server starten
 | auf meiner VM: `nc -lk 192.168.x.x 8080`
@@ -256,7 +256,3 @@ HTTP/1.1 404 Not found
 ----
 | Browser zeigt Standard-Icon an
 |===
-
-
-== _Optional_: TLS-Verkehr mit Wireshark entschlüsseln
-siehe https://my.f5.com/manage/s/article/K50557518

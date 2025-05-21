@@ -271,7 +271,7 @@ image::network-elements-layers.svg[width=1000, align="center"]
 [.step]
 * _Latenz_ = Zeit, die eine Dateneinheit (Bit, Frame, Paket) braucht, um zwischen zwei Netzelementen übertragen zu werden, gemessen z. B. in Milli- oder Mikrosekunden
 * Analogie: Zeit, die ein LKW für den Weg zwischen zwei Städten braucht, abhängig von der Entfernung, seiner Geschwindigkeit und der Dauer notwendiger Zwischenstopps, z. B. an Tankstellen oder Mautstationen (= Netzelemente auf dem Weg, z. B. Switches oder Router)
-* Niedrige Latenz ist wichtig für interaktive Anwendungen, z. B. Spiele.
+* Niedrige Latenz ist wichtig für interaktive Anwendungen, z. B. Spiele oder Remote-Zugriff.
 
 
 <<<
@@ -331,7 +331,7 @@ image::ethernet-frame.svg[width=900, align="center"]
 ** optional einem VLAN-Tag
 ** einem Typ-Feld, das das nächsthöhere Protokoll (IP, ARP) angibt
 ** den Nutzdaten (z. B. das IP-Paket, zwischen 46 und 1500 Bytes lang, bei _Jumbo Frames_ bis zu 9000 Bytes)
-** einer Prüfsumme (CRC)
+** einer Prüfsumme (CRC) => gesicherte Übertragung
 * Vor dem Rahmen wird eine feste Bytefolge (_Präambel_) gesendet, mit deren Hilfe der Empfänger den Beginn eines Rahmens erkennen und sich synchronisieren kann.
 
 
@@ -412,9 +412,9 @@ image::net-link-layer.svg[width=1600, align="center"]
 == Tool: Wireshark
 [.step]
 * ist *das* Tool zum Analysieren von Netzwerk-Protokollen und -Problemen
-* kann Netzwerkverkehr an lokalen Netzwerkschnittstellen mitlesen oder Dateien mit mitgeschnittenem Netzwerkverkehr (im PCAP-Format) einlesen
+* kann Netzwerkverkehr live an lokalen Netzwerkschnittstellen mitlesen oder Dateien mit mitgeschnittenem Netzwerkverkehr (im PCAP-Format) einlesen
 * Pakete / Frames werden als Liste und in einer Detailansicht in der GUI angezeigt und können nach vielen Kriterien gefiltert werden
-* Zusätzlich können Datenströme (z. B. TCP, HTTP) extrahiert und Diagramme (z. B. zeitlicher Verlauf der TCP-Sequenznummern) erstellt werden
+* Zusätzlich können Datenströme (z. B. TCP, HTTP, VoIP) extrahiert und Diagramme (z. B. zeitlicher Verlauf der TCP-Sequenznummern) erstellt werden
 * kann alle bekannten und sehr viele weniger bekannte Protokolle decodieren und analysieren
 * Gute Tutorials von Chris Greer: https://www.youtube.com/playlist?list=PLW8bTPfXNGdC5Co0VnBK1yVzAwSSphzpJ
 
@@ -471,7 +471,7 @@ image::test-network.svg[width=800, align="center", frame="none"]
 * Vorhandene Adressen werden (von der ICANN) in Blöcke aufgeteilt und an Firmen / Organisationen für deren Netze vergeben.
 * Firmen / Organisationen teilen die Netze meist weiter in _Subnetze_ auf, wobei ein Subnetz normalerweise einer Ethernet-Broadcast-Domäne entspricht.
 * Netze / Subnetze werden durch Router miteinander verbunden und Pakete aus dem einen (Sub-)Netz in das andere weitergeleitet (_Forwarding_).
-* Netze von Netzbetreibern / Internetanbietern und grossen Firmen werden an https://de.wikipedia.org/wiki/Internet-Knoten[Internet-Knoten] zusammengeschaltet (das sogenannte _Peering_).
+* Netze von Netzbetreibern / Internetanbietern und grossen Firmen werden an https://de.wikipedia.org/wiki/Internet-Knoten[Internet-Knoten] zusammengeschaltet (das sogenannte _Peering_), z. B. am https://www.de-cix.net/de[DE-CIX] in Frankfurt.
 
 
 <<<
@@ -495,7 +495,8 @@ image::ip-subnets-2.svg[width=400, align="center"]
 <<<
 == IP: CIDR-Schreibweise, Netzmasken
 [.step]
-* Netze / Subnetze werden heute meistens in _CIDR_-Schreibweise (_Classless Inter-Domain Routing_) angegeben mit einem Netzwerkpräfix und der Präfixlänge, z. B. 192.168.1.0/24 oder 2001:db8::/48.
+* Auch Netze / Subnetze haben eine IP-Adresse.
+* Werden heute meistens in _CIDR_-Schreibweise (_Classless Inter-Domain Routing_) angegeben mit einem Netzwerkpräfix und der Präfixlänge, z. B. 192.168.1.0/24 oder 2001:db8::/48.
 * Präfix identifiziert ein Netz / Subnetz eindeutig, die Länge gibt die Anzahl der Bits an, die zum Präfix gehören, die restlichen Bits werden für die Hosts in dem Netz / Subnetz verwendet.
 * Adresse mit allen Host-Bits auf 1 gesetzt ist Broadcast-Adresse => adressiert alle Hosts in dem Netz / Subnetz.
 * Statt der Präfixlänge kann auch eine _Netzmaske_ verwendet werden => die zum Präfix gehörenden Bits werden auf 1 gesetzt und in Punktschreibweise dargestellt, z. B. 255.255.255.0 statt /24.
@@ -601,7 +602,7 @@ image::ethernet-ip-mtu.svg[width=1200, align="center"]
 * erfolgt auf dem sendenden Host und den Routern entlang des Weges zum Ziel
 * Hosts und Router besitzen dafür _Routing-Tabellen_ mit der Information, wie die Zieladressen (einzelne Hosts oder Netze in CIDR-Schreibweise) erreichbar sind => zwei Möglichkeiten:
 [.step]
-** Ziel ist direkt über eine Netzwerkschnittstelle erreichbar.
+** Ziel ist direkt über eine Netzwerkschnittstelle / per Ethernet oder WLAN erreichbar.
 ** Ziel ist indirekt über einen (weiteren) Router erreichbar, dieser Router muss wiederum direkt erreichbar sein.
 * Routing-Tabellen können statisch (Hosts, feste Konfiguration) oder dynamisch (Router, Konfiguration mit Hilfe von _Routing-Protokollen_ wie z. B. OSPF oder BGP) sein.
 * Normalerweise enthält Routing-Tabelle auf einem Host einen Default-Eintrag, der greift wenn vorher keine andere Route gefunden wird, die _Default-Route_ oder das _Default-Gateway_, oft als einzigen Eintrag.
@@ -670,12 +671,11 @@ image::ethernet-ip-mtu.svg[width=1200, align="center"]
 
 <<<
 == Zusammenfassung Internetschicht
-// TODO: Verbindungen auf Netzzugangsschicht zwischen den Routern einzeichnen
 image::net-internet-layer.svg[width=1600, align="center"]
 
 
 <<<
-== Übung: `ip`, `ping`, _Optional_: Routing und ICMP
+== Übung: `ip`, _Optional_: Routing und ICMP
 
 
 <<<
@@ -689,7 +689,7 @@ image::net-internet-layer.svg[width=1600, align="center"]
 <<<
 == UDP
 [.step]
-* ermöglicht einen ungesicherten Austausch von Nachrichten oder _Datagrammen_ zwischen *Anwendungen* auf (normalerweise) verschiedenen Hosts
+* ermöglicht einen verbindungslosen, ungesicherten Austausch von Nachrichten oder _Datagrammen_ zwischen *Anwendungen* auf (normalerweise) verschiedenen Hosts
 * keine Bestätigung empfangener Nachrichten oder wiederholte Übertragung (_Fire and forget_), fehlerhaft übertragene Daten werden normalerweise durch eine Prüfsumme erkannt 
 * Anwendungen werden durch _Portnummern_ eindeutig identifiziert => mehrere Anwendungen auf einem Host können gleichzeitig UDP nutzen.
 * sinnvoll wenn der Verlust einzelner Nachrichten / Datagramme nicht kritisch ist, die sichere Übertragung durch ein darüber liegendes Protokoll sichergestellt wird oder für Multicast (weil keine Verbindung aufgebaut werden muss)
@@ -747,7 +747,7 @@ image::udp-header.svg[width=600, align="center"]
 <<<
 == DNS (2)
 [.step]
-* Für jede Domäne sind ein oder mehrere _Name Server_ verantwortlich, um Anfragen zu beantworten, die sogenannten _massgeblichen_ oder _authoritative_ Server.
+* Für jede Domäne sind ein oder mehrere _Name Server_ verantwortlich, um Anfragen zu beantworten, die sogenannten _massgeblichen_ oder _authoritative_ Server (werden für .de von https://www.denic.de/en/service/name-service[DENIC] betrieben).
 * Zusätzlich besitzen Firmen / Organisationen / Internet Service Provider Name Server, die sogenannten _Resolver_, die Anfragen für die Clients ausführen.
 * Standard: https://datatracker.ietf.org/doc/html/rfc1035[RFC 1035]
 * Gute Artikel zu DNS: https://www.cloudflare.com/learning/dns/what-is-dns/
@@ -802,6 +802,7 @@ image::dns-message.svg[width=900, align="center"]
 ** Verweis auf zuständige Name Server
 ** Zusätzliche Informationen, z. B. die IP-Adressen der zuständigen Name Server
 * Nachrichten können optional signiert werden, um die Authentizität sicherzustellen (https://en.wikipedia.org/wiki/Domain_Name_System_Security_Extensions[DNSSEC]).
+// TODO: DNS Tunneling erwähnen?
 --
 |===
 
@@ -835,7 +836,7 @@ image::dns-message.svg[width=900, align="center"]
 * ist ein Verfahren, um in einem Subnetz ohne einen DNS-Server und ohne Konfiguration der Geräte Namen auflösen zu können
 * Client sendet Anfragen per Multicast (an die Adresse 224.0.0.251 oder ff02::fb) an alle Geräte im Subnetz, die mDNS unterstützen.
 * Gerät, das den gesuchten Namen besitzt, antwortet mit seiner IP-Adresse, ebenfalls per Multicast.
-* wird unter anderem von Apple's https://en.wikipedia.org/wiki/Bonjour_(software)[_Bonjour_] verwendet
+* wird unter anderem von Apple https://en.wikipedia.org/wiki/Bonjour_(software)[_Bonjour_] verwendet
 
 
 <<<
@@ -843,7 +844,7 @@ image::dns-message.svg[width=900, align="center"]
 [.step]
 * ist ein Verfahren, um mit Hilfe von DNS-SRV-Records den Host / die Hosts zu finden, der / die einen bestimmten Dienst anbietet / anbieten
 * Service-Namen haben üblicherweise die Form `_service1._udp.example.com` oder `_service2._tcp.example.com`.
-* wird unter anderem von Apple's Bonjour und von Microsoft's Active Directory verwendet
+* wird unter anderem von Apple Bonjour und von Microsoft Active Directory verwendet
 * siehe auch https://www.oreilly.com/library/view/zero-configuration-networking/0596101007/ch04.html
 
 
@@ -949,8 +950,8 @@ image::tcp-data-transfer-1.svg[width=600, align="center"]
 |
 --
 [.step]
-* Empfangene Segmente müssen vom Empfänger bestätigt werden (möglicherweise auch mehrere auf einmal, normalerweise mindestens jedes zweite Segment oder nach einer bestimmten Zeit) => Segmente mit gesetztem ACK-Flag (können ebenfalls Daten enthalten).
 * Sequenznummer in einem Segment ist die Nummer des ersten Bytes in diesem Segment.
+* Empfangene Segmente müssen vom Empfänger bestätigt werden (möglicherweise auch mehrere auf einmal, normalerweise mindestens jedes zweite Segment oder nach einer bestimmten Zeit) => Segmente mit gesetztem ACK-Flag (können ebenfalls Daten enthalten).
 * Bestätigungsnummer (_Acknowledgement Number_) ist die Nummer des nächsten erwarteten Bytes = Sequenznummer des letzten empfangenen Segments + Anzahl der Bytes => alle vorherigen Bytes wurden empfangen.
 --
 |===
@@ -968,7 +969,9 @@ image::tcp-data-transfer-2.svg[width=600, align="center"]
 |
 --
 [.step]
-* Bei Ausbleiben der Bestätigung nach einer bestimmten Zeit (mehrere Hundert Millisekunden bis mehrere Sekunden, abhängig von der Latenz bzw. _Round Trip Time_ (RTT) zwischen Sender und Empfänger und vom Betriebssystem) werden das Segment / die Segmente erneut gesendet (_Retransmits_), bis zu 5 (Windows) bzw. 15 (Linux) Mal.
+* Segment / Segmente wird / werden erneut gesendet (_Retransmits_), bis zu 5 (Windows) bzw. 15 (Linux) Mal, wenn
+** Bestätigung nicht innerhalb einer bestimmten Zeit erfolgt (mehrere Hundert Millisekunden bis mehrere Sekunden, abhängig von der Latenz bzw. _Round Trip Time_ (RTT) zwischen Sender und Empfänger und vom Betriebssystem) oder
+** nur ein Teil der Daten / der Segmente bestätigt wurde (siehe Diagramm links).
 --
 |===
 
@@ -982,7 +985,7 @@ image::tcp-data-transfer-2.svg[width=600, align="center"]
 [.step]
 ** Sender und Empfänger besitzen jeweils ein Fenster = Anzahl der Bytes, die der Sender senden darf, bevor er auf die Bestätigung warten muss, der kleinere Wert ist die Grenze.
 ** Senderfenster (_Congestion Window_) wird vom Sender an die verfügbare Bandbreite und Latenz der Übertragungsstrecke angepasst, wird am Anfang einer Datenübertragung langsam erhöht (_Slow-Start_-Algorithmus).
-** Empfängerfenster (_Receive Window_) wird durch die Grösse des Puffers für die empfangenen Pakete bestimmt.
+** Empfängerfenster (_Receive Window_) wird durch die Grösse des Puffers (Zwischenspeichers) im Betriebssystem für die empfangenen Pakete bestimmt.
 ** Empfänger teilt dem Sender sein Fenster in den Bestätigungen mit (Feld im Header).
 * Gutes Video zu dem Thema: https://www.youtube.com/watch?v=NdvWI6RH1eo
 
@@ -1031,7 +1034,7 @@ image::net-transport-layer.svg[width=1600, align="center"]
 
 
 <<<
-== Übung: `netcat` und `ss`
+== Übung: `netcat` und `netstat`
 
 
 <<<
@@ -1051,9 +1054,11 @@ image::net-transport-layer.svg[width=1600, align="center"]
 == HTTP: Prinzipien
 [.step]
 * ist ein textbasiertes _Request-Response-Protokoll_ => Client schickt eine Anfrage an den Server, die vom Server bearbeitet und beantwortet wird
+* ist _zustandslos_ => keine Verbindung, Anfragen sind unabhängig voneinander
 * verschiedene Arten von Anfragen, die _Methoden_ oder _Verben_ genannt werden
 * Antworten enthalten einen numerischen _Status-Code_, der die erfolgreiche Bearbeitung der Anfrage bzw. einen Fehler anzeigt.
 * Anfragen und Antworten können zusätzliche Informationen oder Parameter als sogenannte _Header_ (Schlüssel-Wert-Paare) enthalten.
+* Antworten werden in der Regel auf mehrere / viele TCP- / TLS- / QUIC-Pakete aufgeteilt, Anfragen möglicherweise auch.
 * _Ressourcen_ (z. B. Webseiten oder Dateien) werden weltweit eindeutig durch _Uniform Resource Locators_ = URLs (auch als _Uniform Resource Identifiers_ = URIs oder umgangssprachlich als Webadressen bezeichnet) identifiziert.
 
 
@@ -1239,9 +1244,9 @@ image::cookies-example.svg[width=1200, align="center"]
 * werden benutzt, um Nutzer im Web zu "verfolgen", das heisst, die aufgerufenen Webseiten zu erfassen, hauptsächlich zu Werbezwecken
 * Funktionsweise:
 [.step]
-** In der eigentlich aufgerufenen Webseite befinden sich Links zu Ressourcen (z. B. Bilder) von Social-Media-Unternehmen (z. B. Facebook) oder Tracking-Anbietern.
+** In der aufgerufenen Webseite befinden sich Links zu Ressourcen (z. B. Bilder, Anzeigen) von Unternehmen wie Facebook oder Google oder speziellen Tracking-Anbietern.
 ** Beim Laden der Seite werden diese vom Browser ebenfalls geladen. Dabei sendet der Browser jeweils das entsprechende Tracking-Cookie mit (das er z. B. durch das Einloggen in Facebook bzw. durch den ersten Aufruf der Ressourcen bekommen hat).
-** Social-Media-Unternehmen / Tracking-Anbieter kann den Benutzer durch das Cookie identifizieren und kennt (durch den `Referer`-Header) die ursprünglich aufgerufene Seite.
+** Die entsprechenden Unternehmen können den Benutzer durch das Cookie identifizieren und kennen (durch den `Referer`-Header) die ursprünglich aufgerufene Seite.
 * können von Browsern blockiert werden (teilweise standardmässig)
 * Gutes Video zu dem Thema: https://www.youtube.com/watch?v=QWw7Wd2gUJk
 
@@ -1274,8 +1279,8 @@ image::cookies-example.svg[width=1200, align="center"]
 * sind Systeme im Netz einer Firma / Organisation oder eines Internetanbieters / Netzbetreibers, die
 [.step]
 ** häufig aufgerufene Ressourcen zwischenspeichern (Caching)
-** den Zugriff filtern (erlaubte / verbotene URLs, Virenscanner...)
-** alle Zugriffe loggen
+** die Anfragen filtern (erlaubte / verbotene URLs, Virenscanner...)
+** alle Anfragen loggen
 * Funktionsweise:
 [.step]
 ** HTTP: senden stellvertretend für den Client Anfragen an den Server (wenn sich die angefragte Ressource nicht im Cache befindet) und senden die Antwort an den Client
@@ -1352,7 +1357,7 @@ image::https-conn-via-proxy.svg[width=400, align="left"]
 ** Integrität: Jede Änderung an den Daten bei der Übertragung kann festgestellt werden.
 * verwendet dafür symmetrische und asymmetrische Verschlüsselung, Zertifikate und _Message Authentication Codes_ (MACs)
 * wird für HTTPS und sichere E-Mail (SMTPS und IMAPS, siehe Kapitel E-Mail) verwendet
-* _Secure Shell_ (SSH) baut auf den gleichen Prinzipien auf.
+* kann bei HTTPS mit https://de.wikipedia.org/wiki/HTTP_Strict_Transport_Security[_HTTP Strict Transport Security_] erzwungen werden
 * aktuell (April 2024) zwei verbreitete Versionen: 1.2 (https://datatracker.ietf.org/doc/rfc5246/[RFC 5246]) und 1.3 (https://datatracker.ietf.org/doc/rfc8446/[RFC 8446])
 
 
@@ -1395,7 +1400,7 @@ image::asymmetric-encryption.svg[width=500, align="left"]
 * Beide Schlüssel sind mathematisch miteinander verknüpft, z. B. Primfaktoren einer (sehr grossen) Zahl.
 * Der private Schlüssel muss geheim gehalten, der öffentliche Schlüssel dem Kommunikationspartner bekannt gemacht werden.
 * Sender verschlüsselt Nachricht mit dem öffentlichen Schlüssel des *Empfängers*, Empfänger entschlüsselt die Daten mit seinem privaten Schlüssel.
-* wird bei TLS beim Handshake verwendet, u. a. für die Authentifizierung
+* wird bei TLS beim Handshake verwendet, für die Authentifizierung und den Schlüsselaustausch
 --
 |===
 
@@ -1415,7 +1420,9 @@ image::asymmetric-encryption.svg[width=500, align="left"]
 <<<
 == TLS: Zertifikate
 [.step]
-* enthalten öffentlichen Schlüssel und die Bestätigung (in Form einer digitalen Signatur) der Identität durch eine Zertifizierungsstelle (_Certificate Authority_, CA)
+* enthalten
+** öffentlichen Schlüssel eines Schlüsselpaares (für asymmetrische Verschlüsselung) und
+** Bestätigung (in Form einer digitalen Signatur) der Identität des Schlüsselbesitzers durch eine Zertifizierungsstelle (_Certificate Authority_, CA)
 * Server besitzt immer ein Zertifikat, Client kann eines besitzen (_Mutual TLS_, mTLS)
 * werden bei TLS für die Authentifizierung verwendet
 
@@ -1429,7 +1436,8 @@ image::asymmetric-encryption.svg[width=500, align="left"]
 ** er oder sie der Administrator für die Domäne / Website ist, für die das Zertifikat ausgestellt werden soll (er oder sie Änderungen vornehmen kann) => _Domain-Validated_-Zertifikat (kann auch automatisiert erfolgen, siehe z. B. https://letsencrypt.org/de/how-it-works/),
 ** *optional* die Identität des Antragstellers (durch einen Ausweis) => _Individual-Validated_-Zertifikat
 ** *optional* die Identität der Firma / Organisation =>  _Organization-Validated_- oder _Extended-Validation_-Zertifikat, siehe auch https://de.wikipedia.org/wiki/Zertifizierungsstelle_(Digitale_Zertifikate)[].
-* Zusammenschluss von Browser-Herstellern und CAs (https://de.wikipedia.org/wiki/CA/Browser_Forum[_CA/Browser Forum_]) einigen sich auf Liste von vertrauenswürdigen CAs, Browser und Betriebssysteme werden mit deren Zertifikaten ausgeliefert.
+* Browser (und andere Clients) vertrauen einer festen Liste von CAs, Zertifikate dieser CAs werden mit Browsern / Betriebssystemen ausgeliefert (Liste kann von einem Administrator erweitert werden).
+* Zusammenschluss von Browser-Herstellern und CAs (https://de.wikipedia.org/wiki/CA/Browser_Forum[_CA/Browser Forum_]) einigen sich auf diese Liste von vertrauenswürdigen CAs.
 
 
 <<<
@@ -1446,8 +1454,7 @@ image::asymmetric-encryption.svg[width=500, align="left"]
  
  
 <<<
-== _Optional_: Übung: TLS-Verkehr mit Wireshark entschlüsseln
-Gutes Video dazu: https://www.youtube.com/watch?v=GMNOT1aZmD8
+== Übung: Zertifikate der MVHS und einer Bank vergleichen
 
 
 <<<
@@ -1586,6 +1593,7 @@ Das VPN stellt eine sichere "Leitung" zur Verfügung.
 --
 VPN als Dienstleistung für Verbraucher
 
+// TODO: Server im Netz des Anbieters notwendig?
 image::vpn-service.svg[width=800, align="center"]
 
 Das VPN arbeitet so ähnlich wie ein Proxy.
@@ -1607,7 +1615,7 @@ Das VPN arbeitet so ähnlich wie ein Proxy.
 <<<
 == _Optional_: VPN-Dienste - Was bieten sie ? (2)
 [.step]
-* Verschlüsseln des Verkehrs vom Endgerät (Laptop, Handy...) bis zum Server des VPN-Anbieters =>
+* Verschlüsseln des Verkehrs vom Endgerät (Laptop, Handy...) bis zum VPN-Gateway des VPN-Anbieters =>
 [.step]
 ** Verkehr kann nicht mitgelesen werden, ist heutzutage aber hauptsächlich nur noch bei DNS eine Verbesserung weil der restliche Verkehr meistens sowieso schon mit HTTPS / TLS verschlüsselt ist.
 ** Der Internet- / Mobilfunk- / WLAN-Anbieter kann nicht mehr sehen / loggen, welche Webseiten der Benutzer besucht hat, aber dafür der VPN-Anbieter.
@@ -1621,6 +1629,7 @@ Das VPN arbeitet so ähnlich wie ein Proxy.
 * verwendet das sogenannte https://de.wikipedia.org/wiki/Onion-Routing[_Onion-Routing_] => Verbindung zwischen Client und Server wird über drei zufällig ausgewählte, hintereinander geschaltete Proxies (sogenannte _Nodes_ oder _Relays_) aufgebaut, mit dreifacher Verschlüsselung (mit TLS).
 * dezentrales System => Relays werden von verschiedenen Einzelpersonen, Organisationen und Firmen betrieben.
 * wird meistens mit dem https://tb-manual.torproject.org/about/[Tor-Browser] (ein modifizierter Firefox) genutzt
+* Die Nutzung von Tor ist in Deutschland legal, siehe auch https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Darknet-und-Deep-Web/darknet-und-deep-web_node.html[Artikel] des BSI.
 * Gutes Video dazu: https://www.youtube.com/watch?v=QRYzre4bf7I
 
 
@@ -1669,7 +1678,7 @@ image::wrap-up-1.svg[width=900, align="center"]
 |
 --
 [.step]
-* Browser will Host / Domäne in eine IP-Adresse (des entsprechenden Servers) auflösen und fragt das Betriebssystem nach der IP-Adresse.
+* Browser auf dem Client will Host / Domäne in eine IP-Adresse des entsprechenden Servers auflösen und fragt das Betriebssystem nach der IP-Adresse.
 * Betriebssystem will IP-Adresse des DNS-Resolvers (im gleichen Subnetz) auflösen und sendet ARP-Anfrage (in Ethernet verpackt) per Broadcast in das Subnetz.
 * DNS-Resolver antwortet mit seiner MAC-Adresse.
 --
@@ -1688,7 +1697,7 @@ image::wrap-up-2.svg[width=900, align="center"]
 |
 --
 [.step]
-* Betriebssystem sendet DNS-Anfrage (in UDP, IP und Ethernet verpackt) über den Switch an den DNS-Resolver.
+* Client sendet DNS-Anfrage (in UDP, IP und Ethernet verpackt) über den Switch an den DNS-Resolver.
 * DNS-Resolver löst den angefragten Namen iterativ auf (wenn er nicht im Cache ist) und antwortet mit der IP-Adresse des Hosts / der Domäne.
 --
 |===
@@ -1708,9 +1717,9 @@ image::wrap-up-3.svg[width=900, align="center"]
 |
 --
 [.step]
-* Betriebssystem will SYN-Segment an die IP-Adresse des Servers senden, stellt fest, dass sich die IP-Adresse ausserhalb des Subnetzes befindet und schickt das Segment (in IP und Ethernet verpackt) an den Router im Subnetz.
+* Client will SYN-Segment an die IP-Adresse des Servers senden, stellt fest, dass sich die IP-Adresse ausserhalb des Subnetzes befindet und schickt das Segment (in IP und Ethernet verpackt) an den Router im Subnetz.
 * Router bestimmt anhand der IP-Adresse den weiteren Weg und leitet das IP-Paket weiter. Dieser Vorgang wiederholt sich bis das IP-Paket den Server erreicht.
-* Server antwortet mit einem SYN-ACK-Segment und das Betriebssystem darauf mit einem ACK-Segment => Verbindung ist aufgebaut.
+* Server antwortet mit einem SYN-ACK-Segment und der Client darauf mit einem ACK-Segment => Verbindung ist aufgebaut.
 --
 |===
 
@@ -1742,7 +1751,7 @@ image::wrap-up-4.svg[width=900, align="center"]
 * _TCP / IP Illustrated_
 * _HTTP: The Definitive Guide_ und _Learning HTTP/2: A Practical Guide for Beginners_
 * RFCs / IEEE-Spezifikationen
-* MVHS-Kurs https://www.mvhs.de/kurse/it-digitales/it-sicherheit-datenschutz-460-C-T488700[_Meine Daten im Netz - wie kann ich sie schützen?_]
+* MVHS-Kurs _Meine Daten im Netz - wie kann ich sie schützen?_
 
 
 <<<
@@ -1763,13 +1772,15 @@ image::wrap-up-4.svg[width=900, align="center"]
 [.step]
 * Sicherheitsaspekte
 [.step]
-** Verschlüsselung / Zertifikate / Signaturen
 ** Authentifizierung (Methoden, Protokolle wie LDAP, Kerberos, OIDC, SAML)
 ** Firewalls
 ** Intrusion-Detection-Systeme
 ** Angriffsarten ((D)DOS, Spoofing, Cache Poisoning...)
-** VPNs
 
 
 <<<
 == Vielen Dank!
+Unterlagen als PDF: https://web.tresorit.com/l/ptxCG#Lv3saPxmUNn9xUFqBY7Dsw
+
+// QR code created with https://www.qrcode-monkey.com/
+image::download-link.svg[width=600, align="center"]
