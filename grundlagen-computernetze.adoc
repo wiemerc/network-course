@@ -20,6 +20,7 @@
 // TODO: Bilder / Screenshots auf Folien mit den Kapitelüberschriften / Übungen
 // TODO: Evtl. Sequenzdiagramme auf Theme lightgray umstellen
 // TODO: Bilder ohne Rahmen
+// TODO: Warum sind an der MVHS manche Bilder schwarz?
 <<<
 == Allgemeines
 
@@ -1097,13 +1098,12 @@ Content-Length: 41
 
 // @startebnf
 // !theme lightgray
-// URL = ("http" | "https" | "..."), "://", [["<Benutzer>:<Passwort@"], "<Hostname / IP-Adresse>", [":<Port>"]], "<Pfad>", ["#<Fragment>"], ["?<Query String>"];
+// URL = ("http" | "https" | "..."), "://", ["<Hostname / IP-Adresse>", [":<Port>"]], "<Pfad>", ["#<Fragment>"], ["?<Query String>"];
 // @endebnf
 image::url-syntax.svg[width=1800, align="center"]
 
 [.step]
 * _Schema_, das die Zugriffsmethode definiert, z. B. `http`
-* optional Benutzer und Passwort für die Authentifizierung (Alternative: `Authorization`-Header)
 * Host = Domäne oder Server, kann ein Name oder eine IP-Adresse sein
 * optional eine Portnummer (Standard: HTTP = 80, HTTPS = 443)
 * Pfad zu der Ressource, beginnt mit einem Schrägstrich
@@ -1117,7 +1117,7 @@ image::url-syntax.svg[width=1800, align="center"]
 | URL | Beschreibung
 
 | https://en.wikipedia.org/wiki/URL | einfache URL mit HTTPS
-| http://hansi:hansi123@localhost:8080/index.html#abc | URL mit Benutzer / Passwort, Portnummer und Fragment
+| http://localhost:8080/index.html#abc | URL mit Portnummer und Fragment
 | http://localhost/index.html?bla=123&blub=456 | URL mit einem Query String
 |===
 
@@ -1423,6 +1423,7 @@ image::asymmetric-encryption.svg[width=500, align="left"]
 * enthalten
 ** öffentlichen Schlüssel eines Schlüsselpaares (für asymmetrische Verschlüsselung) und
 ** Bestätigung (in Form einer digitalen Signatur) der Identität des Schlüsselbesitzers durch eine Zertifizierungsstelle (_Certificate Authority_, CA)
+* besitzen ein Ablaufdatum
 * Server besitzt immer ein Zertifikat, Client kann eines besitzen (_Mutual TLS_, mTLS)
 * werden bei TLS für die Authentifizierung verwendet
 
@@ -1441,7 +1442,7 @@ image::asymmetric-encryption.svg[width=500, align="left"]
 
 
 <<<
-== TLS: Handshake
+== TLS: Handshake (1)
 [.step]
 * baut eine neue TLS-Verbindung **Ende zu Ende** (zwischen den Anwendungen) auf (wie der Handshake bei TCP)
 * Ziel: Austausch der Schlüssel für die symmetrische Verschlüsselung und die Berechnung der MACs
@@ -1450,7 +1451,18 @@ image::asymmetric-encryption.svg[width=500, align="left"]
 ** Aushandeln von Version und _Cipher Suite_ = Satz von Algorithmen, die verwendet werden für Schlüsselaustausch, Verschlüsselung und MACs
 ** Authentifizierung des Servers und optional des Clients mit Hilfe des Zertifikats
 ** Austausch / Berechnung der Schlüssel für diese Verbindung, der sogenannten _Sitzungsschlüssel_ (_Session Keys_), zwei Schlüssel pro Richtung, je einer für Verschlüsselung und MAC
-* Genauer Ablauf hängt von der TLS-Version und den verwendeten Algorithmen ab, detaillierte Erklärung: https://www.youtube.com/watch?v=25_ftpJ-2ME und https://tls13.xargs.org/
+
+
+<<<
+== TLS: Handshake (2)
+[.step]
+* Browser (und andere Programme, die TLS benutzen) betrachten ein Zertifikat als gültig wenn das Zertifikat
+[.step]
+** von einer CA ausgestellt wurde, der vertraut wird,
+** es noch nicht abgelaufen ist,
+** es für den Domänen- bzw. Hostnamen gültig ist (_Common Name_ (CN) oder _Subject Alternative Name_ (SAN) müssen dem Domänen- oder Hostnamen entsprechen) und
+** es nicht zurückgerufen wurde (siehe https://de.wikipedia.org/wiki/Online_Certificate_Status_Protocol[OCSP] und https://de.wikipedia.org/wiki/Zertifikatsperrliste[CRL]).
+* Genauer Ablauf des Handshakes hängt von der TLS-Version und den verwendeten Algorithmen ab, detaillierte Erklärung: https://www.youtube.com/watch?v=25_ftpJ-2ME und https://tls13.xargs.org/
  
  
 <<<
@@ -1591,7 +1603,7 @@ Das VPN stellt eine sichere "Leitung" zur Verfügung.
  
 |
 --
-VPN als Dienstleistung für Verbraucher
+VPN als Dienstleistung für Kunden
 
 // TODO: Server im Netz des Anbieters notwendig?
 image::vpn-service.svg[width=800, align="center"]
@@ -1780,7 +1792,8 @@ image::wrap-up-4.svg[width=900, align="center"]
 
 <<<
 == Vielen Dank!
-Unterlagen als PDF: https://web.tresorit.com/l/ptxCG#Lv3saPxmUNn9xUFqBY7Dsw
+Unterlagen als PDF:
 
 // QR code created with https://www.qrcode-monkey.com/
+// TODO: Update QR code
 image::download-link.svg[width=600, align="center"]
