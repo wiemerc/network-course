@@ -1,3 +1,5 @@
+// cSpell:dictionaries: de-de
+// cSpell:maxNumberOfProblems: 999
 = Grundlagen von Computernetzen
 :imagesdir: images
 // To turn off figure numbering
@@ -413,7 +415,7 @@ image::net-link-layer.svg[width=1600, align="center"]
 == Tool: Wireshark
 [.step]
 * ist *das* Tool zum Analysieren von Netzwerk-Protokollen und -Problemen
-* kann Netzwerkverkehr live an lokalen Netzwerkschnittstellen mitlesen oder Dateien mit mitgeschnittenem Netzwerkverkehr (im PCAP-Format) einlesen
+* kann Netzwerkverkehr live an lokalen Netzwerkschnittstellen mitlesen oder Dateien mit aufgezeichnetem Netzwerkverkehr (im PCAP-Format) einlesen
 * Pakete / Frames werden als Liste und in einer Detailansicht in der GUI angezeigt und können nach vielen Kriterien gefiltert werden
 * Zusätzlich können Datenströme (z. B. TCP, HTTP, VoIP) extrahiert und Diagramme (z. B. zeitlicher Verlauf der TCP-Sequenznummern) erstellt werden
 * kann alle bekannten und sehr viele weniger bekannte Protokolle decodieren und analysieren
@@ -421,7 +423,7 @@ image::net-link-layer.svg[width=1600, align="center"]
 
 
 <<<
-== Übung: Arbeiten mit Wireshark, `ping`
+== Aufbau des Testnetzes
 [cols="a,a", frame=none, grid=none]
 |===
 |
@@ -437,6 +439,25 @@ image::test-network.svg[width=800, align="center", frame="none"]
 * Virtuelle Maschine benutzt die Netzwerkschnittstelle des PCs mit, aber mit eigener IP-Adresse.
 --
 |===
+
+
+<<<
+== Wo bekomme ich Hilfe zu den Tools?
+[.step]
+* Hilfetexte der Programme (meistens `-h` oder `--help`)
+* Man(ual) Pages (`man <Tool>`)
+* Google, ChatGPT, GitHub Copilot...
+* Cheat Sheets, z. B. https://cheat.sh/ oder https://tldr.sh/
+
+
+<<<
+== Übung: Arbeiten mit Wireshark und `ip`
+**Aufgaben / Fragen:**
+[.step]
+* Demo: Aufzeichnen und Analysieren von Netzwerkverkehr mit Wireshark (Aufbau der GUI, Anpassen der Darstellung, Aufzeichnen, Filtern)
+* Was ist die MAC- und IP-Adresse Ihrer VM?
+* Was ist im ARP-Cache gespeichert?
+
 
 <<<
 == Internetschicht
@@ -676,7 +697,13 @@ image::net-internet-layer.svg[width=1600, align="center"]
 
 
 <<<
-== Übung: `ip`, _Optional_: Routing und ICMP
+== Übung: Pingen eines Rechners
+**Aufgaben / Fragen:**
+[.step]
+* Pingen Sie die VM Ihres Nachbarn an und analysieren den Netzwerkverkehrs in Wireshark.
+* Was sehen Sie? Welche Protokolle sind involviert?
+* Welche Routen gibt es in der VM? Welche Route nehmen die Ping-Pakete?
+* Wie verändert sich der ARP-Cache Ihrer VM?
 
 
 <<<
@@ -723,7 +750,10 @@ image::udp-header.svg[width=600, align="center"]
 
 
 <<<
-== _Optional_: Übung: `traceroute`
+== _Optional_: Übung: Arbeiten mit `traceroute`
+**Aufgaben / Fragen:**
+[.step]
+* Ermitteln Sie die Routen zu wireshark.org und www.govt.nz und analysieren Sie den Netzwerkverkehrs in Wireshark. Achten Sie besonders auf die Portnummern und die TTL der ausgehenden Pakete. Wie werden die ausgehenden Pakete beantwortet?
 
 
 <<<
@@ -864,6 +894,11 @@ image::net-dns.svg[width=1600, align="center"]
 
 <<<
 == Übung: `dig`
+**Aufgaben / Fragen:**
+[.step]
+* Welche IP-Adresse hat die Domäne Ihrer Firma oder einer Firma / Organisation, die Sie interessiert? Hat die Domäne auch eine IPv6-Adresse?
+* Welche(r) Mail-Server ist / sind für diese Domäne zuständig?
+* Demo: Nachstellen der iterativen Auflösung eines Namens
 
 
 <<<
@@ -1028,14 +1063,20 @@ image::net-transport-layer.svg[width=1600, align="center"]
 <<<
 == Tool: `netcat`
 [.step]
-* Kommandozeilentool zum Testen von und Fehlersuche in Netzwerken
+* Kommandozeilentool zum Testen von und Fehlersuche in Netzwerken auf der Transportschicht
 * kann sich mit beliebigen UDP- und TCP-Ports verbinden und kann als Server gestartet werden
 * liest Daten von der Standardeingabe (Terminal) und sendet sie über UDP oder TCP und schreibt empfangene Daten auf die Standardausgabe (Terminal)
 * nützlich unter anderem zum Testen, ob eine Verbindung zu einem bestimmten Port möglich ist (oder z. B. von einer Firewall blockiert wird)
 
 
 <<<
-== Übung: `netcat` und `netstat`
+== Übung: Aubau einer TCP-Verbindung mit `netcat`
+**Aufgaben / Fragen:**
+[.step]
+* Bitten Sie Ihren Nachbarn, `netcat` in seiner VM als Server zu starten, verbinden Sie sich mit `netcat` mit dieser VM und analysieren sie den Netzwerkverkehr in Wireshark. Achten Sie besonders auf die Flags und die Sequenznummern.
+* In welchem Zustand befindet sich der Server-Port bevor und während eine Verbindung besteht?
+* Wie wird ein Verbindungsversuch beantwortet wenn kein Server läuft?
+
 
 
 <<<
@@ -1270,7 +1311,20 @@ image::cookies-example.svg[width=1200, align="center"]
 
 
 <<<
-== Übung: `curl`, Browser-Tools
+== Übung: HTTP-Verkehr im Browser analysieren
+**Aufgaben / Fragen:**
+[.step]
+* Öffnen Sie eine Webseite Ihrer Wahl und analysieren Sie den HTTP-Verkehr mit den _Werkzeugen für Web-Entwickler_ (Tab _Netzwerkanalyse_). Welche (interessanten) Header sehen Sie? Arbeitet die Webseite mit Cookies?
+
+
+<<<
+== Tool: `curl`
+[.step]
+* Kommandozeilen-Client für HTTP(S)
+* kann zum Testen (z. B. ob eine bestimmte URL erreichbar ist), zur Fehlersuche und zum Automatisieren von Aufgaben (in Scripts, z. B. Übertragen von Dateien, Nutzen eines Webdienstes (API)) verwendet werden
+* unterstützt alle HTTP-Methoden (GET, POST...) und alle gängigen Authentifizierungsarten, Header können gesetzt, Daten gesendet und empfangen werden
+* Status-Informationen und empfangene Header werden auf die Standardausgabe (Terminal) ausgegeben.
+* Die zu sendenden Daten können von der Standardeingabe oder aus einer Datei gelesen, die empfangenen Daten auf die Standardausgabe oder in eine Datei geschrieben werden.
 
 
 <<<
@@ -1467,6 +1521,15 @@ image::asymmetric-encryption.svg[width=500, align="left"]
  
 <<<
 == Übung: Zertifikate der MVHS und einer Bank vergleichen
+**Aufgaben / Fragen:**
+[.step]
+* Welche Art von Zertifikat besitzen die MVHS und die Bank?
+* Von wem wurden die Zertifikate ausgestellt?
+* Wie lange sind sie gültig?
+
+
+<<<
+== _Optional_: Übung: Nutzen eines Web-Dienstes (einer API) mit `curl`
 
 
 <<<
@@ -1792,8 +1855,179 @@ image::wrap-up-4.svg[width=900, align="center"]
 
 <<<
 == Vielen Dank!
-Unterlagen als PDF:
+**Unterlagen als PDF:**
 
 // QR code created with https://www.qrcode-monkey.com/
 // TODO: Update QR code
 image::download-link.svg[width=600, align="center"]
+
+
+<<<
+== Anhang: Detaillierte Beschreibung der Übungen
+// TODO: Umstellen auf WSL
+
+
+<<<
+== Einrichten der VM
+* Kurs-Verzeichnis (nur mit VM und `uebungen.adoc`) nach `C:\benutzer\kurs\` und auf Netzlaufwerk kopieren oder von Tresorit herunterladen
+* Teilnehmer: Kurs-Verzeichnis vom Netzlaufwerk nach `C:\benutzer\kurs\` kopieren
+* VM als Appliance importieren
+* in den Netzwerk-Einstellungen der VM einmal richtiges Interface auswählen
+* _Optional_: Putty installieren
+
+
+<<<
+== Arbeiten mit `ip`
+[cols="1,2,2"]
+|===
+| Aktion | Befehle | Ergebnisse
+
+| lokale MAC- und IP-Adresse anzeigen
+| `ip addr`
+| MAC- und IP-Adresse, IPv4-Adresse des Bridge-Interfaces ist dynamisch zugewiesen (über DHCP), IPv6-Adresse ist link-lokale Adressen => die unteren 3 Bytes kommen von der MAC-Adresse
+
+| ARP-Cache anzeigen
+| `ip neigh`
+| Paare von IP- und MAC-Adresse, möglicherweise in verschiedenen Zuständen (`REACHABLE`, `STALE`)
+|===
+
+
+<<<
+== Pingen eines Rechners
+[cols="1,2,2"]
+|===
+| Aktion | Befehle | Ergebnisse
+
+| alle Routen bzw. Route zum Ziel anzeigen
+| `ip route` bzw. `ip route get 192.168.x.x`
+| Liste der Routen mit Default-Route bzw. Route für die IP-Adresse
+
+| ARP-Cache leeren und anzeigen
+| `sudo ip neigh flush all` und `ip neigh`
+| kein Eintrag für Ziel vorhanden
+
+| Host anpingen
+| Verkehr mit Wireshark aufzeichnen, `ping -c3 192.168.x.x`, `ip neigh`
+| 1x ARP Request / Reply, 3x ICMP Echo Request / Reply, Requests kommen von der MAC- bzw. IP-Adresse des Interfaces in der VM (evtl. zweiter ARP Request mit der MAC-Adresse des Kurs-Rechners), Eintrag für Ziel im Cache
+|===
+
+
+<<<
+== _Optional_: Arbeiten mit `traceroute`
+[cols="1,2,2"]
+|===
+| Aktion | Befehle | Ergebnisse
+
+| Ermitteln der Route zu wireshark.org und zu www.govt.nz
+| Verkehr mit Wireshark aufzeichnen und `traceroute -q1 wireshark.org` und `traceroute -q1 www.govt.nz` (VMs müssen Internet-Verbindung haben)
+| UDP-Pakte zu aufsteigenden Ports, aufsteigende TTL, werden mit ICMP Time Exceeded bzw. mit Destination Unreachable beantwortet
+|===
+
+
+<<<
+== Arbeiten mit `dig`
+[cols="1,2,2"]
+|===
+| Aktion | Befehle | Ergebnisse
+
+| IP-Adressen, Mail-Server nachschlagen
+| `dig www.mvhs.de`, `dig -t AAAA www.heise.de`, `dig -t MX mvhs.de`
+| nur www.heise.de hat eine IPv6-Adresse, unterschiedliche TTLs
+
+| Reverse Lookup
+| `dig -x 8.8.4.4` bzw. `dig -t PTR 4.4.8.8.in-addr.arpa`
+| gibt den Namen dns.google zurück
+
+| Service Discovery
+| `dig -t SRV _http._tcp.dns-sd.org`
+| gibt Namen des Hosts zurück, der den Dienst _http_ in der Domäne .dns-sd.org anbietet (= Web Server)
+|===
+
+
+<<<
+== Iterative Auflösung eines Namens
+[cols="1,2,2"]
+|===
+| Aktion | Befehle | Ergebnisse
+
+// yq-Befehl: yq '.[] | .message.response_message_data | pick(["ANSWER_SECTION", "AUTHORITY_SECTION", "ADDITIONAL_SECTION"])'
+| Anfrage an einen der Root-Server (hier A)
+| `dig +norecurse +all +yaml www.stmd.bayern.de @198.41.0.4`
+| keine Antwort, aber Liste mit Namen und IP-Adressen der Name Server für .de
+| Anfrage an einen der Server für .de (hier S)
+| `dig +norecurse +all +yaml www.stmd.bayern.de @195.243.137.26`
+| keine Antwort, aber Liste mit Namen und IP-Adressen der Name Server für .bayern.de
+| Anfrage an einen der Server für .bayern.de
+| `dig +norecurse +all +yaml www.stmd.bayern.de @195.200.70.121`
+| Antwort mit CNAME- und A-Record (anscheinend sind die Server von .bayern.de auch für die Subdomänen zuständig (bilden einen _Zone_))
+|===
+
+
+<<<
+== Arbeiten mit `netcat` und `netstat` (1)
+[cols="1,2,2"]
+|===
+| Aktion | Befehle | Ergebnisse
+
+| Testen, ob eine Verbindung möglich ist, ohne Daten zu übertragen
+| `nc -vz 192.168.x.x 8080`
+| Bestätigung oder Fehlermeldung von `netcat`, Verbindungsauf- und -abbau bzw. RST
+
+| Verbindungsversuch zu einem geschlossenen Port
+| Verkehr mit Wireshark aufzeichnen und `nc -v 192.168.x.x 8080`
+| Fehlermeldung von `netcat`, SYN wird mit RST beantwortet
+
+| `netcat` als Server starten
+| `nc -l 192.168.x.x 8080`
+| -
+|===
+
+
+<<<
+== Arbeiten mit `netcat` und `netstat` (2)
+[cols="1,2,2"]
+|===
+| Aktion | Befehle | Ergebnisse
+
+| Status mit `netstat` überprüfen
+| `netstat -tapn \| grep :8080` (Alternative: `ss -tapn sport = 8080`)
+| Verbindung ist im Zustand `LISTEN`
+
+| mit Server verbinden (einer der Teilnehmer)
+| Verkehr mit Wireshark aufzeichnen und `nc -v 192.168.x.x 8080`
+| Bestätigung von `netcat`, Handshake
+
+| Status mit `netstat` überprüfen
+| `netstat -tapn \| grep :8080`
+| Verbindung ist im Zustand `ESTAB`
+|===
+
+
+<<<
+== Arbeiten mit `netcat` und `netstat` (3)
+[cols="1,2,2"]
+|===
+| Aktion | Befehle | Ergebnisse
+
+| Daten übertragen
+| Text eingeben + RETURN
+| Text wird vom Server ausgegeben, Daten-Segment mit PSH, wird mit ACK beantwortet, Sequenznummer = Länge + 1
+
+| Verbindung schliessen
+| CTRL-C eingeben, auf Client- oder Server-Seite
+| `netcat` beendet sich, Verbindungsabbau mit FIN (zweites FIN möglicherweise mit ACK zusammengefasst)
+|===
+
+
+<<<
+== _Optional_: Web-Dienst / API mit `curl` nutzen (Geolokalisierung)
+[cols="1,2,2"]
+|===
+| Aktion | Befehle | Ergebnisse
+
+| API aufrufen
+// API-Schlüssel: a7987e52a10e420499a23e5856336854
+// TODO: API-Schlüssel zurückziehen / erneuern
+| `curl -v -X GET -H 'Accept: application/json' 'https://api.ipgeolocation.io/ipgeo?apiKey=xxx&ip=84.246.120.161'` bzw. `curl -s -H 'Accept: application/json' 'https://api.ipgeolocation.io/ipgeo?apiKey=xxx&ip=84.246.120.161' \| jq`
+| HTTP-Methode kann mit `-X` angegeben werden, Header mit `-H`, IP-Adresse (und der API-Schlüssel) sind Parameter im Query-String, empfangene Daten  (in diesem Fall im JSON-Format) werden auf das Terminal ausgeben
+|===

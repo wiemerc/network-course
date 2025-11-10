@@ -22,13 +22,13 @@ svg:
 # TODO: Add SVG images generated from PDF images to dependencies
 html: grundlagen-computernetze.html
 
-pdf: grundlagen-computernetze.pdf uebungen.pdf
+pdf: grundlagen-computernetze.pdf
 
 zip: pdf
-	zip -r grundlagen-computernetze-`date +%Y%m%d` grundlagen-computernetze.pdf uebungen.pdf traces/
+	zip -r grundlagen-computernetze-`date +%Y%m%d` grundlagen-computernetze.pdf traces/
 
 usb: html
-	cp -r images traces grundlagen-computernetze.adoc grundlagen-computernetze.html uebungen.adoc /Volumes/CONSTI/Kurse/grundlagen-computernetze/
+	cp -r images traces grundlagen-computernetze.adoc grundlagen-computernetze.html /Volumes/CONSTI/Kurse/grundlagen-computernetze/
 
 clean:
 	rm -f *.html *.pdf
