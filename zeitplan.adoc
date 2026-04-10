@@ -11,6 +11,7 @@
 | x | DNS | 0,75
 |===
 
+// TODO: Zeitplan aktualisieren, DNS eher komplett am 1. Tag
 == Tag 2 - 6,5
 |===
 | x | DNS | 0,75
