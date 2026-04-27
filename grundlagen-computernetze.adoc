@@ -275,7 +275,7 @@ image::network-elements-layers.svg[width=1000, align="center"]
 [.step]
 * _Latenz_ = Zeit, die eine Dateneinheit (Bit, Frame, Paket) braucht, um zwischen zwei Netzelementen übertragen zu werden, gemessen z. B. in Milli- oder Mikrosekunden
 * Analogie: Zeit, die ein LKW für den Weg zwischen zwei Städten braucht, abhängig von der Entfernung und der Dauer notwendiger Zwischenstopps, z. B. an Tankstellen oder Mautstationen (= Netzelemente auf dem Weg, z. B. Switches oder Router)
-* Niedrige Latenz ist wichtig für interaktive Anwendungen, z. B. Spiele oder Remote-Zugriff.
+* Niedrige Latenz ist wichtig für interaktive Anwendungen, z. B. Videokonferenzen, Spiele oder Remote-Zugriff.
 
 
 <<<
@@ -728,7 +728,11 @@ image::net-internet-layer.svg[width=1600, align="center"]
 * ermöglicht einen verbindungslosen, ungesicherten Austausch von Nachrichten oder _Datagrammen_ zwischen *Anwendungen* auf (normalerweise) verschiedenen Hosts
 * keine Bestätigung empfangener Nachrichten oder wiederholte Übertragung (_Fire and forget_), fehlerhaft übertragene Daten werden normalerweise durch eine Prüfsumme erkannt 
 * Anwendungen werden durch _Portnummern_ eindeutig identifiziert => mehrere Anwendungen auf einem Host können gleichzeitig UDP nutzen (_Multiplexing_).
-* sinnvoll wenn der Verlust einzelner Nachrichten / Datagramme nicht kritisch ist, die sichere Übertragung durch ein darüber liegendes Protokoll (z. B. QUIC) sichergestellt wird oder für Multicast (weil keine Verbindung aufgebaut werden muss)
+* UDP ist sinnvoll
+[.step]
+** wenn eine geringe Latenz wichtiger ist als die garantierte Übertragung aller Nachrichten / Datagramme (Videokonferenzen, Spiele),
+** wenn die sichere Übertragung durch ein darüber liegendes Protokoll (z. B. QUIC) sichergestellt wird,
+** für Multicast (weil keine Verbindung aufgebaut werden muss).
 * Standard: https://datatracker.ietf.org/doc/html/rfc768[RFC 768]
 
 
@@ -1344,14 +1348,6 @@ image::cookies-example.svg[width=1200, align="center"]
 
 
 <<<
-== _Optional_: Streaming
-[.step]
-* Inhalte (Audio / Video) werden heute meistens über HTTP ausgeliefert.
-* am häufigsten genutzte Protokolle: _HTTP Live Streaming_ (HLS) und _Dynamic Adaptive Streaming over HTTP_ (DASH)
-* Streams werden codiert (Audio z. B. mit https://en.wikipedia.org/wiki/Advanced_Audio_Coding[AAC] oder MP3, Video üblicherweise mit https://en.wikipedia.org/wiki/H.264/MPEG-4_AVC[H.264]) und in Abschnitte / Segmente aufgeteilt und übertragen.
-
-
-<<<
 == TLS
 
 
@@ -1572,6 +1568,7 @@ Proxy baut eine TCP-Verbindung zu dem Server auf (einen _Tunnel_, mit der CONNEC
 * Wie lange sind sie gültig?
 
 
+// TODO: QUIC ausführlicher beschreiben?
 <<<
 == QUIC
 [.step]
@@ -1582,6 +1579,14 @@ Proxy baut eine TCP-Verbindung zu dem Server auf (einen _Tunnel_, mit der CONNEC
 * Verbindung bleibt bestehen wenn sich die IP-Adressen der Endpunkte ändern, z. B. wenn ein Smartphone vom Mobilfunknetz ins WLAN wechselt.
 * Standard: https://datatracker.ietf.org/doc/html/rfc9000[RFC 9000]
 * Guter Artikel zum Thema TCP vs. QUIC: https://systemsapproach.substack.com/p/quic-is-not-a-tcp-replacement
+
+
+<<<
+== Streaming, Videokonferenzen
+[.step]
+* Streams werden codiert (Audio z. B. mit https://en.wikipedia.org/wiki/Advanced_Audio_Coding[AAC] oder MP3, Video üblicherweise mit https://en.wikipedia.org/wiki/H.264/MPEG-4_AVC[H.264]) und in Abschnitte / Segmente aufgeteilt und übertragen.
+* Streaming: Transport meistens über TCP / TLS oder UDP / QUIC und HTTP, mit den Protokollen _HTTP Live Streaming_ (HLS) oder _Dynamic Adaptive Streaming over HTTP_ (DASH)
+* Videokonferenzen: Transport meistens über UDP (wegen der geringeren Latenz) und _(Secure) Real-time Transport Protocol_ ((S)RTP)
 
 
 <<<
