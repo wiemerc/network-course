@@ -18,13 +18,24 @@
 :stem:
 
 
-// TODO: Folien mit Gliederung wie im Linux-Kurs
 // TODO: Netzelemente -> Systeme?
 // TODO: Bildunterschriften sind in der Präsi immer noch nicht kleiner, im PDF schon.
 // TODO: Evtl. Sequenzdiagramme auf Theme lightgray umstellen
 // TODO: Bilder ohne Rahmen
 <<<
-== Allgemeines
+== Grundlagen von Computernetzen
+1. **Allgemeines**
+2. Netzzugangsschicht: Ethernet, WLAN, ARP
+3. Internetschicht: IP, ICMP
+4. User Datagram Protocol (UDP)
+5. Domain Name System (DNS)
+6. Transmission Control Protocol (TCP)
+7. Hypertext Transfer Protocol (HTTP)
+8. Transport Layer Security (TLS)
+9. E-Mail
+10. Firewalls
+11. Virtual Private Networks (VPNs)
+12. Abschluss
 
 
 <<<
@@ -310,7 +321,19 @@ image::network-elements-layers.svg[width=1000, align="center"]
 
 
 <<<
-== Netzzugangsschicht: Ethernet, WLAN, ARP
+== Grundlagen von Computernetzen
+1. Allgemeines
+2. **Netzzugangsschicht: Ethernet, WLAN, ARP**
+3. Internetschicht: IP, ICMP
+4. User Datagram Protocol (UDP)
+5. Domain Name System (DNS)
+6. Transmission Control Protocol (TCP)
+7. Hypertext Transfer Protocol (HTTP)
+8. Transport Layer Security (TLS)
+9. E-Mail
+10. Firewalls
+11. Virtual Private Networks (VPNs)
+12. Abschluss
 
 
 <<<
@@ -462,7 +485,19 @@ image::test-network.svg[width=800, align="center", frame="none"]
 
 
 <<<
-== Internetschicht
+== Grundlagen von Computernetzen
+1. Allgemeines
+2. Netzzugangsschicht: Ethernet, WLAN, ARP
+3. **Internetschicht: IP, ICMP**
+4. User Datagram Protocol (UDP)
+5. Domain Name System (DNS)
+6. Transmission Control Protocol (TCP)
+7. Hypertext Transfer Protocol (HTTP)
+8. Transport Layer Security (TLS)
+9. E-Mail
+10. Firewalls
+11. Virtual Private Networks (VPNs)
+12. Abschluss
 
 
 <<<
@@ -568,7 +603,12 @@ image::ip-subnet-example-2.svg[width=1000, align="center"]
 Weitere Adressbereiche siehe https://en.wikipedia.org/wiki/Reserved_IP_addresses
 
 
-// TODO: NAT hier erklären
+<<<
+== Network Address Translation (NAT)
+[.step]
+* übersetzt IP-Adressen eines Netzes in die IP-Adressen eines anderen Netzes
+* Häufigste Anwendung: _IP Masquerading_ = (Viele) IP-Adressen eines privaten Netzes werden auf eine / wenige IP-Adresse(n) eines öffentlichen Netzes abgebildet (mit Hilfe unterschiedlicher UDP- / TCP-Ports) => Einsparen von öffentlichen IPv4-Adressen.
+* Beispiel: WLAN-Router zuhause: Angeschlossene Geräte (Laptop, Handy usw.) bekommen IP-Adressen im privaten Netz 192.168.0.0/16, der Router kommuniziert mit dem Internet über eine öffentliche IP-Adresse.
 
 
 <<<
@@ -715,11 +755,19 @@ image::net-internet-layer.svg[width=1600, align="center"]
 
 
 <<<
-== Transport- und Anwendungsschicht
-
-
-<<<
-== User Datagram Protocol (UDP)
+== Grundlagen von Computernetzen
+1. Allgemeines
+2. Netzzugangsschicht: Ethernet, WLAN, ARP
+3. Internetschicht: IP, ICMP
+4. **User Datagram Protocol (UDP)**
+5. Domain Name System (DNS)
+6. Transmission Control Protocol (TCP)
+7. Hypertext Transfer Protocol (HTTP)
+8. Transport Layer Security (TLS)
+9. E-Mail
+10. Firewalls
+11. Virtual Private Networks (VPNs)
+12. Abschluss
 
 
 <<<
@@ -771,7 +819,19 @@ image::udp-header.svg[width=600, align="center"]
 
 
 <<<
-== Domain Name System (DNS)
+== Grundlagen von Computernetzen
+1. Allgemeines
+2. Netzzugangsschicht: Ethernet, WLAN, ARP
+3. Internetschicht: IP, ICMP
+4. User Datagram Protocol (UDP)
+5. **Domain Name System (DNS)**
+6. Transmission Control Protocol (TCP)
+7. Hypertext Transfer Protocol (HTTP)
+8. Transport Layer Security (TLS)
+9. E-Mail
+10. Firewalls
+11. Virtual Private Networks (VPNs)
+12. Abschluss
 
 
 <<<
@@ -918,7 +978,19 @@ image::net-dns.svg[width=1600, align="center"]
 
 
 <<<
-== Transmission Control Protocol (TCP)
+== Grundlagen von Computernetzen
+1. Allgemeines
+2. Netzzugangsschicht: Ethernet, WLAN, ARP
+3. Internetschicht: IP, ICMP
+4. User Datagram Protocol (UDP)
+5. Domain Name System (DNS)
+6. **Transmission Control Protocol (TCP)**
+7. Hypertext Transfer Protocol (HTTP)
+8. Transport Layer Security (TLS)
+9. E-Mail
+10. Firewalls
+11. Virtual Private Networks (VPNs)
+12. Abschluss
 
 
 <<<
@@ -1098,11 +1170,23 @@ image::net-transport-layer.svg[width=1600, align="center"]
 
 
 <<<
-== HTTP
+== Grundlagen von Computernetzen
+1. Allgemeines
+2. Netzzugangsschicht: Ethernet, WLAN, ARP
+3. Internetschicht: IP, ICMP
+4. User Datagram Protocol (UDP)
+5. Domain Name System (DNS)
+6. Transmission Control Protocol (TCP)
+7. **Hypertext Transfer Protocol (HTTP)**
+8. Transport Layer Security (TLS)
+9. E-Mail
+10. Firewalls
+11. Virtual Private Networks (VPNs)
+12. Abschluss
 
 
 <<<
-== Hypertext Transfer Protocol (HTTP)
+== HTTP
 [.step]
 * ist **das** Transportprotokoll für Webseiten, -anwendungen und -dienste und die Basis für das Web
 * kann sowohl Text als auch beliebige binäre Daten (Audio, Video, Programme...) übertragen
@@ -1350,11 +1434,23 @@ image::cookies-example.svg[width=1200, align="center"]
 
 
 <<<
-== TLS
+== Grundlagen von Computernetzen
+1. Allgemeines
+2. Netzzugangsschicht: Ethernet, WLAN, ARP
+3. Internetschicht: IP, ICMP
+4. User Datagram Protocol (UDP)
+5. Domain Name System (DNS)
+6. Transmission Control Protocol (TCP)
+7. Hypertext Transfer Protocol (HTTP)
+8. **Transport Layer Security (TLS)**
+9. E-Mail
+10. Firewalls
+11. Virtual Private Networks (VPNs)
+12. Abschluss
 
 
 <<<
-== Transport Layer Security (TLS)
+== TLS
 [.step]
 * setzt auf TCP (oder als DTLS auf UDP) auf und bietet auf der Transportschicht
 [.step]
@@ -1597,7 +1693,19 @@ Proxy baut eine TCP-Verbindung zu dem Server auf (einen _Tunnel_, mit der CONNEC
 
 
 <<<
-== _Optional_: E-Mail
+== Grundlagen von Computernetzen
+1. Allgemeines
+2. Netzzugangsschicht: Ethernet, WLAN, ARP
+3. Internetschicht: IP, ICMP
+4. User Datagram Protocol (UDP)
+5. Domain Name System (DNS)
+6. Transmission Control Protocol (TCP)
+7. Hypertext Transfer Protocol (HTTP)
+8. Transport Layer Security (TLS)
+9. **E-Mail**
+10. Firewalls
+11. Virtual Private Networks (VPNs)
+12. Abschluss
 
 
 <<<
@@ -1638,7 +1746,19 @@ image::email-architecture.svg[width=900, align="center"]
 
 
 <<<
-== Firewalls
+== Grundlagen von Computernetzen
+1. Allgemeines
+2. Netzzugangsschicht: Ethernet, WLAN, ARP
+3. Internetschicht: IP, ICMP
+4. User Datagram Protocol (UDP)
+5. Domain Name System (DNS)
+6. Transmission Control Protocol (TCP)
+7. Hypertext Transfer Protocol (HTTP)
+8. Transport Layer Security (TLS)
+9. E-Mail
+10. **Firewalls**
+11. Virtual Private Networks (VPNs)
+12. Abschluss
 
 
 <<<
@@ -1682,29 +1802,37 @@ image::email-architecture.svg[width=900, align="center"]
 
 
 <<<
-== Firewalls: Network Address Translation (NAT)
-[.step]
-* Sonderfall einer Firewall: Übersetzt IP-Adressen eines Netzes in die IP-Adressen eines anderen Netzes
-* Häufigste Anwendung: _IP Masquerading_ = (Viele) IP-Adressen eines privaten Netzes werden auf eine / wenige IP-Adresse(n) eines öffentlichen Netzes abgebildet (mit Hilfe unterschiedlicher UDP- / TCP-Ports) => Einsparen von öffentlichen IPv4-Adressen.
-* Beispiel: WLAN-Router zuhause: Angeschlossene Geräte (Laptop, Handy usw.) bekommen IP-Adressen im privaten Netz 192.168.0.0/16, der Router kommuniziert mit dem Internet über eine öffentliche IP-Adresse.
-
-
-<<<
 == Netzwerk mit Firewalls
 image::net-firewalls.svg[width=1600, align="center"]
 
 
 <<<
-== _Optional_: Virtual Private Networks (VPNs)
+== Grundlagen von Computernetzen
+1. Allgemeines
+2. Netzzugangsschicht: Ethernet, WLAN, ARP
+3. Internetschicht: IP, ICMP
+4. User Datagram Protocol (UDP)
+5. Domain Name System (DNS)
+6. Transmission Control Protocol (TCP)
+7. Hypertext Transfer Protocol (HTTP)
+8. Transport Layer Security (TLS)
+9. E-Mail
+10. Firewalls
+11. **Virtual Private Networks (VPNs)**
+12. Abschluss
+
+
+<<<
+== Virtual Private Networks (VPNs)
 [.step]
 * sind virtuelle Netze einer Firma / Organisation oder eines VPN-Anbieters auf Basis des Internets => nutzen keine eigenen Netzelemente und Verbindungen sondern das Internet als Transportmedium
 * bieten einen sicheren _Tunnel_ durch ein unsicheres Netz (das Internet) => Authentifizierung, Verschlüsselung und Integrität
 * verwenden als Protokoll entweder https://en.wikipedia.org/wiki/Internet_Protocol_Security[_IPsec_], https://en.wikipedia.org/wiki/WireGuard[_WireGuard_], https://en.wikipedia.org/wiki/OpenVPN[_OpenVPN_] oder (D)TLS
-* auf der Client-Seite entweder in einem eigenen VPN-Client (IPsec / WireGuard / OpenVPN, üblicherweise wird der komplette Verkehr getunnelt) oder in einer Browser-Erweiterung (TLS, teilweise wird nur HTTP(S) getunnelt) implementiert
+* auf der Client-Seite entweder in einem eigenen VPN-Client (IPsec / WireGuard / OpenVPN (D)TLS, üblicherweise wird der komplette Verkehr getunnelt) oder in einer Browser-Erweiterung (TLS, teilweise wird nur HTTP(S) getunnelt) implementiert
 
 
 <<<
-== _Optional_: VPNs - Anwendungsfälle
+== VPNs - Anwendungsfälle
 [cols="a,a", frame=none, grid=none]
 |===
 |
@@ -1728,7 +1856,7 @@ Das VPN arbeitet so ähnlich wie ein Proxy.
 
 
 <<<
-== _Optional_: VPN-Dienste - Was bieten sie? (1)
+== VPN-Dienste - Was bieten sie? (1)
 [.step]
 * Verschleiern der IP-Adresse (Gegenstelle der Kommunikation sieht eine IP-Adresse des VPN-Anbieters und nicht die IP-Adresse des Clients) =>
 [.step]
@@ -1739,7 +1867,7 @@ Das VPN arbeitet so ähnlich wie ein Proxy.
 
 
 <<<
-== _Optional_: VPN-Dienste - Was bieten sie ? (2)
+== VPN-Dienste - Was bieten sie ? (2)
 [.step]
 * Verschlüsseln des Verkehrs vom Client (Laptop, Handy...) bis zum VPN-Gateway des VPN-Anbieters =>
 [.step]
@@ -1749,7 +1877,7 @@ Das VPN arbeitet so ähnlich wie ein Proxy.
 
 
 <<<
-== _Optional_: Alternative zu VPNs - Tor (1)
+== Alternative zu VPNs - Tor (1)
 [.step]
 * ist ein Netzwerk von Proxies zur (relativ) anonymen Nutzung des Internets
 * verwendet das sogenannte https://de.wikipedia.org/wiki/Onion-Routing[_Onion-Routing_] => Verbindung zwischen Client und Server wird über drei zufällig ausgewählte, hintereinander geschaltete Proxies (sogenannte _Nodes_ oder _Relays_) aufgebaut, mit dreifacher Verschlüsselung (mit TLS).
@@ -1760,7 +1888,7 @@ Das VPN arbeitet so ähnlich wie ein Proxy.
 
 
 <<<
-== _Optional_: Alternative zu VPNs - Tor (2)
+== Alternative zu VPNs - Tor (2)
 [cols="a,a", frame=none, grid=none]
 |===
 |
@@ -1779,7 +1907,7 @@ image::tor-overview.svg[width=1200, align="center"]
 
 
 <<<
-== _Optional_: Tor - _Onion / Hidden Services_
+== Tor - _Onion / Hidden Services_
 [.step]
 * sind Web Server im Tor-Netzwerk, die nur über Tor erreichbar sind
 * werden nicht über DNS-Namen oder IP-Adressen angesprochen sondern über Tor-spezifische Adressen, sogenannte _Onion Addresses_ (z. B. http://udhauo3m3fh7v6yfiuornjzxn3fh6vlp4ooo3wogvghcnv5xik6mnayd.onion) => Web Server bleiben ebenfalls anonym
@@ -1789,7 +1917,19 @@ image::tor-overview.svg[width=1200, align="center"]
 
 
 <<<
-== Abschluss
+== Grundlagen von Computernetzen
+1. Allgemeines
+2. Netzzugangsschicht: Ethernet, WLAN, ARP
+3. Internetschicht: IP, ICMP
+4. User Datagram Protocol (UDP)
+5. Domain Name System (DNS)
+6. Transmission Control Protocol (TCP)
+7. Hypertext Transfer Protocol (HTTP)
+8. Transport Layer Security (TLS)
+9. E-Mail
+10. Firewalls
+11. Virtual Private Networks (VPNs)
+12. **Abschluss**
 
 
 <<<
