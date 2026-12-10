@@ -28,7 +28,7 @@ zip: pdf
 	zip -r grundlagen-computernetze-`date +%Y%m%d` grundlagen-computernetze.pdf traces/
 
 usb: html
-	cp -r images traces grundlagen-computernetze.adoc grundlagen-computernetze.html /Volumes/CONSTI/Kurse/grundlagen-computernetze/
+	cp -r theme images traces grundlagen-computernetze.adoc grundlagen-computernetze.html /Volumes/CONSTI/Kurse/grundlagen-computernetze/
 
 clean:
 	rm -f *.html *.pdf
@@ -44,5 +44,5 @@ clean:
 
 grundlagen-computernetze.pdf: grundlagen-computernetze.html
 	podman exec pdf-builder cp /data/$^ /root/reveal.js/index.html
-	podman exec pdf-builder cp -r /data/images /root/reveal.js/
+	podman exec pdf-builder cp -r /data/theme /data/images /root/reveal.js/
 	open http://localhost:8000/?print-pdf
