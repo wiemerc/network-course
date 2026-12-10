@@ -180,7 +180,7 @@ image::coffee-order-protocol.svg[width=600, align="center"]
 * grösstenteils in Hardware / Firmware implementiert (Netzwerkkarte, Switch)
 * Aufgaben:
 [.step]
-** Übertragen von einzelnen _Bits_
+** Übertragen von einzelnen _Bits_ (elektrisch / optisch mit unterschiedlichen Spannungs- / Lichtpegeln, drahtlos mit unterschiedlich starken Funksignalen oder unterschiedlichen "Tönen")
 ** _Optional_: Fehlererkennung und -korrektur (z. B. durch Prüfsummen)
 ** Aufteilen des Bitstroms in _Frames_ (Rahmen)
 ** Steuerung des Zugriffs auf das Übertragungsmedium (bei drahtlosen Netzen und Bustopologien)
@@ -767,6 +767,7 @@ image::udp-header.svg[width=600, align="center"]
 [.step]
 * Ermitteln Sie die Routen zu wireshark.org und www.govt.nz und analysieren Sie den Netzwerkverkehrs in Wireshark. Achten Sie besonders auf die Portnummern und die TTL der ausgehenden Pakete. Wie werden die ausgehenden Pakete beantwortet?
 * Wiederholen Sie die Übung nach dem Kapitel _TCP_ und verwenden Sie TCP- statt UDP-Pakete an den Port 443. Was ändert sich?
+// TODO: Demo mit fancyroute.py
 
 
 <<<
@@ -1022,6 +1023,7 @@ image::tcp-data-transfer-2.svg[width=600, align="center"]
 --
 [.step]
 * Segment / Segmente wird / werden erneut gesendet (_Retransmits_), bis zu 5 (Windows) bzw. 15 (Linux) Mal, wenn
+[.step]
 ** Bestätigung nicht innerhalb einer bestimmten Zeit erfolgt (mehrere Hundert Millisekunden bis mehrere Sekunden, abhängig von der Latenz bzw. _Round Trip Time_ (RTT) zwischen Sender und Empfänger und vom Betriebssystem) oder
 ** nur ein Teil der Daten / der Segmente bestätigt wurde (siehe Diagramm links).
 --
@@ -1354,7 +1356,7 @@ image::cookies-example.svg[width=1200, align="center"]
 <<<
 == Transport Layer Security (TLS)
 [.step]
-* setzt auf TCP auf und bietet auf der Transportschicht
+* setzt auf TCP (oder als DTLS auf UDP) auf und bietet auf der Transportschicht
 [.step]
 ** Authentifizierung: Identität der Endpunkte / Kommunikationspartner kann sichergestellt werden.
 ** Verschlüsselung: Daten können bei der Übertragung nicht gelesen werden, nur von den Kommunikationspartnern (Anwendungen).
@@ -1568,7 +1570,12 @@ Proxy baut eine TCP-Verbindung zu dem Server auf (einen _Tunnel_, mit der CONNEC
 * Wie lange sind sie gültig?
 
 
-// TODO: QUIC ausführlicher beschreiben?
+// TODO: QUIC ausführlicher beschreiben
+// Links:
+// - https://www.andy-pearce.com/blog/posts/2023/Mar/http3-in-practice-quic/
+// - https://http3-explained.haxx.se/
+// - https://quic.xargs.org/
+// - https://www.google.com/search?q=Warum+verwendet+QUIC+sowohl+Pakete+als+auch+Frames+innerhalb+eines+UDP-Datagramms%3F+Ist+das+nicht+redundant%3F&sca_esv=18809f7635659a0e&sxsrf=ANbL-n6oPPKiC1qNOEssU-OpjuQnSD5J1w%3A1781091481419&source=hp&ei=mUwpataFF63l7_UPvMiPyAY&iflsig=AFdpzrgAAAAAailaqaxSdXBGbUAtc5mujZUuRnQ4GtcW&ved=0ahUKEwiWtr3oyvyUAxWt8rsIHTzkA2kQ4dUDCCQ&uact=5&oq=Warum+verwendet+QUIC+sowohl+Pakete+als+auch+Frames+innerhalb+eines+UDP-Datagramms%3F+Ist+das+nicht+redundant%3F&gs_lp=Egdnd3Mtd2l6ImtXYXJ1bSB2ZXJ3ZW5kZXQgUVVJQyBzb3dvaGwgUGFrZXRlIGFscyBhdWNoIEZyYW1lcyBpbm5lcmhhbGIgZWluZXMgVURQLURhdGFncmFtbXM_IElzdCBkYXMgbmljaHQgcmVkdW5kYW50P0iLhgRQ_CdYuOMDcAF4AJABAJgBmAKgAf05qgEHNjAuMTMuNbgBA8gBAPgBAZgCEaAC5gyoAgXCAg0QIxjwBRieBhjqAhgnwgIREAAYgAQYsQMYgwEYngYY8AXCAhQQABiABBiKBRixAxiDARieBhjwBcICDhAAGIAEGLEDGJ4GGPAFwgILEAAYgAQYngYY8AWYA6YBkgcEMTIuNaAHpViyBwQxMi41uAfmDMIHBTAuOC45yAc1gAgB&sclient=gws-wiz&aep=107&cs=0&mstk=AUtExfBNERDubHq5PcehWMrGKu-TGsoYgWRW8Yo102mka_gLG-DXp6NlKInIx1kbniK52RIgB8yCyY1qTjbUq7adLTWGJfLfeKDB-JPC1BPOt14SPlSlr_4V7CKKL3hA1w3rUTYcBcW4XqMH6DUvV10_1JbwWgMUn72FXmpqdxhwJsEyrVOB78T-E0BjuXjZVvWwr3B-VMM_GEQ2nh9oy6XdlP0-AwcU987SQGWe0RSdmfJByj-_8ko3OKNRHFy-T0h0UeBqsUbouo6XLw&csuir=1&mtid=5kwpauD7K7Pkxc8P_q7BwQM&udm=50
 <<<
 == QUIC
 [.step]
@@ -1638,7 +1645,7 @@ image::email-architecture.svg[width=900, align="center"]
 == Firewalls (1)
 [.step]
 * erlauben oder blockieren die Kommunikation zwischen zwei Endpunkten anhand bestimmter Kriterien / Regeln
-* blockieren unerwünschten Verkehr durch *Verwerfen der Pakete*, ICMP-Nachrichten (z. B. "Port unreachable") oder TCP-Reset-Segmente
+* blockieren unerwünschten Verkehr durch *Verwerfen der Pakete*, ICMP-Nachrichten (z. B. "Destination Unreachable: Communication Administratively Prohibited") oder TCP-Reset-Segmente
 * zwei Arten von Firewalls:
 [.step]
 ** Systeme (Hardware und Software), die (Teil-)Netze unterschiedlicher Vertrauensstufen oder Sicherheitsbedürfnisse (z. B. das interne Firmennetz und das Internet) voneinander abschotten (wie Brandschutzmauern in einem Gebäude)
@@ -1692,7 +1699,7 @@ image::net-firewalls.svg[width=1600, align="center"]
 [.step]
 * sind virtuelle Netze einer Firma / Organisation oder eines VPN-Anbieters auf Basis des Internets => nutzen keine eigenen Netzelemente und Verbindungen sondern das Internet als Transportmedium
 * bieten einen sicheren _Tunnel_ durch ein unsicheres Netz (das Internet) => Authentifizierung, Verschlüsselung und Integrität
-* verwenden als Protokoll entweder https://en.wikipedia.org/wiki/Internet_Protocol_Security[_IPsec_], https://en.wikipedia.org/wiki/WireGuard[_WireGuard_], https://en.wikipedia.org/wiki/OpenVPN[_OpenVPN_] oder TLS
+* verwenden als Protokoll entweder https://en.wikipedia.org/wiki/Internet_Protocol_Security[_IPsec_], https://en.wikipedia.org/wiki/WireGuard[_WireGuard_], https://en.wikipedia.org/wiki/OpenVPN[_OpenVPN_] oder (D)TLS
 * auf der Client-Seite entweder in einem eigenen VPN-Client (IPsec / WireGuard / OpenVPN, üblicherweise wird der komplette Verkehr getunnelt) oder in einer Browser-Erweiterung (TLS, teilweise wird nur HTTP(S) getunnelt) implementiert
 
 
@@ -2018,6 +2025,10 @@ a|
 | Verbindungsversuch zu einem geschlossenen Port
 | Verkehr mit Wireshark aufzeichnen und `nc -v 192.168.x.x 8080`
 | Fehlermeldung von `netcat`, SYN wird mit RST beantwortet
+
+| Verbindungsversuch wird von einer Firewall mit ICMP-Fehlermeldung blockiert
+| Verkehr mit Wireshark aufzeichnen und `nc -4 -v www.heise.de 9999`
+| Fehlermeldung von `netcat`, ICMP-Fehlermeldung "Destination Unreachable: Communication Administratively Prohibited"
 
 | `netcat` als Server starten
 | `nc -l 192.168.x.x 8080`
