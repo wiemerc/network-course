@@ -1,4 +1,7 @@
-.PHONY: all build-container start-container stop-container install html pdf zip clean
+.PHONY: all build-container start-container stop-container install svg html pdf zip usb clean
+
+SVG_FILES_FROM_PDF := $(patsubst %.pdf,%.svg,$(wildcard images/*.pdf))
+SVG_FILES_FROM_DRAWIO := $(patsubst %.drawio,%.svg,$(wildcard images/*.drawio))
 
 all: html pdf
 
@@ -15,12 +18,11 @@ stop-container:
 # layout in version 4 and asciidoctor is still not compatible with the new structure.
 install:
 	npm install asciidoctor @asciidoctor/reveal.js@4.1.0
+	sudo dnf install https://github.com/jgraph/drawio-desktop/releases/download/v32.8.0/drawio-x86_64-32.8.0.rpm
 
-svg:
-	for f in images/*.pdf; do pdftocairo -svg $$f images/$$(basename $$f .pdf).svg; done
+svg: $(SVG_FILES_FROM_DRAWIO) $(SVG_FILES_FROM_PDF)
 
-# TODO: Add SVG images generated from PDF images to dependencies
-html: grundlagen-computernetze.html
+html: grundlagen-computernetze.html svg
 
 pdf: grundlagen-computernetze.pdf
 
@@ -32,6 +34,9 @@ usb: html
 
 clean:
 	rm -f *.html *.pdf
+
+%.svg: %.drawio
+	drawio --export --format svg --crop --embed-svg-fonts false --transparent --output $@ $<
 
 %.svg: %.pdf
 	pdftocairo -svg $^ $@
