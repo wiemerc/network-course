@@ -28,6 +28,16 @@
 
 
 <<<
+== Über mich
+[.step]
+* Ausbildung zum Kommunikationselektroniker und Nachrichtentechnik-Studium
+* IT-Allrounder mit 30 Jahren Berufserfahrung
+* sehr viel Erfahrung im Netzwerkbereich, unter anderem langjährige Tätigkeit im Netzbetrieb bei Telefonica
+* arbeite bei der Allianz Technology im Bereich Cloud-Infrastruktur / DevOps
+* MVHS: https://www.mvhs.de/services/dozierendenportraets/constantin-wiemer-460-L-15526 / Mastodon: https://mastodon.social/@wiemerc0x32 / GitHub: https://github.com/wiemerc
+
+
+<<<
 == Aufbau des Kurses / Vorkenntnisse
 [.step]
 * Grundlagen und Umgang mit Tools für das Troubleshooting => Einstieg in das Thema
@@ -50,16 +60,6 @@
 * Sicherheitsaspekte wie Firewalls und VPNs
 * E-Mail
 * Troubleshooting mit Tools wie `ping`, `traceroute`, Wireshark, `curl` und `dig`
-
-
-<<<
-== Über mich
-[.step]
-* Ausbildung zum Kommunikationselektroniker und Nachrichtentechnik-Studium
-* IT-Allrounder mit 30 Jahren Berufserfahrung
-* sehr viel Erfahrung im Netzwerkbereich, unter anderem langjährige Tätigkeit im Netzbetrieb bei Telefonica
-* arbeite bei der Allianz Technology im Bereich Cloud-Infrastruktur / DevOps
-* MVHS: https://www.mvhs.de/services/dozierendenportraets/constantin-wiemer-460-L-15526 / Mastodon: https://mastodon.social/@wiemerc0x32 / GitHub: https://github.com/wiemerc
 
 
 <<<
