@@ -4,10 +4,10 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="V4_gAdlv3SXASOsXvCRP-17" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;" parent="1" vertex="1">
+        <mxCell id="V4_gAdlv3SXASOsXvCRP-17" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=none;" parent="1" vertex="1">
           <mxGeometry x="160" y="200" width="960" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="zlo5F5QkO1R0RS2rccaB-1" value="" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;direction=south;flipV=0;" parent="1" vertex="1">
+        <mxCell id="zlo5F5QkO1R0RS2rccaB-1" value="" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;direction=south;flipV=0;fillColor=none;" parent="1" vertex="1">
           <mxGeometry x="320" y="180" width="720" height="20" as="geometry" />
         </mxCell>
         <mxCell id="zlo5F5QkO1R0RS2rccaB-2" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;Ethernet&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
@@ -55,7 +55,7 @@
         <mxCell id="zlo5F5QkO1R0RS2rccaB-16" value="" style="group" parent="1" vertex="1" connectable="0">
           <mxGeometry x="320" width="720" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="zlo5F5QkO1R0RS2rccaB-8" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;" parent="zlo5F5QkO1R0RS2rccaB-16" vertex="1">
+        <mxCell id="zlo5F5QkO1R0RS2rccaB-8" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=none;" parent="zlo5F5QkO1R0RS2rccaB-16" vertex="1">
           <mxGeometry width="720" height="80" as="geometry" />
         </mxCell>
         <mxCell id="zlo5F5QkO1R0RS2rccaB-10" value="" style="endArrow=none;dashed=1;html=1;rounded=0;exitX=0.207;exitY=0.987;exitDx=0;exitDy=0;exitPerimeter=0;" parent="zlo5F5QkO1R0RS2rccaB-16" edge="1">
@@ -73,10 +73,10 @@
         <mxCell id="zlo5F5QkO1R0RS2rccaB-18" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;maximale Grösse =&amp;nbsp;1500 / 9000 Bytes - Grösse des IP-Headers&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
           <mxGeometry x="500" y="-80" width="497.5" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="zlo5F5QkO1R0RS2rccaB-19" value="" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;direction=south;flipV=0;" parent="1" vertex="1">
+        <mxCell id="zlo5F5QkO1R0RS2rccaB-19" value="" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;direction=south;flipV=0;fillColor=none;" parent="1" vertex="1">
           <mxGeometry x="320" y="-20" width="720" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="zlo5F5QkO1R0RS2rccaB-20" value="" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;direction=south;flipV=0;" parent="1" vertex="1">
+        <mxCell id="zlo5F5QkO1R0RS2rccaB-20" value="" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;direction=south;flipV=0;fillColor=none;" parent="1" vertex="1">
           <mxGeometry x="480" y="-60" width="560" height="20" as="geometry" />
         </mxCell>
         <mxCell id="zlo5F5QkO1R0RS2rccaB-21" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;MTU&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
