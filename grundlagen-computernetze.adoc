@@ -8,7 +8,7 @@
 :revealjs_customtheme: theme/itl.css
 :revealjs_width: 1800
 :revealjs_height: 1000
-:revealjs_margin: 0.02
+:revealjs_margin: 0.03
 :revealjs_hash: true
 :revealjs_center: false
 :revealjs_pdfseparatefragments: false
@@ -19,9 +19,10 @@
 
 
 // TODO: Netzelemente -> Systeme?
-// TODO: Bildunterschriften sind in der Präsi immer noch nicht kleiner, im PDF schon.
+// TODO: Diagramme mit Mermaid statt mit draw.io?
 // TODO: Evtl. Sequenzdiagramme auf Theme lightgray umstellen
 // TODO: Bilder ohne Rahmen
+// TODO: Bildunterschriften sind in der Präsi immer noch nicht kleiner, im PDF schon.
 <<<
 == Grundlagen von Computernetzen
 1. **Allgemeines**
@@ -404,7 +405,7 @@ image::hierarchical-network.svg[width=900, align="center"]
 --
 [.step]
 * Mehrere Switches können miteinander verbunden werden, entweder auf der gleichen Ebene (aus Redundanz-Gründen) oder in einer Baumstruktur (um ein grosses Netzwerk aufzuteilen), bilden eine Broadcast-Domäne (guter https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Campus/HA_campus_DG/hacampusdg.html#wp1107780[Artikel] dazu).
-* Physische LANs (bestehend aus einem oder mehreren Switches und den angeschlossenen Geräten) können in _virtuelle LANs_ (VLANs) unterteilt werden, häufig um verschiedene Arten von Netzwerkverkehr zu trennen, z. B. produktiven Verkehr und Datensicherung (mit getrennten Netzwerkschnittstellen, die mit dem gleichen Switch verbunden, aber unterschiedlichen VLANs zugeordnet sind).
+* Physische LANs (bestehend aus einem oder mehreren Switches und den angeschlossenen Geräten) können in _virtuelle LANs_ (VLANs) unterteilt werden (mit getrennten Netzwerkschnittstellen, die mit dem gleichen Switch verbunden, aber unterschiedlichen VLANs zugeordnet sind), häufig um verschiedene Arten von Netzwerkverkehr zu trennen (getrennte Broadcast-Domänen, unterschiedliche Priorität), z. B. produktiven Verkehr und Datensicherung.
 --
 |===
 
@@ -641,8 +642,9 @@ image::ipv6-header.svg[width=900, align="center"]
 == IPv6: Was hat sich gegenüber IPv4 geändert?
 [.step]
 * Längere Adressen, 128 statt 32 Bits
-* Prüfsumme (weil es auch eine in den darüber liegenden Protokollen gibt), Optionen und Fragmentierung sind weggefallen => einfachere Struktur des Headers mit fester Länge
-* Type of service => Traffic class, Time-to-live => Hop limit, Upper-layer protocol => Next hdr
+* Prüfsumme (weil es auch eine in den darüber liegenden Protokollen gibt) und Optionen sind weggefallen => einfachere Struktur des Headers mit fester Länge
+* Zum Teil andere Feldnamen: Type of service => Traffic class, Time-to-live => Hop limit, Upper-layer protocol => Next hdr
+* Fragmentierung wird nur noch an der Quelle und nicht mehr auf dem Weg unterstützt.
 
 
 <<<
@@ -661,7 +663,7 @@ image::ethernet-ip-mtu.svg[width=1200, align="center"]
 * Kleinste MTU aller Teilpfade ist _Path MTU_.
 * Ist ein Paket grösser als die MTU wird es normalerweise vom entsprechenden System (z. B. Router) verworfen und eine ICMP-Fehlermeldung an den Absender geschickt.
 * Betriebssystem kann mit Hilfe dieser Fehlermeldungen die Path MTU bestimmen => MTU wird schrittweise verkleinert bis kein Fehler mehr auftritt.
-* Bei IPv4 können Pakete grösser als die MTU in mehrere kleinere Pakete aufgeteilt = _fragmentiert_ werden (wenn sie nicht in den Optionen das Flag _Don't Fragment_ gesetzt haben), wird heute nur noch selten gemacht.
+* Pakete grösser als die MTU können in mehrere kleinere Pakete aufgeteilt = _fragmentiert_ werden (IPv4: wenn sie nicht in den Optionen das Flag _Don't Fragment_ gesetzt haben, IPv6: nur an der Quelle), wird heute nur noch selten gemacht.
 * Guter Artikel zu dem Thema: https://www.cloudflare.com/learning/network-layer/what-is-mtu/
 
 
@@ -724,7 +726,7 @@ image::ethernet-ip-mtu.svg[width=1200, align="center"]
 
 | Paket ist grösser als die MTU des Interfaces, über das der Router das Paket versenden würde, und darf nicht fragmentiert werden (das Flag _Don't Fragment_ ist in den Optionen im IP-Header gesetzt, nur IPv4), wird für _Path MTU Discovery_ genutzt
 | Destination unreachable - Fragmentation required and DF flag set
-| Packet too big (immer wenn das Paket grösser als die MTU ist weil es bei IPv6 keine Fragmentierung und damit kein DF-Flag gibt)
+| Packet too big (immer wenn das Paket grösser als die MTU ist weil es bei IPv6 keine Fragmentierung auf dem Weg und kein DF-Flag gibt)
 |===
 
 
@@ -1861,7 +1863,6 @@ Das VPN arbeitet so ähnlich wie ein Proxy.
 * Verschleiern der IP-Adresse (Gegenstelle der Kommunikation sieht eine IP-Adresse des VPN-Anbieters und nicht die IP-Adresse des Clients) =>
 [.step]
 ** Beschränkung von Inhalten auf bestimmte Länder (das sogenannte _Geoblocking_, z. B. bei Streaming-Anbietern) kann umgangen werden (Benutzer kann einen Server des VPN-Anbieters im passenden Land auswählen).
-** Zensur kann umgangen werden (aber in Ländern, die das Internet zensieren, sind VPNs häufig verboten).
 ** Identifikation des Benutzers wird erschwert (ist aber immer noch möglich, z. B. mit Tracking Cookies oder https://de.wikipedia.org/wiki/Fingerprinting_(Trackingtechnik)[Browser Fingerprinting]).
 ** Angriffe, die die IP-Adresse des Clients benötigen, werden erschwert.
 
@@ -1873,6 +1874,7 @@ Das VPN arbeitet so ähnlich wie ein Proxy.
 [.step]
 ** Verkehr kann nicht mitgelesen werden, ist heutzutage aber hauptsächlich nur noch bei DNS eine Verbesserung weil der restliche Verkehr meistens sowieso schon mit HTTPS / TLS verschlüsselt ist.
 ** Der Internet- / Mobilfunk- / WLAN-Anbieter kann nicht mehr sehen / loggen, welche Webseiten der Benutzer besucht hat, aber dafür der VPN-Anbieter.
+** Zensur kann umgangen werden (aber in Ländern, die das Internet zensieren, sind VPNs häufig verboten).
 * VPNs schützen **nicht** vor Schadsoftware (Viren, Trojaner) und Angriffen, die mit den übertragenen Daten durchgeführt werden (z. B. speziell präparierte Webseiten oder E-Mails).
 
 
